@@ -15,5 +15,5 @@ drafts/
 .env
 .env.*
 
-# Local Claude Code settings
-.claude/settings.local.json
+# Local Claude Code settings (preview server config, etc.)
+.claude/

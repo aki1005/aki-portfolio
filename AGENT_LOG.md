@@ -32,6 +32,28 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 2: 2026-11-30, homepage and About section
+
+**What I asked for**
+- Build the About section from my details: name (Aki Wang), education (BA in Accounting, Shenzhen University; MS in Business Analytics, UIUC), interests (travel, anime), target roles (marketing, product operations, product management), and my contact email.
+
+**What the agent did**
+- Created `index.html` with a sticky header, a hero introduction, an About section (intro text plus Education, Looking for, and Interests cards), and a Contact section with my email.
+- Created `assets/css/style.css`: warm off-white background, navy text, coral accent, Fraunces headings with Inter body text, and responsive breakpoints at 820px and 640px.
+- Created `assets/js/main.js`: a hamburger menu for phones that closes after a link is tapped or Escape is pressed.
+- Tested in a browser at 1280px (desktop) and 375px (phone): text is readable, there is no sideways scrolling, and the mobile menu opens, closes, and jumps to the right section.
+- Used only the facts I provided and added no made-up details (no graduation years or extra claims).
+
+**What I reviewed or changed**
+- (to fill in after I review the live site)
+
+**Commits**
+- Add homepage structure with About and Contact sections
+- Add stylesheet with responsive layout for homepage
+- Add mobile navigation menu toggle
+
+---
+
 <!--
 Template for new sessions:
 
