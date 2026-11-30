@@ -56,6 +56,28 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 3: 2026-11-30, first work item (BADM 557 Tableau project)
+
+**What I asked for**
+- Turn my BADM 557 Business Intelligence final project (a Tableau workbook analyzing the UCI Online Retail II dataset) into a page on my site.
+- I chose to show the charts as images exported from Tableau, so they match the original work exactly.
+
+**What the agent did**
+- Read the workbook structure (a 5-point Tableau story, Q1–Q5, with 10 sheets and their chart titles), my report draft, and my data cleaning log. These files stay on my computer and were not added to the repo.
+- Created `projects/retail-customer-value.html` with an overview, the business problem and five research questions, a data and preparation section (key numbers and a table of cleaning steps), and credits for the UCI dataset. All numbers come from my report and cleaning log.
+- Added project page styles (meta box, stat tiles, scrollable tables, figure captions) and a Work section on the homepage with a card linking to the project.
+- Tested at desktop and phone widths: no sideways scrolling, and the tables and stat tiles reflow on small screens.
+
+**Still to do**
+- Add the exported Tableau images and the Q1–Q5 findings once I send them.
+
+**Commits**
+- Add retail customer value project page with problem and data sections
+- Add styles for project pages and work cards
+- Add Work section to homepage with first project card
+
+---
+
 <!--
 Template for new sessions:
 
