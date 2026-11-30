@@ -47,6 +47,7 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 **What I reviewed or changed**
 - Design round 1: I didn't like the coral color scheme and asked for a cream base with dark navy accents. The agent replaced the color tokens (cream background, deep navy text, buttons, timeline dots, and tags, and warm beige tags for interests) and re-checked desktop and phone views.
 - Design round 2: the cream still looked too yellow, so I asked for a less yellow shade. The agent shifted the background, cards, borders, and interest tags to a neutral ivory (`#f9f8f4`) and kept the navy accents.
+- Design round 3: I chose a cooler light gray-white instead. The agent set the background to `#f7f7f5`, cards to pure white, and borders and interest tags to neutral grays, keeping the navy accents.
 
 **Commits**
 - Add homepage structure with About and Contact sections
