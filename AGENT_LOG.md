@@ -94,6 +94,25 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 4: 2026-11-30, planning the second work item
+
+**What I asked for**
+- Whether my unfinished anime merch listing-alert website (built mainly with ChatGPT Codex, not yet deployed) could be a work item, with an explanation of how it works.
+
+**What the agent did**
+- Reviewed the project files (dashboard, collector, deduplication and phone notification flow) without copying any code or deployment files into this repo.
+- Proposed a product case study page: the problem, goals, a flow diagram, key product decisions, screenshots, current status, and tools.
+- Suggested splitting the homepage Work section into "Data & Business Analytics" and "Products & Side Projects", and placing this project in the second group.
+
+**Decisions**
+- Use "anime merch" in English instead of "guzi". Working title: Anime Merch Radar.
+- Credit ChatGPT Codex as the tool used to build it.
+
+**Next steps**
+- I will send English terms for key vocabulary, 3–4 screenshots (without other people's listing photos), my role, and the timeline and motivation.
+
+---
+
 <!--
 Template for new sessions:
 
