@@ -45,7 +45,7 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Used only the facts I provided and added no made-up details (no graduation years or extra claims).
 
 **What I reviewed or changed**
-- (to fill in after I review the live site)
+- Design round 1: I didn't like the coral color scheme and asked for a cream base with dark navy accents. The agent replaced the color tokens (cream background, deep navy text, buttons, timeline dots, and tags, and warm beige tags for interests) and re-checked desktop and phone views.
 
 **Commits**
 - Add homepage structure with About and Contact sections
