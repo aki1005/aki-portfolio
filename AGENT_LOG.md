@@ -23,8 +23,9 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Chose plain HTML, CSS, and JavaScript hosted on GitHub Pages (deploy from `main`, root folder), so there is no build step.
 - Created `README.md`, `.gitignore` (keeps private files such as Word resumes out of the public repo), and this `AGENT_LOG.md`.
 
-**What I reviewed**
+**What I reviewed or changed**
 - Checked the README and the planned site structure.
+- Turned on GitHub Pages myself (Deploy from a branch, `main`, `/ (root)`) and added the site URL to the repository's About section. The agent confirmed that the repo is public, the Pages build succeeded, and the site loads.
 
 **Next steps**
 - Send the materials for each section (About, work items, photos) and build the site one section at a time, with a commit after each step.
