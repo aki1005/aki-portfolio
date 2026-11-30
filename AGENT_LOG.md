@@ -68,13 +68,24 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Added project page styles (meta box, stat tiles, scrollable tables, figure captions) and a Work section on the homepage with a card linking to the project.
 - Tested at desktop and phone widths: no sideways scrolling, and the tables and stat tiles reflow on small screens.
 
-**Still to do**
-- Add the exported Tableau images and the Q1–Q5 findings once I send them.
+**Preparing the Tableau charts**
+- My workbook had Chinese labels because Tableau and macOS were set to Chinese. The agent switched Tableau's interface to English for me (Help → Choose Language).
+- The agent wrote a script that made an English copy of the workbook (`Story_EN.twb`, kept on my computer) by renaming field captions, axis titles, and sheet names, while leaving internal data file references untouched so the data connection still works. I then set the workbook locale to English (United States) so dates and weekdays display in English.
+- I exported the story to PowerPoint. The agent pulled the five story-point images out of the .pptx, cropped off the header band (on Q4 the story caption overlapped the chart title), and compressed them to about 80–110 KB each.
+
+**Findings section**
+- Added RQ1–RQ5 findings, each with a short explanation, the Tableau chart (click to open at full size), and a caption. All numbers were read from the charts and the workbook's calculated fields (segment rules, churn = no purchase in 90+ days), and checked against totals (for example, the six spending tiers add up to 4,297 customers and £8.37M).
+- Added a "What this means for the business" section and a chart thumbnail on the homepage card.
+- Checked at desktop and phone sizes: all images load, and there is no sideways scrolling.
 
 **Commits**
 - Add retail customer value project page with problem and data sections
 - Add styles for project pages and work cards
 - Add Work section to homepage with first project card
+- Credit team project and my role on retail project page
+- Add Tableau chart images for retail project
+- Add Q1-Q5 findings and business takeaways to retail project
+- Use a chart thumbnail on the retail project card
 
 ---
 
