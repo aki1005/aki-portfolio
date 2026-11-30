@@ -136,6 +136,154 @@
 
     <section class="project-section">
       <div class="container narrow">
+        <h2>Findings</h2>
+        <p>
+          I built a five-part Tableau story, one part per research question. Click any chart to open it at full size.
+        </p>
+
+        <article class="finding">
+          <p class="finding-label">RQ1 · Revenue concentration</p>
+          <h3>A small share of high-spending customers generates most of the revenue</h3>
+          <ul>
+            <li>The Pareto curve shows that the <strong>top 27% of customers generate 80% of revenue</strong>.</li>
+            <li>
+              The 1,781 customers who spent under £500 are the largest group, but together they brought in only
+              £461,594. The <strong>100 customers who spent £10K or more brought in £3,316,094</strong>, about 40% of
+              all sales.
+            </li>
+          </ul>
+          <figure class="figure">
+            <a href="../assets/images/retail/q1.png" target="_blank" rel="noopener">
+              <img src="../assets/images/retail/q1.png" alt="Left: Pareto chart of revenue per customer with a cumulative percentage line crossing 80% at the top 27% of customers. Right: customer count and revenue by six spending tiers." loading="lazy" width="2000" height="1170">
+            </a>
+            <figcaption>Left: revenue per customer, sorted from highest to lowest, with the cumulative share of revenue. Right: number of customers and total revenue in each spending tier.</figcaption>
+          </figure>
+        </article>
+
+        <article class="finding">
+          <p class="finding-label">RQ2 · Customer segments</p>
+          <h3>Champions are 7.6% of customers but bring in 49% of revenue</h3>
+          <p>
+            I grouped customers into seven segments using their Recency (days since last purchase) and
+            Frequency (number of orders):
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Segment</th><th>Rule</th></tr></thead>
+              <tbody>
+                <tr><td>Champions</td><td>Bought in the last 30 days, 10+ orders</td></tr>
+                <tr><td>Loyal</td><td>Bought in the last 90 days, 4+ orders</td></tr>
+                <tr><td>New / Recent</td><td>Bought in the last 30 days, fewer orders</td></tr>
+                <tr><td>Potential</td><td>Bought in the last 90 days, fewer orders</td></tr>
+                <tr><td>At Risk</td><td>Last bought 91–180 days ago, 4+ orders</td></tr>
+                <tr><td>Hibernating</td><td>Last bought 91–180 days ago, fewer orders</td></tr>
+                <tr><td>Lost</td><td>No purchase in over 180 days</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>
+              <strong>Champions</strong> are only 328 customers (7.6%) but spent £4,108,580 (49% of revenue). On average they
+              placed 20 orders and spent £12,526 each.
+            </li>
+            <li>
+              <strong>At Risk</strong> customers are a small group (105), but they still average 5 orders and £1,746 in spending.
+              They haven't bought in about 4 months, which makes them worth winning back.
+            </li>
+            <li>
+              <strong>Lost</strong> customers (847) mostly bought once, spent £604 on average, and last purchased about 265 days ago.
+            </li>
+          </ul>
+          <figure class="figure">
+            <a href="../assets/images/retail/q2.png" target="_blank" rel="noopener">
+              <img src="../assets/images/retail/q2.png" alt="Bar charts of customer count and revenue for seven RFM segments, and a heat-map table of average frequency, spending, recency, and return value per segment." loading="lazy" width="2000" height="1353">
+            </a>
+            <figcaption>Top: size and revenue of each segment. Bottom: average RFM values and return value per segment.</figcaption>
+          </figure>
+        </article>
+
+        <article class="finding">
+          <p class="finding-label">RQ3 · Churn risk</p>
+          <h3>Purchase frequency is the strongest churn signal</h3>
+          <p>
+            I counted a customer as churned if they had not bought anything in the last 90 days of the data.
+          </p>
+          <ul>
+            <li>
+              <strong>56% of one-time buyers churned</strong>, compared with 34% of customers with 2–3 orders,
+              12% with 4–10 orders, and <strong>only 2% of customers with more than 10 orders</strong>.
+            </li>
+            <li>
+              Among the top 10 markets, churn ranged from 18% (Finland) to 42% (Portugal). The UK, by far the
+              largest market, was at 34%, above the 29.1% average line.
+            </li>
+          </ul>
+          <figure class="figure">
+            <a href="../assets/images/retail/q3.png" target="_blank" rel="noopener">
+              <img src="../assets/images/retail/q3.png" alt="Bar chart of churn rate by purchase frequency band falling from 56% for one order to 2% for more than 10 orders, and a bar chart of churn rate for the top 10 countries." loading="lazy" width="2000" height="1462">
+            </a>
+            <figcaption>Top: churn rate by number of orders. Bottom: churn rate in the 10 largest markets, with the United Kingdom highlighted.</figcaption>
+          </figure>
+        </article>
+
+        <article class="finding">
+          <p class="finding-label">RQ4 · Timing</p>
+          <h3>Sales peak from September to November and on weekday mornings</h3>
+          <ul>
+            <li>Monthly revenue and orders both climb sharply from September and reach their highest point in November.</li>
+            <li>
+              Most revenue comes in between 10:00 and 15:00. The busiest hours were <strong>Tuesday at 10:00 (£291,741)</strong>
+              and Thursday at 12:00 (£273,419). There were no Saturday transactions in the data.
+            </li>
+            <li>This suggests launching holiday campaigns in late August and sending them on Tuesday to Thursday mornings.</li>
+          </ul>
+          <figure class="figure">
+            <a href="../assets/images/retail/q4.png" target="_blank" rel="noopener">
+              <img src="../assets/images/retail/q4.png" alt="Line chart of monthly revenue and orders from December 2010 to November 2011, and a heat map of revenue by weekday and hour." loading="lazy" width="2000" height="1422">
+            </a>
+            <figcaption>Top: monthly revenue (red line, left axis) and number of orders (blue line, right axis). Bottom: revenue (£) by weekday and hour of day.</figcaption>
+          </figure>
+        </article>
+
+        <article class="finding">
+          <p class="finding-label">RQ5 · Market and returns</p>
+          <h3>International customers and customers who return items are worth more</h3>
+          <ul>
+            <li>
+              The UK has 3,886 customers, against 411 international ones. But <strong>international customers spent
+              £3,787 on average, about 2x the UK average of £1,753</strong>, with a similar number of orders (4.4 vs 4.1).
+            </li>
+            <li>
+              Customers with no returns spent £816 on average. Customers with some returns spent £4,104, and those
+              who returned more than 10% of their spending spent £3,546, <strong>about 4–5x more</strong>.
+              Returns are a sign of active, high-volume buyers, not something to discourage.
+            </li>
+          </ul>
+          <figure class="figure">
+            <a href="../assets/images/retail/q5.png" target="_blank" rel="noopener">
+              <img src="../assets/images/retail/q5.png" alt="Bar charts comparing UK and international customers by count, average spending, and average frequency, and comparing customers by return group." loading="lazy" width="2000" height="1669">
+            </a>
+            <figcaption>Top: UK vs international customers. Bottom: number of customers and average spending by return behavior.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>What this means for the business</h2>
+        <ul class="takeaways">
+          <li><strong>Protect the top customers.</strong> Champions and Loyal customers bring in about three quarters of revenue, so they deserve the most attention.</li>
+          <li><strong>Win back At Risk customers early.</strong> They still spend heavily but haven't ordered in about four months.</li>
+          <li><strong>Turn one-time buyers into repeat buyers.</strong> Churn falls sharply once a customer places a second and third order.</li>
+          <li><strong>Time campaigns around the Q4 peak.</strong> Launch in late August and send on Tuesday to Thursday mornings.</li>
+          <li><strong>Don't treat returns as a red flag.</strong> Customers who return items are among the most valuable buyers.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
         <h2>Credits</h2>
         <p>
           Data: Chen, D. (2019). <em>Online Retail II</em> [Dataset]. UCI Machine Learning Repository.

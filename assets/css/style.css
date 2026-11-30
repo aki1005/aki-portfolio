@@ -627,6 +627,57 @@ th.num {
   color: var(--muted);
 }
 
+.finding {
+  padding: 32px 0 8px;
+}
+
+.finding + .finding {
+  border-top: 1px dashed var(--line);
+  margin-top: 16px;
+}
+
+.finding h3 {
+  margin-top: 0;
+}
+
+.finding-label {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.finding .table-wrap {
+  margin-bottom: 20px;
+}
+
+.figure a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.figure img {
+  height: auto;
+}
+
+.takeaways {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.takeaways li {
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+}
+
 .note {
   font-size: 0.9rem;
   padding: 14px 18px;
