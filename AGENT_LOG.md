@@ -87,6 +87,11 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Add Q1-Q5 findings and business takeaways to retail project
 - Use a chart thumbnail on the retail project card
 
+**Design round: cleaning up the Tableau charts**
+- I asked to remove leftover highlights from the charts. The agent found two saved selections in the workbook (the "<£500" tier on Q1 and the date axis on Q4) and removed them in a new copy, `Story_EN_final.twb`. It also set the Q3 bar labels to show percentages (56.2% instead of 0.5618).
+- I re-exported the story to PowerPoint. Q4's dashboard now cut off the Sunday row at the bottom, so the agent combined the new line chart (no highlight, legend visible) with the complete weekday-by-hour heatmap from the first export. Both come from the same dashboard and data.
+- Updated the Q3 text to match the new labels exactly (56.2%, 34.4%, 11.7%, 2.2%).
+
 ---
 
 <!--
