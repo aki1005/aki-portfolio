@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+._*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Private files: never publish these (the repository is public)
+*.docx
+*.doc
+private/
+drafts/
+.env
+.env.*
+
+# Local Claude Code settings
+.claude/settings.local.json
