@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime Merch Radar | Aki Wang</title>
+  <meta name="description" content="A personal alert tool that watches a second-hand marketplace for anime merch on my wishlist and pushes new listings to my phone, built with ChatGPT Codex.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">Aki Wang</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project">
+    <section class="project-hero">
+      <div class="container narrow">
+        <a href="../index.html#work" class="back-link">← All work</a>
+        <p class="eyebrow">Product · Side Project</p>
+        <h1>Anime Merch Radar</h1>
+        <p class="lead">
+          A personal alert tool for collectors. I give it a list of anime merch I want to buy, it keeps
+          checking a second-hand marketplace for new listings, and it sends the matches straight to my
+          phone, so I don't have to refresh the app all day.
+        </p>
+        <dl class="project-meta">
+          <div><dt>My role</dt><dd>Product owner: defined the problem, features, and filtering rules, and built it by directing an AI coding agent</dd></div>
+          <div><dt>Built with</dt><dd>ChatGPT Codex</dd></div>
+          <div><dt>Tech</dt><dd>Next.js, Cloudflare D1 + Drizzle, headless Chrome collector, Docker, Bark push notifications</dd></div>
+          <div><dt>Status</dt><dd>In progress (started September 2026): local version works; cloud deployment not finished</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>The problem</h2>
+        <p>
+          I collect anime merch, such as photo cards and badges from series like <em>Gintama</em>. Many
+          sought-after items are only available second-hand, and in China most of them are resold on
+          <strong>Xianyu</strong> (闲鱼, also called Goofish or Idle Fish), Alibaba's second-hand marketplace.
+        </p>
+        <ul>
+          <li><strong>Good deals go fast.</strong> A fairly priced listing for a popular item can be gone within minutes.</li>
+          <li><strong>Checking by hand is tiring.</strong> Keeping up means searching the same keywords over and over, all day.</li>
+          <li>
+            <strong>Search results are noisy.</strong> Real sale listings are mixed with "want to buy" (WTB) posts from
+            other collectors and "want to trade" (WTT) posts that aren't for sale at all.
+          </li>
+        </ul>
+        <p>
+          <strong>Goal:</strong> let the items I'm looking for come to me. When a new sale listing for something
+          on my wishlist appears, I should get one clear phone alert with the price, photo, and a link.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>How it works</h2>
+        <ol class="flow">
+          <li>
+            <span class="flow-step">1</span>
+            <div>
+              <h3>Feed it a wishlist</h3>
+              <p>I add search keywords for items I want but haven't found at a good price, with an optional maximum price.</p>
+            </div>
+          </li>
+          <li>
+            <span class="flow-step">2</span>
+            <div>
+              <h3>Keep checking in the background</h3>
+              <p>A collector script opens the marketplace's search results for each keyword on a schedule (about every 30 minutes).</p>
+            </div>
+          </li>
+          <li>
+            <span class="flow-step">3</span>
+            <div>
+              <h3>Filter by intent</h3>
+              <p>It keeps "want to sell" (WTS) listings and auctions, and drops WTB, WTT, and mixed "sell or trade" posts.</p>
+            </div>
+          </li>
+          <li>
+            <span class="flow-step">4</span>
+            <div>
+              <h3>Remove duplicates</h3>
+              <p>Each listing ID is recorded before anything is sent, so the same item never triggers a second alert.</p>
+            </div>
+          </li>
+          <li>
+            <span class="flow-step">5</span>
+            <div>
+              <h3>Push to my phone</h3>
+              <p>New items are saved to a feed on the website and sent to my phone through Bark (iPhone) or WeChat, with the title, price, photo, and link.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>The dashboard</h2>
+        <p>
+          The website is where I manage everything. Its interface is in Chinese because it is built for a Chinese
+          marketplace. Click any screenshot to see it at full size.
+        </p>
+        <figure class="figure">
+          <a href="../assets/images/radar/dashboard.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/radar/dashboard.webp" alt="Anime Merch Radar dashboard with a headline, four status cards, a new-listings feed, the wishlist keyword manager, and a mobile alerts panel" loading="lazy" width="1600" height="1761">
+          </a>
+          <figcaption>
+            The full dashboard: status cards (active keywords, reference images, alert channel, monitoring service),
+            the new-listings feed, my wishlist, and the alert settings on the right. This is the local version, before the
+            background monitoring was connected, so the feed is still empty.
+          </figcaption>
+        </figure>
+
+        <div class="figure-pair">
+          <figure class="figure">
+            <a href="../assets/images/radar/wishlist.webp" target="_blank" rel="noopener">
+              <img src="../assets/images/radar/wishlist.webp" alt="Wishlist panel with a keyword field, a maximum price field, an add button, and one saved keyword" loading="lazy" width="1400" height="621">
+            </a>
+            <figcaption>
+              <strong>Wishlist.</strong> Add a keyword (here, a <em>Gintama</em> photo card search) and an optional
+              maximum listed price. Each keyword can be edited, paused, or deleted.
+            </figcaption>
+          </figure>
+          <figure class="figure figure-tall">
+            <a href="../assets/images/radar/alerts-filters.webp" target="_blank" rel="noopener">
+              <img src="../assets/images/radar/alerts-filters.webp" alt="Mobile alerts panel with Bark and WeChat options, a filter rules card, and a system status card" loading="lazy" width="632" height="2016">
+            </a>
+            <figcaption>
+              <strong>Alerts, filters, and status.</strong> Choose Bark or WeChat and send a test alert. The filter card
+              lists the rules, and the status card shows what is done and what is still being connected.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Key product decisions</h2>
+        <ul class="takeaways">
+          <li>
+            <strong>Judge the seller's intent, not single words.</strong> Chinese listings often say "no returns or
+            exchanges" (不退不换) in a normal sale, so the word "exchange" alone can't mark a trade post. If a
+            post's intent is unclear, it is held back instead of sent.
+          </li>
+          <li>
+            <strong>Record first, then notify.</strong> Saving each listing ID before sending an alert means
+            refreshes and repeated checks never cause duplicate notifications.
+          </li>
+          <li>
+            <strong>Be honest about prices.</strong> For auctions, the price shown is the starting or current price,
+            not the final price, and the interface says so.
+          </li>
+          <li>
+            <strong>Keep the user in control of their data.</strong> The listing history keeps only the latest 50
+            items and can be turned off completely; alerts still work without it.
+          </li>
+          <li>
+            <strong>Protect credentials and play fair with the platform.</strong> Notification keys are stored
+            encrypted, the collector uses its own access token, no passwords are saved, and it does not try to
+            get around the site's access limits. If the marketplace blocks a check, the collector logs it and waits
+            for the next run.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Where it stands</h2>
+        <div class="status-grid">
+          <div class="status-card">
+            <h3>Done</h3>
+            <ul>
+              <li>Dashboard for keywords, price limits, history, and alert settings</li>
+              <li>Filtering and duplicate-checking logic</li>
+              <li>Phone alerts through Bark and WeChat</li>
+              <li>Keyword search on the marketplace tested by hand (September 2026)</li>
+              <li>Docker packages for the website and the collector</li>
+            </ul>
+          </div>
+          <div class="status-card status-next">
+            <h3>Next</h3>
+            <ul>
+              <li>Finish deploying both parts to a cloud server</li>
+              <li>Run the collector continuously</li>
+              <li>Match listing photos against my saved reference images</li>
+              <li>Add accounts so friends can keep their own wishlists</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Glossary</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td>Anime merch (谷子)</td><td>Official merchandise from anime and manga series, such as photo cards, can badges, and acrylic stands</td></tr>
+              <tr><td>WTS (出物)</td><td>Want to sell: a regular sale listing</td></tr>
+              <tr><td>WTB (求收)</td><td>Want to buy: a collector looking for an item</td></tr>
+              <tr><td>WTT (交换)</td><td>Want to trade: swapping items instead of selling</td></tr>
+              <tr><td>Xianyu / Goofish (闲鱼)</td><td>Alibaba's second-hand marketplace in China</td></tr>
+              <tr><td>Bark</td><td>An open-source iPhone app that receives custom push notifications</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Credits</h2>
+        <p>
+          A personal project. I designed the product and its rules, and the code was written with
+          ChatGPT Codex under my direction. Push notifications use the open-source
+          <a href="https://github.com/Finb/Bark" target="_blank" rel="noopener">Bark</a> app. The source code is
+          kept private while the project is in progress.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Aki Wang</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
