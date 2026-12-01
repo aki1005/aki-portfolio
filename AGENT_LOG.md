@@ -113,6 +113,26 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 5: 2026-11-30, second work item (Anime Merch Radar)
+
+**What I asked for**
+- Present the first half of my anime merch alert project: I used AI to write a script that keeps checking a second-hand marketplace for items on my keyword wishlist and pushes new listings to my phone. It is moving to the cloud but isn't finished.
+- Look up the standard English terms for the trading vocabulary.
+
+**What the agent did**
+- Checked English terms used by collectors: WTS / WTB / WTT for sale, wanted, and trade posts; "Xianyu (Goofish / Idle Fish)" for Alibaba's second-hand marketplace; Bark as an open-source iPhone push app.
+- Ran a copy of my app locally (outside both repos, without the reference photos taken from other people's posts), created its local database with my one real keyword, and took screenshots with headless Chrome. Only the desktop view was used, since the app's own phone layout isn't finished.
+- Created `projects/anime-merch-radar.html` as a product case study: the problem, a 5-step flow diagram, annotated screenshots, key product decisions, a done/next status, a glossary, and credits. All details come from the project's code, configuration, and notes.
+- Split the homepage Work section into "Data & Business Analytics" and "Products & Side Projects".
+- Tested at desktop and phone widths: no sideways scrolling, and all images load.
+
+**Commits**
+- Add Anime Merch Radar screenshots
+- Add Anime Merch Radar product case study page
+- Split Work into analytics and product groups, add radar card
+
+---
+
 <!--
 Template for new sessions:
 
