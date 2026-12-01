@@ -131,6 +131,9 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Add Anime Merch Radar product case study page
 - Split Work into analytics and product groups, add radar card
 
+**Design round: English labels for the Chinese interface**
+- Since the app's interface is in Chinese and this is an English assignment, I asked for English notes under the screenshots. The agent added an "Interface labels in English" box under each screenshot that pairs each Chinese label with its English meaning, and removed the Chinese terms from the glossary.
+
 ---
 
 <!--
