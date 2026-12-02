@@ -145,9 +145,15 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Read the slides and chart data in my presentation (kept on my computer, not added to the repo). It pointed out that the deck contains internal company figures and asked whether to publish only the method or the data too. I confirmed I have permission to share the figures.
 - Left out my personal introduction slide and the internal staff IDs on the thank-you slide.
 - Created `projects/maplestory-performance.html`: background, the four-step approach, five findings (lifecycle trend, paying-user tiers, P&L, marketing and channels, 2025 anniversary campaign), recommendations, what I learned, and credits.
-- Redrew every chart in English with HTML and SVG instead of screenshots of the Chinese slides: monthly gross bookings, MAU (indexed, because the original units weren't labeled), paying rate, stacked bars for spending tiers, controllable costs, and marketing mix, and a bar chart of new players by ad platform. Numbers come directly from the slide chart data; it corrected one figure it had miscalculated (players aged 25–40 are 66%, not 57%).
+- Redrew every chart in English with HTML and SVG instead of screenshots of the Chinese slides: monthly gross bookings, MAU, paying rate, stacked bars for spending tiers, controllable costs, and marketing mix, and a bar chart of new players by ad platform. Numbers come directly from the slide chart data; it corrected one figure it had miscalculated (players aged 25–40 are 66%, not 57%).
 - Added a homepage card in "Data & Business Analytics" with a chart thumbnail.
 - Tested at 1440px and 375px: no sideways page scrolling; on a phone the trend charts scroll sideways inside their card.
+
+**Design round: English tables and corrections**
+- I asked for the slide content plus separate English tables. The agent added a "Data tables (English)" section with 10 tables (player profile, monthly trend, paying tiers, controllable costs, marketing mix, ad platforms, anniversary budget and content results).
+- Fixed the numbered "How I approached it" steps, which rendered on top of each other.
+- After I shared my slides, the agent corrected the data from them: actual MAU (3.56 million at launch, about 200,000 in year two) instead of an index, 30-day retention and ROI by ad platform, and creator posts down 17% (not up).
+- I decided to show only game-related content, so the internship reflection section was removed.
 
 **Commits**
 - Add chart styles for HTML and SVG charts
