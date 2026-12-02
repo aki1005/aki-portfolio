@@ -154,6 +154,7 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Fixed the numbered "How I approached it" steps, which rendered on top of each other.
 - After I shared my slides, the agent corrected the data from them: actual MAU (3.56 million at launch, about 200,000 in year two) instead of an index, 30-day retention and ROI by ad platform, and creator posts down 17% (not up).
 - I decided to show only game-related content, so the internship reflection section was removed.
+- I exported slides 3–7 as images myself. The agent compressed them to WebP (about 125–195 KB each) and placed each original Chinese slide under its matching section, with a caption pointing to the English data tables. My self-introduction and thank-you slides are not included.
 
 **Commits**
 - Add chart styles for HTML and SVG charts
