@@ -167,6 +167,25 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 7: 2026-12-02, fourth work item (College-Town Home Sales Explorer)
+
+**What I asked for**
+- Use my Website Project Part 2 site (https://aki1005.github.io/campustown-home-sales/) as a work item. The assignment says this site can count as one of the business analytics items.
+
+**What the agent did**
+- Read the live site, its README, and its agent log, and copied the ten answers exactly as the site shows them.
+- Took screenshots of the dashboard, the Q1 and Q4 charts, and the data quality section with headless Chrome (using a local copy of the site that showed one section at a time), then compressed them to WebP.
+- Created `projects/college-town-home-sales.html`: what the site does, a table of all ten questions and answers, three selected findings with screenshots, how I worked with GitHub Copilot and what checking caught, and the dataset citation. The page links to the live site and the repository.
+- Added a homepage card in "Data & Business Analytics" and more spacing under the buttons at the top of project pages.
+- Tested at desktop and 375px phone widths: no sideways scrolling, and all images load.
+
+**Commits**
+- Add College-Town Home Sales screenshots
+- Add College-Town Home Sales project page
+- Add home sales card to homepage
+
+---
+
 <!--
 Template for new sessions:
 
