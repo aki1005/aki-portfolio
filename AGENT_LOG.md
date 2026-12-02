@@ -156,6 +156,10 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - I decided to show only game-related content, so the internship reflection section was removed.
 - I exported slides 3–7 as images myself. The agent compressed them to WebP (about 125–195 KB each) and placed each original Chinese slide under its matching section, with a caption pointing to the English data tables. My self-introduction and thank-you slides are not included.
 
+**Fact check**
+- I asked the agent to re-check every figure and conclusion. It compared each number on the page with the slide images and the chart data, and recomputed the derived figures (cost totals, margins, ratios, shares). All the numbers matched.
+- It corrected wording that went beyond the slides: revenue is not net of platform fees (channel costs are a separate line), so the definition now says it differs from gross bookings because of deferral; the paying rate did not rise overall, so the text now describes what drove its swings; channel and content costs are described as about three quarters of total costs; Apple Search Ads is no longer said to bring in more players than Douyin (the two were about equal), and Douyin and Bilibili are described as meeting long-term expectations, as the slide says; "hashtag views" became "content views"; and "next year's budget" became "future marketing priorities".
+
 **Commits**
 - Add chart styles for HTML and SVG charts
 - Add MapleStory M business performance project page
