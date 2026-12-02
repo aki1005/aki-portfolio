@@ -136,6 +136,26 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 6: 2026-12-01, third work item (MapleStory M, Tencent internship)
+
+**What I asked for**
+- Add my Tencent internship analysis of the mobile game MapleStory M as a third business analytics project, with the charts and conclusions from my presentation written in English.
+
+**What the agent did**
+- Read the slides and chart data in my presentation (kept on my computer, not added to the repo). It pointed out that the deck contains internal company figures and asked whether to publish only the method or the data too. I confirmed I have permission to share the figures.
+- Left out my personal introduction slide and the internal staff IDs on the thank-you slide.
+- Created `projects/maplestory-performance.html`: background, the four-step approach, five findings (lifecycle trend, paying-user tiers, P&L, marketing and channels, 2025 anniversary campaign), recommendations, what I learned, and credits.
+- Redrew every chart in English with HTML and SVG instead of screenshots of the Chinese slides: monthly gross bookings, MAU (indexed, because the original units weren't labeled), paying rate, stacked bars for spending tiers, controllable costs, and marketing mix, and a bar chart of new players by ad platform. Numbers come directly from the slide chart data; it corrected one figure it had miscalculated (players aged 25–40 are 66%, not 57%).
+- Added a homepage card in "Data & Business Analytics" with a chart thumbnail.
+- Tested at 1440px and 375px: no sideways page scrolling; on a phone the trend charts scroll sideways inside their card.
+
+**Commits**
+- Add chart styles for HTML and SVG charts
+- Add MapleStory M business performance project page
+- Add MapleStory M card to homepage
+
+---
+
 <!--
 Template for new sessions:
 
