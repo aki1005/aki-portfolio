@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College-Town Home Sales Explorer | Aki Wang</title>
+  <meta name="description" content="An interactive website that analyzes 35,442 home sales across 18 college towns and 11 campus areas, built with a coding agent.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">Aki Wang</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project">
+    <section class="project-hero">
+      <div class="container narrow">
+        <a href="../index.html#work" class="back-link">← All work</a>
+        <p class="eyebrow">Data Analytics · Interactive Website</p>
+        <h1>College-Town Home Sales Explorer</h1>
+        <p class="lead">
+          A public website that analyzes 35,442 completed home sales around college towns. It answers
+          ten business questions about prices, price trends, time on market, property taxes, and distance
+          to campus, and includes an interactive dashboard for filtering and comparing locations.
+        </p>
+        <div class="hero-actions">
+          <a href="https://aki1005.github.io/campustown-home-sales/" class="btn btn-primary" target="_blank" rel="noopener">Open the live site</a>
+          <a href="https://github.com/aki1005/campustown-home-sales" class="btn btn-ghost" target="_blank" rel="noopener">View the code</a>
+        </div>
+        <dl class="project-meta">
+          <div><dt>Course</dt><dd>Website Project, Part 2 (Final Project), UIUC</dd></div>
+          <div><dt>My role</dt><dd>Individual project: I directed the coding agent, checked every number, and decided the design</dd></div>
+          <div><dt>Built with</dt><dd>HTML, CSS, JavaScript, and SVG charts; GitHub Copilot as the coding agent; GitHub Pages</dd></div>
+          <div><dt>Data</dt><dd>35,442 sales in 18 cities and 11 campus areas, collected March 2026</dd></div>
+          <div><dt>Timeline</dt><dd>November 2026</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>What the site does</h2>
+        <p>
+          The site loads the raw CSV file in the browser and computes every statistic from it, so nothing is
+          typed in by hand. Each question has its own chart, a short written answer, and a table with the
+          exact values. Price analyses use sales from $10,000 through $5,000,000 unless a question says to use
+          all rows, and the page states the rule for each question.
+        </p>
+        <figure class="figure">
+          <a href="../assets/images/homesales/dashboard.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/homesales/dashboard.webp" alt="Dashboard with filters, summary numbers, a median price chart by city, and a location map" loading="lazy" width="1600" height="1983">
+          </a>
+          <figcaption>The interactive dashboard. Filters for location, year, bedrooms, price, living area, and property features update the summary, chart, map, location comparison, and sortable results table together. A share link saves the current filters.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>The ten questions and answers</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+            <tbody>
+              <tr><td>Q1. Which city has the highest median sale price?</td><td>Davis, CA at $889,000. Urbana, IL is the lowest at $229,900.</td></tr>
+              <tr><td>Q2. Where is the gap between mean and median price largest?</td><td>Athens, GA: mean $491,377 vs median $370,000, a 32.8% gap, because a few very expensive sales pull the mean up.</td></tr>
+              <tr><td>Q3. Do city rankings by mean price change after removing invalid prices?</td><td>Yes, for three cities: Athens, GA drops from 9th to 11th; Madison, WI rises from 10th to 9th; State College, PA rises from 11th to 10th.</td></tr>
+              <tr><td>Q4. How did median prices change by campus area from 2024 to 2025?</td><td>University of Illinois Urbana-Champaign rose the most (+7.6%). Only UC Davis (−1.7%) and UNC Chapel Hill (−4.6%) fell.</td></tr>
+              <tr><td>Q5. Where do homes sell fastest?</td><td>Illinois, Michigan, Virginia, and Wisconsin-Madison tie at 7.0 median days on market; University of Georgia is slowest at 27.0 days.</td></tr>
+              <tr><td>Q6. Which campus area has the highest property-tax burden?</td><td>University of Illinois Urbana-Champaign at 1.9% of sale price; Purdue is lowest at 0.6%.</td></tr>
+              <tr><td>Q7. Cheapest city for an exact bedroom count (interactive)</td><td>Example: for 1 bedroom, Urbana, IL has the lowest median at $82,500.</td></tr>
+              <tr><td>Q8. Fastest-selling city for a price range (interactive)</td><td>Example: for $10,000–$400,000, Champaign, IL; Madison, WI; and Savoy, IL tie at 6.0 median days.</td></tr>
+              <tr><td>Q9. Monthly sales for a city and year (interactive)</td><td>Example: Ann Arbor, MI in 2026 peaked in March with 53 sales.</td></tr>
+              <tr><td>Q10. How far from campus can a budget reach? (interactive)</td><td>Example: near Purdue, with up to $400,000 and at least 3 bedrooms, 3,169 sales match, at a median of 3.8 miles from campus.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Q7–Q10 have controls so visitors can choose their own inputs; the answers above are for the default selections.</p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Selected findings</h2>
+
+        <article class="finding">
+          <p class="finding-label">Q1 · Price levels</p>
+          <h3>Median prices range almost four times from Davis to Urbana</h3>
+          <p>
+            Davis, CA ($889,000) and Pittsboro, NC ($876,986) are the most expensive markets, while the
+            Champaign-Urbana area is the most affordable: Champaign at $240,000 and Urbana at $229,900.
+          </p>
+          <figure class="figure">
+            <a href="../assets/images/homesales/q1-median-price.webp" target="_blank" rel="noopener">
+              <img src="../assets/images/homesales/q1-median-price.webp" alt="Bar chart of median sale price for 18 cities, Davis highest" loading="lazy" width="1600" height="1448">
+            </a>
+            <figcaption>Q1 chart and table from the live site. Davis is highlighted as the highest median.</figcaption>
+          </figure>
+        </article>
+
+        <article class="finding">
+          <p class="finding-label">Q4 · Price trends</p>
+          <h3>The most affordable campus area grew the fastest</h3>
+          <p>
+            From 2024 to 2025, the median price around the University of Illinois rose 7.6%, from $245,000 to
+            $263,500, the largest increase of the 11 campus areas. Nine areas rose, and only the two most
+            expensive markets fell: UC Davis (−1.7%) and UNC Chapel Hill (−4.6%).
+          </p>
+          <figure class="figure">
+            <a href="../assets/images/homesales/q4-price-change.webp" target="_blank" rel="noopener">
+              <img src="../assets/images/homesales/q4-price-change.webp" alt="Dumbbell chart comparing 2024 and 2025 median prices for 11 campus areas" loading="lazy" width="1600" height="2049">
+            </a>
+            <figcaption>Q4 dumbbell chart: each row connects the 2024 and 2025 median for one campus area.</figcaption>
+          </figure>
+        </article>
+
+        <article class="finding">
+          <p class="finding-label">P1 · Data quality</p>
+          <h3>Treating missing dates as zero makes homes look like they sell almost twice as fast</h3>
+          <p>
+            Days on market is the contract date minus the list date, but 7,400 of 35,442 records (20.9%) are
+            missing one of those dates. If the blanks are counted as zero days, the median is 6.0 days. Using only
+            records with both dates, the median is 11.0 days, so the shortcut understates it by 5 days.
+          </p>
+          <p>
+            The missing dates are not random: they are most common in Pittsboro (38.0%), Iowa City (34.6%), and
+            State College (32.8%). So any city-level days-on-market figure should say it covers only sales with
+            known timing.
+          </p>
+          <figure class="figure">
+            <a href="../assets/images/homesales/p1-data-quality.webp" target="_blank" rel="noopener">
+              <img src="../assets/images/homesales/p1-data-quality.webp" alt="Data quality section comparing two ways of handling missing dates, with missing-date rates by city" loading="lazy" width="1600" height="2214">
+            </a>
+            <figcaption>The data quality write-up on the live site, with the comparison table and the five cities with the most missing dates.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Working with a coding agent</h2>
+        <p>
+          I built the site by directing GitHub Copilot. My job was to give clear
+          instructions, check the results, and decide how the site should look and work. A few examples of
+          what checking caught:
+        </p>
+        <ul class="takeaways">
+          <li><strong>A parsing bug.</strong> The first draft split CSV rows on every comma, which would break university names that contain commas. I caught it and had the agent switch to a quote-aware parser.</li>
+          <li><strong>Independent checks.</strong> The answers were recomputed separately in Python and compared with the browser output before I accepted each chart.</li>
+          <li><strong>Mobile layout.</strong> A chart caused sideways scrolling on phones; I had the agent fix it and confirmed the page fits a 390px screen.</li>
+        </ul>
+        <p>
+          Every session is recorded in the project's agent log in the <a href="https://github.com/aki1005/campustown-home-sales" target="_blank" rel="noopener">repository</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Credits</h2>
+        <p>
+          Data: College-town home sales dataset, version 1.0 (2026). University of Illinois–Deloitte Foundation
+          Center for Business Emerging Technologies. Data collected March 2026. This was an individual course
+          project built with GitHub Copilot as the coding agent.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Aki Wang</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

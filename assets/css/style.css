@@ -995,6 +995,10 @@ th.num {
   color: var(--muted);
 }
 
+.project-hero .hero-actions {
+  margin: 24px 0 32px;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 820px) {
   .hero {
