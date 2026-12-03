@@ -389,6 +389,30 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 18: 2026-12-03, travel map and photo gallery
+
+**What I asked for**
+- A map of places I've visited. Clicking a place should pop out my photos. I'll send photos in batches and say where each batch is from. The first batch was 7 photos from Japan: Tokyo, Yamanashi, Osaka, Fukuoka, Kamakura, Mt. Aso, and Kyushu.
+
+**What the agent did**
+- Checked the photos for hidden location data (none), then saved them as compressed WebP files with small thumbnails in assets/images/travel/.
+- Added a Travel tab to the homepage tab bar (About · Analytics · Products · Travel · Contact).
+- Built an interactive map with Leaflet: a pulsing pin for each place, a tooltip on hover, zoom buttons, and a list of places beside the map. Pins are at city level only.
+- Clicking a pin, a place name, or any photo opens a full-screen viewer. It shows the place name in English and Japanese and a short caption, with arrows, a thumbnail strip, left/right keys, swipe on phones, and Esc or a click outside to close.
+- Added a masonry grid of all the photos under the map, so the gallery also works without JavaScript.
+- The Travel flip card in About now links to the map.
+- Problem found while testing: the first map style (CARTO) now requires an API key and showed "API KEY REQUIRED". Switched to Esri's light gray basemap, which needs no key, and tinted it to match the site.
+- Checked desktop and a 375px phone screen: five tabs fit, no sideways scrolling, and the viewer works by mouse, keyboard, and touch. On phones, one finger scrolls the page instead of dragging the map.
+
+**What I reviewed or changed**
+- Chose the places and photos.
+
+**Commits**
+- Add first batch of travel photos (Japan)
+- Add Travel tab with an interactive map and photo viewer
+
+---
+
 <!--
 Template for new sessions:
 
