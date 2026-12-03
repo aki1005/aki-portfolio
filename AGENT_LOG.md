@@ -496,6 +496,25 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 23: 2026-12-03, Perth and a cleaner world view
+
+**What I asked for**
+- Add two photos from Perth.
+
+**What the agent did**
+- Recognized the photos as Rottnest Island, just off Perth: clear turquoise water and a quokka. Named the place "Perth" with "Rottnest Island" underneath, pinned it on the island, and used the quokka as the cover. Checked for location data (none) and saved them as WebP.
+- With six countries, the world view needed tidying:
+  - The two US group pins overlapped each other. Groups now keep merging until no pins overlap, so the US shows as one "United States" pin at world zoom.
+  - The map can no longer zoom or pan past the edge of the world map, which removes the gray band. The map is 20px shorter so the whole world still fits.
+  - The country buttons are now one row you can swipe sideways, instead of wrapping to a second line.
+- The gallery now has 23 photos from 16 places in 6 countries.
+- Checked desktop and a 375px phone screen.
+
+**Commits**
+- Add Perth and tidy the world map view
+
+---
+
 <!--
 Template for new sessions:
 
