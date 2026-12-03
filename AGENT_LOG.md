@@ -305,6 +305,28 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 14: 2026-12-03, a more polished look from two references
+
+**What I asked for**
+- Make the site feel a bit more premium, using two designs I liked on getdesign.md as references: Cap (sky-blue hero with clouds, centered headline, big floating product card) and Portal (elegant serif headlines, lots of white space, handwritten notes).
+
+**What the agent did**
+- Looked at both reference pages and took the general style, without copying any content or assets.
+- Homepage hero: a periwinkle sky gradient with faint stars and slowly drifting soft clouds, a centered serif headline, a white "See my work" pill and a glass-style "Email me" pill. The analyst illustration now floats as a larger card where the sky fades into the page, with a handwritten note and an arrow ("psst, click me! I shuffle the data") on desktop.
+- The header is transparent over the sky and turns solid once you scroll or open the phone menu.
+- Type: headings use Instrument Serif and small notes use Caveat; card titles and body text stay in Inter.
+- Colors: the accent moves from navy to periwinkle blue. The active section tile uses a blue gradient, work-card tags use the accent color, and the contact card has a soft blue tint.
+- The new fonts and colors also apply to the project pages, so the whole site matches.
+- Checked desktop, a 375px phone screen, the phone menu, and a project page: no sideways scrolling and no console errors. The cloud drift turns off when "reduce motion" is on.
+
+**What I reviewed or changed**
+- Design round based on my two references.
+
+**Commits**
+- Restyle site with a sky hero and editorial serif type
+
+---
+
 <!--
 Template for new sessions:
 
