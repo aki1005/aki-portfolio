@@ -19,6 +19,10 @@
       "local": "",
       "cover": "la-santa-monica-route66",
       "region": "North America"
+    },
+    "South Korea": {
+      "local": "대한민국",
+      "region": "Asia"
     }
   },
   "places": [
@@ -302,6 +306,23 @@
           "h": 1200,
           "alt": "Van Gogh's painting The Starry Night hanging in a dark frame on a gallery wall",
           "caption": "Van Gogh's The Starry Night at MoMA."
+        }
+      ]
+    },
+    {
+      "id": "seoul",
+      "name": "Seoul",
+      "local": "서울",
+      "country": "South Korea",
+      "lat": 37.5665,
+      "lng": 126.978,
+      "photos": [
+        {
+          "file": "seoul-pc-cafe-ramyeon",
+          "w": 1200,
+          "h": 1600,
+          "alt": "Bowls of ramyeon and tteokbokki with two iced green drinks on a desk at a T1 Base Camp PC café",
+          "caption": "Ramyeon, tteokbokki, and iced drinks at a T1 Base Camp PC café."
         }
       ]
     }
