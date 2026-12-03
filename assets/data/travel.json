@@ -33,6 +33,15 @@
       "local": "Aotearoa",
       "region": "Oceania",
       "cover": "nz-lake-tekapo-sunset"
+    },
+    "Thailand": {
+      "local": "ประเทศไทย",
+      "region": "Asia"
+    },
+    "Singapore": {
+      "local": "",
+      "region": "Asia",
+      "cover": "singapore-river-mbs"
     }
   },
   "places": [
@@ -422,6 +431,48 @@
           "h": 900,
           "alt": "Mountains glowing pink and orange at sunset above a pale blue Lake Tekapo, with golden grass in front",
           "caption": "Sunset turning the mountains pink above Lake Tekapo."
+        }
+      ]
+    },
+    {
+      "id": "phuket",
+      "name": "Phuket",
+      "local": "ภูเก็ต",
+      "country": "Thailand",
+      "lat": 7.8804,
+      "lng": 98.3923,
+      "photos": [
+        {
+          "file": "phuket-banana-beach",
+          "w": 1200,
+          "h": 1600,
+          "alt": "A white sculpted mirror on a sandy beach reflecting turquoise water and a longtail boat, with the words Banana Beach Koh Hey",
+          "caption": "A mirror on Banana Beach, on a small island off Phuket."
+        }
+      ]
+    },
+    {
+      "id": "singapore",
+      "name": "Singapore",
+      "local": "Singapura",
+      "country": "Singapore",
+      "lat": 1.2903,
+      "lng": 103.8519,
+      "cover": "singapore-river-mbs",
+      "photos": [
+        {
+          "file": "singapore-jewel-vortex",
+          "w": 1200,
+          "h": 1600,
+          "alt": "The Rain Vortex indoor waterfall falling through a glass dome surrounded by tropical plants at Jewel Changi Airport",
+          "caption": "The Rain Vortex at Jewel Changi Airport."
+        },
+        {
+          "file": "singapore-river-mbs",
+          "w": 1600,
+          "h": 1200,
+          "alt": "A white arched bridge over the Singapore River with Marina Bay Sands and city towers in the background",
+          "caption": "The Singapore River, with Marina Bay Sands behind."
         }
       ]
     }
