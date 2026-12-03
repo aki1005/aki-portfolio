@@ -50,7 +50,7 @@
     img.alt = ph.alt;
     img.width = ph.w;
     img.height = ph.h;
-    placeEl.textContent = ph.place.name + " · " + ph.place.local;
+    placeEl.textContent = ph.place.name + (ph.place.local !== ph.place.name ? " · " + ph.place.local : "");
     textEl.textContent = ph.caption;
     countEl.textContent = (current + 1) + " / " + photos.length;
     thumbs.querySelectorAll(".lb-thumb").forEach(function (b, k) {
@@ -133,7 +133,7 @@
   countries.forEach(function (c) {
     const head = document.createElement("li");
     head.className = "place-group";
-    head.textContent = c.name + (c.local ? " · " + c.local : "");
+    head.textContent = c.name + (c.local && c.local !== c.name ? " · " + c.local : "");
     listEl.appendChild(head);
     c.places.forEach(function (place) {
       const li = document.createElement("li");
@@ -145,7 +145,7 @@
         '<span class="place-name"></span><span class="place-local"></span>' +
         '<span class="place-count"></span>';
       b.querySelector(".place-name").textContent = place.name;
-      b.querySelector(".place-local").textContent = place.local;
+      b.querySelector(".place-local").textContent = place.local !== place.name ? place.local : c.name;
       b.querySelector(".place-count").textContent = place.photos.length + (place.photos.length > 1 ? " photos" : " photo");
       b.addEventListener("click", function () {
         if (!map) { open(place.firstIndex); return; }
@@ -196,7 +196,7 @@
       '<div class="pp pp-n' + n + '">' +
       '<div class="pp-stack">' + stack + "</div>" +
       '<div class="pp-meta">' +
-      '<span class="pp-name">' + place.name + ' <span class="pp-local">' + place.local + "</span></span>" +
+      '<span class="pp-name">' + place.name + (place.local !== place.name ? ' <span class="pp-local">' + place.local + "</span>" : "") + "</span>" +
       '<span class="pp-count">' + count + " · click a photo to enlarge</span>" +
       "</div></div>"
     );
@@ -285,58 +285,96 @@
       });
       markers[place.id] = m;
     });
-    // One pin per country when zoomed out, so nearby cities don't pile up
-    const countryLayer = L.layerGroup();
+    // Zoomed out, nearby pins are grouped so they don't pile up:
+    // continent pins (whole world) -> country pins -> city pins
     const placeLayer = L.layerGroup();
+    const countryLayer = L.layerGroup();
+    const regionLayer = L.layerGroup();
     Object.keys(markers).forEach(function (k) {
       map.removeLayer(markers[k]);
       placeLayer.addLayer(markers[k]);
     });
-    countries.forEach(function (c) {
+
+    function groupPin(lat, lng, cover, count, label, target) {
       const icon = L.divIcon({
         className: "map-pin map-pin-country",
         html:
-          '<span class="map-pin-photo" style="background-image:url(' + ((countryInfo[c.name] || {}).coverThumb || c.places[0].photos[0].thumb) + ')"></span>' +
-          '<span class="map-pin-badge">' + c.places.length + "</span>" +
-          '<span class="map-pin-label">' + c.name + "</span>",
+          '<span class="map-pin-photo" style="background-image:url(' + cover + ')"></span>' +
+          '<span class="map-pin-badge">' + count + "</span>" +
+          '<span class="map-pin-label">' + label + "</span>",
         iconSize: [52, 52],
         iconAnchor: [26, 26]
       });
-      const m = L.marker([c.lat, c.lng], {
+      const m = L.marker([lat, lng], {
         icon: icon,
-        title: c.name + ": " + c.places.length + " places",
+        title: label + ": " + count + (count > 1 ? " places" : " place"),
         keyboard: true,
         riseOnHover: true
       });
-      m.on("click", function () { goTo(c.name); });
+      m.on("click", function () { goTo(target); });
       m.on("keypress", function (e) {
-        if (e.originalEvent.key === "Enter") goTo(c.name);
+        if (e.originalEvent.key === "Enter") goTo(target);
       });
-      countryLayer.addLayer(m);
+      return m;
+    }
+
+    function coverOf(c) {
+      return (countryInfo[c.name] || {}).coverThumb || c.places[0].photos[0].thumb;
+    }
+
+    countries.forEach(function (c) {
+      countryLayer.addLayer(groupPin(c.lat, c.lng, coverOf(c), c.places.length, c.name, c.name));
+    });
+
+    // Continents: a continent with one country just shows that country
+    const regions = [];
+    countries.forEach(function (c) {
+      const name = (countryInfo[c.name] || {}).region || c.name;
+      let r = regions.find(function (x) { return x.name === name; });
+      if (!r) { r = { name: name, countries: [] }; regions.push(r); }
+      r.countries.push(c);
+    });
+    regions.forEach(function (r) {
+      const ps = [].concat.apply([], r.countries.map(function (c) { return c.places; }));
+      r.places = ps;
+      if (r.countries.length === 1) {
+        const c = r.countries[0];
+        regionLayer.addLayer(groupPin(c.lat, c.lng, coverOf(c), c.places.length, c.name, c.name));
+      } else {
+        const lat = ps.reduce(function (n, p) { return n + p.lat; }, 0) / ps.length;
+        const lng = ps.reduce(function (n, p) { return n + p.lng; }, 0) / ps.length;
+        regionLayer.addLayer(groupPin(lat, lng, coverOf(r.countries[0]), ps.length, r.name, "region:" + r.name));
+      }
     });
 
     const CITY_ZOOM = 4;
+    const COUNTRY_ZOOM = 2.75;
     function updateLayers() {
-      const showCities = map.getZoom() >= CITY_ZOOM || countries.length < 2;
-      if (showCities) {
-        if (map.hasLayer(countryLayer)) map.removeLayer(countryLayer);
-        if (!map.hasLayer(placeLayer)) map.addLayer(placeLayer);
-      } else {
-        if (map.hasLayer(placeLayer)) map.removeLayer(placeLayer);
-        if (!map.hasLayer(countryLayer)) map.addLayer(countryLayer);
-      }
+      const z = map.getZoom();
+      let want = placeLayer;
+      if (countries.length > 1 && z < CITY_ZOOM) want = countryLayer;
+      if (regions.length < countries.length && z < COUNTRY_ZOOM) want = regionLayer;
+      [placeLayer, countryLayer, regionLayer].forEach(function (layer) {
+        if (layer === want) { if (!map.hasLayer(layer)) map.addLayer(layer); }
+        else if (map.hasLayer(layer)) map.removeLayer(layer);
+      });
     }
     map.on("zoomend", updateLayers);
 
     function boundsFor(name) {
-      const list = name === "all" ? places : countries.find(function (c) { return c.name === name; }).places;
+      let list = places;
+      if (name.indexOf("region:") === 0) {
+        list = regions.find(function (r) { return "region:" + r.name === name; }).places;
+      } else if (name !== "all") {
+        list = countries.find(function (c) { return c.name === name; }).places;
+      }
       return L.latLngBounds(list.map(function (p) { return [p.lat, p.lng]; }));
     }
 
     function goTo(name) {
       map.closePopup();
       const b = boundsFor(name);
-      const opts = { padding: [56, 56], maxZoom: 7 };
+      const opts = { padding: [80, 80], maxZoom: 7 };
       map.flyToBounds(b, Object.assign(opts, { duration: 0.9 }));
       setRegion(name);
     }

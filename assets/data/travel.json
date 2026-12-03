@@ -2,11 +2,18 @@
   "countries": {
     "Japan": {
       "local": "日本",
-      "cover": "kamakura-enoden"
+      "cover": "kamakura-enoden",
+      "region": "Asia"
     },
     "Italy": {
       "local": "Italia",
-      "cover": "rome-trevi-fountain"
+      "cover": "rome-trevi-fountain",
+      "region": "Europe"
+    },
+    "France": {
+      "local": "France",
+      "cover": "paris-eiffel-street",
+      "region": "Europe"
     }
   },
   "places": [
@@ -175,6 +182,38 @@
           "h": 1600,
           "alt": "The white marble Gothic facade and spires of Milan Cathedral against a blue sky",
           "caption": "The Gothic facade of Milan Cathedral."
+        }
+      ]
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "local": "Paris",
+      "country": "France",
+      "lat": 48.8566,
+      "lng": 2.3522,
+      "cover": "paris-eiffel-street",
+      "photos": [
+        {
+          "file": "paris-eiffel-street",
+          "w": 1200,
+          "h": 1600,
+          "alt": "The Eiffel Tower rising above a Paris street lined with cream stone buildings and a café with a red awning",
+          "caption": "The Eiffel Tower peeking out at the end of a Paris street."
+        },
+        {
+          "file": "paris-louvre-winged-victory",
+          "w": 1200,
+          "h": 1600,
+          "alt": "The Winged Victory of Samothrace, a headless winged marble statue on a ship's prow, against a stone wall",
+          "caption": "The Winged Victory of Samothrace at the Louvre."
+        },
+        {
+          "file": "paris-louvre-psyche-cupid",
+          "w": 1276,
+          "h": 1276,
+          "alt": "Canova's marble sculpture of Cupid embracing Psyche, with large wings, in soft daylight",
+          "caption": "Canova's Psyche Revived by Cupid's Kiss at the Louvre."
         }
       ]
     }
