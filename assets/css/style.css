@@ -762,45 +762,6 @@ th.num {
   object-position: top;
 }
 
-/* English notes for screenshots of a Chinese interface */
-.ui-notes {
-  margin: 4px 0 32px;
-  padding: 16px 20px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  font-size: 0.88rem;
-}
-
-.figure-pair .ui-notes {
-  margin: 16px 0 0;
-}
-
-.ui-notes-title {
-  margin: 0 0 10px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.ui-notes dl {
-  display: grid;
-  grid-template-columns: minmax(120px, 38%) 1fr;
-  gap: 8px 16px;
-  margin: 0;
-}
-
-.ui-notes dt {
-  color: var(--muted);
-}
-
-.ui-notes dd {
-  margin: 0;
-  color: var(--ink);
-}
-
 /* Status cards */
 .status-grid {
   display: grid;
@@ -1152,15 +1113,6 @@ th.num {
   .figure-pair,
   .status-grid {
     grid-template-columns: 1fr;
-  }
-
-  .ui-notes dl {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
-
-  .ui-notes dd {
-    margin-bottom: 10px;
   }
 
   .chart {
