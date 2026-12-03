@@ -262,6 +262,27 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 12: 2026-12-03, marketplace wording and a small flow chart
+
+**What I asked for**
+- Write 闲鱼 as "second-hand marketplace (Xianyu)" everywhere instead of just "Xianyu".
+- Fill the empty space under the wishlist screenshot with a small flow chart.
+
+**What the agent did**
+- Reworded the three mentions: the problem section, the wishlist hotspot note, and the glossary.
+- Added a compact flow chart, "What happens to one new listing": new listing found → for sale or auction? → within my price cap? → not seen before? → sent to my phone, with dashed side exits for listings that are dropped, skipped, or already seen. It is plain HTML/CSS, so the text stays sharp and readable.
+- Picked a one-listing view on purpose, because the page already has a five-step "How it works" list.
+- Checked desktop and a 375px phone screen: no sideways scrolling.
+
+**What I reviewed or changed**
+- Design round: shortened the last box to "Sent to my phone" so it fits on one line.
+
+**Commits**
+- Call Xianyu the second-hand marketplace everywhere on radar page (also includes the flow chart markup)
+- Add listing decision flow chart under the wishlist screenshot
+
+---
+
 <!--
 Template for new sessions:
 
