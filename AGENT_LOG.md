@@ -186,6 +186,23 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 8: 2026-12-02, design round: interactive homepage illustration
+
+**What I asked for**
+- Add something interactive to the homepage, such as an animated character or a graphic related to my major.
+
+**What the agent did**
+- Replaced the "AW" circle in the hero with an interactive SVG illustration (`assets/js/hero.js`): a small analyst standing on top of a bar chart with a trend line.
+- The character's eyes follow the mouse and it blinks now and then. Clicking or tapping it (or pressing Enter/Space when it is focused) shuffles the bars; the character hops onto the new tallest bar and shows a short message in a speech bubble.
+- The bars have no labels or numbers, so the chart is decorative and doesn't present made-up data. Motion is turned off for visitors who choose reduced motion in their system settings.
+- Enlarged the character after the first preview and changed its sweater to a lighter blue so it stands out from the navy bar.
+- Tested at desktop and 375px phone widths: on phones the illustration sits above the introduction, with no sideways scrolling and no console errors.
+
+**Commits**
+- Add interactive analyst illustration to homepage hero
+
+---
+
 <!--
 Template for new sessions:
 
