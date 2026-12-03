@@ -26,7 +26,8 @@
     },
     "Australia": {
       "local": "",
-      "region": "Oceania"
+      "region": "Oceania",
+      "cover": "sydney-opera-house"
     },
     "New Zealand": {
       "local": "Aotearoa",
@@ -361,12 +362,38 @@
       ]
     },
     {
-      "id": "fox-glacier",
-      "name": "Fox Glacier",
-      "local": "West Coast",
+      "id": "sydney",
+      "name": "Sydney",
+      "local": "New South Wales",
+      "country": "Australia",
+      "lat": -33.8568,
+      "lng": 151.2153,
+      "cover": "sydney-opera-house",
+      "photos": [
+        {
+          "file": "sydney-harbour-bridge",
+          "w": 952,
+          "h": 1600,
+          "alt": "Sydney Harbour Bridge's steel arch over the harbour in late-afternoon light",
+          "caption": "Sydney Harbour Bridge in the late-afternoon sun."
+        },
+        {
+          "file": "sydney-opera-house",
+          "w": 1600,
+          "h": 900,
+          "alt": "The Sydney Opera House's white sail-shaped roofs glowing gold against a clear blue sky",
+          "caption": "The Opera House glowing gold before sunset."
+        }
+      ]
+    },
+    {
+      "id": "new-zealand",
+      "name": "New Zealand",
+      "local": "South Island",
       "country": "New Zealand",
-      "lat": -43.464,
-      "lng": 170.017,
+      "lat": -44.0,
+      "lng": 170.0,
+      "cover": "nz-lake-tekapo-sunset",
       "photos": [
         {
           "file": "nz-fox-glacier",
@@ -374,34 +401,14 @@
           "h": 900,
           "alt": "Fox Glacier flowing down between dark forested mountains under low clouds, seen across a golden field",
           "caption": "Fox Glacier between the mountains on a cloudy day."
-        }
-      ]
-    },
-    {
-      "id": "queenstown",
-      "name": "Queenstown",
-      "local": "Otago",
-      "country": "New Zealand",
-      "lat": -45.0312,
-      "lng": 168.6626,
-      "photos": [
+        },
         {
           "file": "nz-queenstown-lake",
           "w": 1600,
           "h": 900,
           "alt": "A calm deep-blue alpine lake with forested hills and mountains under a blue sky",
-          "caption": "A calm, deep-blue alpine lake under a clear sky."
-        }
-      ]
-    },
-    {
-      "id": "tekapo",
-      "name": "Lake Tekapo",
-      "local": "Canterbury",
-      "country": "New Zealand",
-      "lat": -44.0047,
-      "lng": 170.4771,
-      "photos": [
+          "caption": "A calm, deep-blue alpine lake on the South Island."
+        },
         {
           "file": "nz-lake-tekapo-sunset",
           "w": 1600,
