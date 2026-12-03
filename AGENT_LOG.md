@@ -327,6 +327,28 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 15: 2026-12-03, a girl analyst and a single tab bar
+
+**What I asked for**
+- Make the hero character a girl.
+- Put About me first.
+- Make the section picker look nicer, without the separate little boxes.
+
+**What the agent did**
+- Redrew the character as a girl: long dark hair with side-swept bangs, a pink bow, eyelashes, and a pink A-line dress with a white collar. She still follows the pointer with her eyes, blinks, and hops to the tallest bar when clicked.
+- Replaced the four separate tiles with one rounded bar. A blue gradient pill slides under the active section when you click, and the text turns white.
+- Reordered the sections to About me, Data & Analytics, Products, Contact, with About me open by default. "See my work" and the project pages' "All work" links still open Data & Analytics.
+- On phones the icons are hidden and "Data & Analytics" shortens to "Analytics" so all four fit in one row.
+- Checked desktop and a 375px phone screen: no sideways scrolling, the slider lines up, and the links work.
+
+**What I reviewed or changed**
+- Design round: chose one connected bar over separate cards.
+
+**Commits**
+- Make the analyst a girl, put About first, and use a sliding tab bar
+
+---
+
 <!--
 Template for new sessions:
 
