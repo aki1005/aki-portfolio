@@ -38,3 +38,56 @@
   update();
   window.addEventListener("scroll", update, { passive: true });
 })();
+
+// Email links: also copy the address and say so. If the visitor has no
+// mail app set up, a mailto link looks like it does nothing.
+(function () {
+  const links = document.querySelectorAll('a[href^="mailto:"]');
+  if (!links.length) return;
+
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.setAttribute("role", "status");
+  toast.setAttribute("aria-live", "polite");
+  document.body.appendChild(toast);
+  let timer = null;
+
+  function show(text) {
+    toast.textContent = text;
+    toast.classList.add("is-visible");
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      toast.classList.remove("is-visible");
+    }, 3200);
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    // Fallback for older browsers
+    return new Promise(function (resolve, reject) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      ok ? resolve() : reject();
+    });
+  }
+
+  links.forEach(function (link) {
+    link.addEventListener("click", function () {
+      const address = link.getAttribute("href").replace("mailto:", "").split("?")[0];
+      // The mailto link still opens the mail app if there is one
+      copy(address).then(
+        function () { show("Email address copied: " + address); },
+        function () { show("Email me at " + address); }
+      );
+    });
+  });
+})();
