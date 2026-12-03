@@ -589,8 +589,11 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - The preview card shows three polaroids and says "7 photos". The full-screen viewer steps through all of them.
 - The gallery now has 41 photos from 22 places in 9 countries.
 
+- Follow-up: I asked why the Hawaii card didn't show all seven photos. The card had been capped at three. It now fans out every photo (up to ten): places with more than three get smaller cards in a wider arc, and hovering one lifts it to the front.
+
 **Commits**
 - Add Hawaii (Big Island) to the travel map
+- Show every photo in the map preview card
 
 ---
 
