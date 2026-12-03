@@ -579,6 +579,21 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 28: 2026-12-03, Hawaii
+
+**What I asked for**
+- Add seven Hawaii photos.
+
+**What the agent did**
+- Recognized them as the Big Island: Kīlauea steaming, the Thurston Lava Tube, a sea turtle, a seaside porch, a farmers market, an iced latte with honeycomb candy, and Kona airport. Following my one-pin-per-place rule, all seven go under one "Hawaii" pin, with the volcano as the cover. Checked for location data (none) and saved them as WebP.
+- The preview card shows three polaroids and says "7 photos". The full-screen viewer steps through all of them.
+- The gallery now has 41 photos from 22 places in 9 countries.
+
+**Commits**
+- Add Hawaii (Big Island) to the travel map
+
+---
+
 <!--
 Template for new sessions:
 
