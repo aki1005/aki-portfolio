@@ -438,6 +438,27 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 20: 2026-12-03, Paris on the travel map
+
+**What I asked for**
+- Add three Paris photos to the travel map.
+
+**What the agent did**
+- My first send came in while the agent was still working and didn't arrive as files, so the agent asked me to send the photos again.
+- Recognized the photos: the Eiffel Tower seen down a Paris street, the Winged Victory of Samothrace, and Canova's Psyche Revived by Cupid's Kiss (both at the Louvre). Checked them for location data (none) and saved them as WebP. Added Paris and France to the travel data file and rebuilt with tools/build_travel.py.
+- Paris is close to Italy, so the France and Italy pins would overlap when zoomed out to the whole world. Added a continent level: the world view shows "Europe" and "Japan" pins, zooming in shows countries, then cities.
+- Hid repeated names where the local name matches the English one ("Paris Paris"), and added padding so pins near the edge aren't hidden under the zoom buttons.
+- The gallery now has 14 photos from 10 places in 3 countries.
+
+**What I reviewed or changed**
+- Chose the photos.
+
+**Commits**
+- Add Paris travel photos
+- Add Paris to the travel map with continent-level grouping
+
+---
+
 <!--
 Template for new sessions:
 
