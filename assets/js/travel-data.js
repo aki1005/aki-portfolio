@@ -370,6 +370,81 @@ window.TRAVEL_PLACES = [
     "coverThumb": "assets/images/travel/michigan-red-maple-thumb.webp"
   },
   {
+    "id": "hawaii",
+    "name": "Hawaii",
+    "local": "Big Island",
+    "country": "United States",
+    "lat": 19.6,
+    "lng": -155.5,
+    "cover": "hawaii-kilauea",
+    "photos": [
+      {
+        "file": "hawaii-kilauea",
+        "w": 1200,
+        "h": 1600,
+        "alt": "A plume of volcanic gas rising from Kīlauea's crater under a cloudy sky, with a small ʻōhiʻa tree in front",
+        "caption": "Kīlauea steaming in Hawaiʻi Volcanoes National Park.",
+        "src": "assets/images/travel/hawaii-kilauea.webp",
+        "thumb": "assets/images/travel/hawaii-kilauea-thumb.webp"
+      },
+      {
+        "file": "hawaii-lava-tube",
+        "w": 1200,
+        "h": 1600,
+        "alt": "A walkway leading into the dark mouth of a lava tube draped with ferns and moss",
+        "caption": "The fern-covered entrance to the Thurston Lava Tube.",
+        "src": "assets/images/travel/hawaii-lava-tube.webp",
+        "thumb": "assets/images/travel/hawaii-lava-tube-thumb.webp"
+      },
+      {
+        "file": "hawaii-sea-turtle",
+        "w": 1200,
+        "h": 1600,
+        "alt": "A green sea turtle lifting its head above clear, rippling water over rocks",
+        "caption": "A sea turtle popping up to say hello.",
+        "src": "assets/images/travel/hawaii-sea-turtle.webp",
+        "thumb": "assets/images/travel/hawaii-sea-turtle-thumb.webp"
+      },
+      {
+        "file": "hawaii-ocean-lanai",
+        "w": 1200,
+        "h": 1600,
+        "alt": "A view of the blue Pacific from a wooden seaside porch with green railings and hibiscus",
+        "caption": "The Pacific from a seaside porch.",
+        "src": "assets/images/travel/hawaii-ocean-lanai.webp",
+        "thumb": "assets/images/travel/hawaii-ocean-lanai-thumb.webp"
+      },
+      {
+        "file": "hawaii-fruit-market",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Tables of tropical fruit at a farmers market, including bananas, cacao pods, persimmons, and longan",
+        "caption": "Tropical fruit at a local farmers market.",
+        "src": "assets/images/travel/hawaii-fruit-market.webp",
+        "thumb": "assets/images/travel/hawaii-fruit-market-thumb.webp"
+      },
+      {
+        "file": "hawaii-honeycomb-latte",
+        "w": 1200,
+        "h": 1600,
+        "alt": "A hand holding an iced latte topped with crunchy honeycomb candy",
+        "caption": "An iced latte topped with honeycomb candy.",
+        "src": "assets/images/travel/hawaii-honeycomb-latte.webp",
+        "thumb": "assets/images/travel/hawaii-honeycomb-latte-thumb.webp"
+      },
+      {
+        "file": "hawaii-kona-airport",
+        "w": 1200,
+        "h": 1600,
+        "alt": "The open-air Kona International Airport entrance with palm trees and a stone sign",
+        "caption": "Kona's open-air airport under a clear blue sky.",
+        "src": "assets/images/travel/hawaii-kona-airport.webp",
+        "thumb": "assets/images/travel/hawaii-kona-airport-thumb.webp"
+      }
+    ],
+    "coverThumb": "assets/images/travel/hawaii-kilauea-thumb.webp"
+  },
+  {
     "id": "seoul",
     "name": "Seoul",
     "local": "서울",
