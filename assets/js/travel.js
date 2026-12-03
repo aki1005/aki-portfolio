@@ -2,6 +2,7 @@
 // Clicking a pin, a place in the list, or a photo tile opens the viewer.
 (function () {
   const places = window.TRAVEL_PLACES || [];
+  const countryInfo = window.TRAVEL_COUNTRIES || {};
   const mapEl = document.getElementById("travel-map");
   const listEl = document.getElementById("place-list");
   const grid = document.getElementById("photo-grid");
@@ -108,30 +109,55 @@
     });
   });
 
-  /* ---------- Place list ---------- */
-  const listItems = {};
+  /* ---------- Countries ---------- */
+  // Group places by country, keeping the order they appear in the data
+  const countries = [];
   places.forEach(function (place) {
-    const li = document.createElement("li");
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "place-btn";
-    b.innerHTML =
-      '<span class="place-pin" aria-hidden="true"></span>' +
-      '<span class="place-name"></span><span class="place-local"></span>' +
-      '<span class="place-count"></span>';
-    b.querySelector(".place-name").textContent = place.name;
-    b.querySelector(".place-local").textContent = place.local;
-    b.querySelector(".place-count").textContent = place.photos.length + (place.photos.length > 1 ? " photos" : " photo");
-    b.addEventListener("click", function () {
-      if (!map) { open(place.firstIndex); return; }
-      map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), 7), { duration: 0.8 });
-      map.once("moveend", function () { showCard(place.id, true); });
+    let c = countries.find(function (x) { return x.name === place.country; });
+    if (!c) {
+      c = { name: place.country, local: (countryInfo[place.country] || {}).local || "", places: [] };
+      countries.push(c);
+    }
+    c.places.push(place);
+  });
+  countries.forEach(function (c) {
+    c.photoCount = c.places.reduce(function (n, p) { return n + p.photos.length; }, 0);
+    c.lat = c.places.reduce(function (n, p) { return n + p.lat; }, 0) / c.places.length;
+    c.lng = c.places.reduce(function (n, p) { return n + p.lng; }, 0) / c.places.length;
+  });
+
+  /* ---------- Place list (grouped by country) ---------- */
+  const listItems = {};
+  const total = document.getElementById("place-total");
+  if (total) total.textContent = places.length + " places · " + photos.length + " photos";
+  countries.forEach(function (c) {
+    const head = document.createElement("li");
+    head.className = "place-group";
+    head.textContent = c.name + (c.local ? " · " + c.local : "");
+    listEl.appendChild(head);
+    c.places.forEach(function (place) {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "place-btn";
+      b.innerHTML =
+        '<span class="place-pin" aria-hidden="true"></span>' +
+        '<span class="place-name"></span><span class="place-local"></span>' +
+        '<span class="place-count"></span>';
+      b.querySelector(".place-name").textContent = place.name;
+      b.querySelector(".place-local").textContent = place.local;
+      b.querySelector(".place-count").textContent = place.photos.length + (place.photos.length > 1 ? " photos" : " photo");
+      b.addEventListener("click", function () {
+        if (!map) { open(place.firstIndex); return; }
+        map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), 7), { duration: 0.9 });
+        map.once("moveend", function () { showCard(place.id, true); });
+      });
+      b.addEventListener("mouseenter", function () { highlight(place.id); });
+      b.addEventListener("mouseleave", function () { if (!dialog.open) highlight(null); });
+      li.appendChild(b);
+      listEl.appendChild(li);
+      listItems[place.id] = b;
     });
-    b.addEventListener("mouseenter", function () { highlight(place.id); });
-    b.addEventListener("mouseleave", function () { if (!dialog.open) highlight(null); });
-    li.appendChild(b);
-    listEl.appendChild(li);
-    listItems[place.id] = b;
   });
 
   /* ---------- Map ---------- */
@@ -212,12 +238,11 @@
       maxZoom: 16
     }).addTo(map);
 
-    const bounds = [];
     places.forEach(function (place) {
       // Pin = a small round thumbnail of the place's first photo
       const icon = L.divIcon({
         className: "map-pin",
-        html: '<span class="map-pin-photo" style="background-image:url(' + place.photos[0].thumb + ')"></span>',
+        html: '<span class="map-pin-photo" style="background-image:url(' + (place.coverThumb || place.photos[0].thumb) + ')"></span>',
         iconSize: [38, 38],
         iconAnchor: [19, 19],
         popupAnchor: [0, -20]
@@ -259,9 +284,96 @@
         if (!dialog.open) highlight(null);
       });
       markers[place.id] = m;
-      bounds.push([place.lat, place.lng]);
     });
-    map.fitBounds(bounds, { padding: [48, 48] });
+    // One pin per country when zoomed out, so nearby cities don't pile up
+    const countryLayer = L.layerGroup();
+    const placeLayer = L.layerGroup();
+    Object.keys(markers).forEach(function (k) {
+      map.removeLayer(markers[k]);
+      placeLayer.addLayer(markers[k]);
+    });
+    countries.forEach(function (c) {
+      const icon = L.divIcon({
+        className: "map-pin map-pin-country",
+        html:
+          '<span class="map-pin-photo" style="background-image:url(' + ((countryInfo[c.name] || {}).coverThumb || c.places[0].photos[0].thumb) + ')"></span>' +
+          '<span class="map-pin-badge">' + c.places.length + "</span>" +
+          '<span class="map-pin-label">' + c.name + "</span>",
+        iconSize: [52, 52],
+        iconAnchor: [26, 26]
+      });
+      const m = L.marker([c.lat, c.lng], {
+        icon: icon,
+        title: c.name + ": " + c.places.length + " places",
+        keyboard: true,
+        riseOnHover: true
+      });
+      m.on("click", function () { goTo(c.name); });
+      m.on("keypress", function (e) {
+        if (e.originalEvent.key === "Enter") goTo(c.name);
+      });
+      countryLayer.addLayer(m);
+    });
+
+    const CITY_ZOOM = 4;
+    function updateLayers() {
+      const showCities = map.getZoom() >= CITY_ZOOM || countries.length < 2;
+      if (showCities) {
+        if (map.hasLayer(countryLayer)) map.removeLayer(countryLayer);
+        if (!map.hasLayer(placeLayer)) map.addLayer(placeLayer);
+      } else {
+        if (map.hasLayer(placeLayer)) map.removeLayer(placeLayer);
+        if (!map.hasLayer(countryLayer)) map.addLayer(countryLayer);
+      }
+    }
+    map.on("zoomend", updateLayers);
+
+    function boundsFor(name) {
+      const list = name === "all" ? places : countries.find(function (c) { return c.name === name; }).places;
+      return L.latLngBounds(list.map(function (p) { return [p.lat, p.lng]; }));
+    }
+
+    function goTo(name) {
+      map.closePopup();
+      const b = boundsFor(name);
+      const opts = { padding: [56, 56], maxZoom: 7 };
+      map.flyToBounds(b, Object.assign(opts, { duration: 0.9 }));
+      setRegion(name);
+    }
+
+    // Region buttons above the map: All · Japan · Italy ...
+    const regionBar = document.getElementById("region-tabs");
+    function setRegion(name) {
+      if (!regionBar) return;
+      regionBar.querySelectorAll("button").forEach(function (btn) {
+        const on = btn.dataset.region === name;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", String(on));
+      });
+    }
+    if (regionBar && countries.length > 1) {
+      [{ name: "all", label: "All places" }].concat(countries.map(function (c) {
+        return { name: c.name, label: c.name, count: c.places.length };
+      })).forEach(function (r) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "region-btn";
+        btn.dataset.region = r.name;
+        btn.textContent = r.label;
+        if (r.count) {
+          const n = document.createElement("span");
+          n.className = "region-count";
+          n.textContent = r.count;
+          btn.appendChild(n);
+        }
+        btn.addEventListener("click", function () { goTo(r.name); });
+        regionBar.appendChild(btn);
+      });
+    }
+
+    map.fitBounds(boundsFor("all"), { padding: [56, 56] });
+    updateLayers();
+    setRegion("all");
   }
 
   function onShown(name) {

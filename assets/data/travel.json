@@ -1,0 +1,182 @@
+{
+  "countries": {
+    "Japan": {
+      "local": "日本",
+      "cover": "kamakura-enoden"
+    },
+    "Italy": {
+      "local": "Italia",
+      "cover": "rome-trevi-fountain"
+    }
+  },
+  "places": [
+    {
+      "id": "tokyo",
+      "name": "Tokyo",
+      "local": "東京",
+      "lat": 35.6586,
+      "lng": 139.7454,
+      "photos": [
+        {
+          "w": 1200,
+          "h": 1600,
+          "alt": "Tokyo Tower lit up in orange and white at night",
+          "caption": "Tokyo Tower lit up at night.",
+          "file": "tokyo-tower"
+        }
+      ],
+      "country": "Japan"
+    },
+    {
+      "id": "kamakura",
+      "name": "Kamakura",
+      "local": "鎌倉",
+      "lat": 35.3066,
+      "lng": 139.5003,
+      "photos": [
+        {
+          "w": 899,
+          "h": 1600,
+          "alt": "A green and cream Enoden train at a railway crossing next to the sea",
+          "caption": "The Enoden train rolling past the sea.",
+          "file": "kamakura-enoden"
+        }
+      ],
+      "country": "Japan"
+    },
+    {
+      "id": "yamanashi",
+      "name": "Yamanashi",
+      "local": "山梨",
+      "lat": 35.4875,
+      "lng": 138.8075,
+      "photos": [
+        {
+          "w": 1200,
+          "h": 1600,
+          "alt": "A Mt. Fuji soda bottle held up in front of a quiet street, with Mt. Fuji hidden in clouds",
+          "caption": "A Mt. Fuji soda, with the real Mt. Fuji hiding in the clouds behind it.",
+          "file": "yamanashi-fuji-soda"
+        }
+      ],
+      "country": "Japan"
+    },
+    {
+      "id": "osaka",
+      "name": "Osaka",
+      "local": "大阪",
+      "lat": 34.6687,
+      "lng": 135.5013,
+      "photos": [
+        {
+          "w": 1200,
+          "h": 1600,
+          "alt": "The Glico running man sign among bright neon billboards in Dotonbori at night",
+          "caption": "The Glico running man and the neon signs of Dotonbori.",
+          "file": "osaka-dotonbori"
+        }
+      ],
+      "country": "Japan"
+    },
+    {
+      "id": "fukuoka",
+      "name": "Fukuoka",
+      "local": "福岡",
+      "lat": 33.5954,
+      "lng": 130.3622,
+      "photos": [
+        {
+          "w": 1200,
+          "h": 1600,
+          "alt": "PayPay Dome Fukuoka lit up under a deep blue evening sky",
+          "caption": "PayPay Dome under a deep blue evening sky.",
+          "file": "fukuoka-paypay-dome"
+        }
+      ],
+      "country": "Japan"
+    },
+    {
+      "id": "aso",
+      "name": "Mt. Aso",
+      "local": "阿蘇山",
+      "lat": 32.8847,
+      "lng": 131.0857,
+      "photos": [
+        {
+          "w": 900,
+          "h": 1600,
+          "alt": "A turquoise crater lake with rising steam inside Mt. Aso's Nakadake crater",
+          "caption": "The steaming turquoise crater lake of Mt. Aso.",
+          "file": "aso-crater"
+        }
+      ],
+      "country": "Japan"
+    },
+    {
+      "id": "kyushu",
+      "name": "Kyushu",
+      "local": "九州",
+      "lat": 33.05,
+      "lng": 130.72,
+      "photos": [
+        {
+          "w": 1600,
+          "h": 1067,
+          "alt": "A small wooden hall with a tiled roof among bright green trees",
+          "caption": "A quiet wooden hall in the forest.",
+          "file": "kyushu-forest-hall"
+        }
+      ],
+      "country": "Japan"
+    },
+    {
+      "id": "rome",
+      "name": "Rome",
+      "local": "Roma",
+      "country": "Italy",
+      "lat": 41.9009,
+      "lng": 12.4833,
+      "photos": [
+        {
+          "file": "rome-sant-ignazio-ceiling",
+          "w": 1200,
+          "h": 1600,
+          "alt": "The painted baroque ceiling of the Church of Sant'Ignazio, full of figures floating in an open sky",
+          "caption": "The painted ceiling of Sant'Ignazio, where a flat ceiling looks like an open sky."
+        },
+        {
+          "file": "rome-trevi-fountain",
+          "w": 1200,
+          "h": 1600,
+          "alt": "The Trevi Fountain's white marble statues and cascading water under a clear blue sky",
+          "caption": "The Trevi Fountain on a clear day."
+        },
+        {
+          "file": "rome-spanish-steps-sunset",
+          "w": 1200,
+          "h": 1600,
+          "alt": "An orange sunset over Rome's rooftops and church domes, with a palm tree on the right",
+          "caption": "Sunset over Rome's rooftops from the top of the Spanish Steps."
+        }
+      ],
+      "cover": "rome-trevi-fountain"
+    },
+    {
+      "id": "milan",
+      "name": "Milan",
+      "local": "Milano",
+      "country": "Italy",
+      "lat": 45.4642,
+      "lng": 9.19,
+      "photos": [
+        {
+          "file": "milan-duomo",
+          "w": 1200,
+          "h": 1600,
+          "alt": "The white marble Gothic facade and spires of Milan Cathedral against a blue sky",
+          "caption": "The Gothic facade of Milan Cathedral."
+        }
+      ]
+    }
+  ]
+}

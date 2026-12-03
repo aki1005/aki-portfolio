@@ -296,18 +296,20 @@
             <h2>Travel</h2>
             <p>Places I've been. Hover over or click a pin to see my photos.</p>
           </div>
+          <div class="region-tabs" id="region-tabs" aria-label="Map region"></div>
           <div class="travel-layout">
             <div class="travel-map-wrap">
               <div id="travel-map" class="travel-map" role="region" aria-label="Map of places I've visited"></div>
             </div>
             <aside class="place-card">
-              <p class="card-label">Japan <span class="card-hint">7 places</span></p>
+              <p class="card-label">Places <span class="card-hint" id="place-total"></span></p>
               <ul class="place-list" id="place-list"></ul>
             </aside>
           </div>
           <div class="travel-gallery">
             <p class="card-label">All photos <span class="card-hint">tap to enlarge</span></p>
             <div class="photo-grid" id="photo-grid">
+              <!-- travel-gallery:start -->
               <a href="assets/images/travel/tokyo-tower.webp" class="photo-tile" data-index="0" target="_blank" rel="noopener">
                 <img src="assets/images/travel/tokyo-tower-thumb.webp" alt="Tokyo Tower lit up in orange and white at night" loading="lazy">
                 <span class="photo-tile-label">Tokyo</span>
@@ -336,6 +338,23 @@
                 <img src="assets/images/travel/kyushu-forest-hall-thumb.webp" alt="A small wooden hall with a tiled roof among bright green trees" loading="lazy">
                 <span class="photo-tile-label">Kyushu</span>
               </a>
+              <a href="assets/images/travel/rome-sant-ignazio-ceiling.webp" class="photo-tile" data-index="7" target="_blank" rel="noopener">
+                <img src="assets/images/travel/rome-sant-ignazio-ceiling-thumb.webp" alt="The painted baroque ceiling of the Church of Sant&#x27;Ignazio, full of figures floating in an open sky" loading="lazy">
+                <span class="photo-tile-label">Rome</span>
+              </a>
+              <a href="assets/images/travel/rome-trevi-fountain.webp" class="photo-tile" data-index="8" target="_blank" rel="noopener">
+                <img src="assets/images/travel/rome-trevi-fountain-thumb.webp" alt="The Trevi Fountain&#x27;s white marble statues and cascading water under a clear blue sky" loading="lazy">
+                <span class="photo-tile-label">Rome</span>
+              </a>
+              <a href="assets/images/travel/rome-spanish-steps-sunset.webp" class="photo-tile" data-index="9" target="_blank" rel="noopener">
+                <img src="assets/images/travel/rome-spanish-steps-sunset-thumb.webp" alt="An orange sunset over Rome&#x27;s rooftops and church domes, with a palm tree on the right" loading="lazy">
+                <span class="photo-tile-label">Rome</span>
+              </a>
+              <a href="assets/images/travel/milan-duomo.webp" class="photo-tile" data-index="10" target="_blank" rel="noopener">
+                <img src="assets/images/travel/milan-duomo-thumb.webp" alt="The white marble Gothic facade and spires of Milan Cathedral against a blue sky" loading="lazy">
+                <span class="photo-tile-label">Milan</span>
+              </a>
+              <!-- travel-gallery:end -->
             </div>
           </div>
         </div>
