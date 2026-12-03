@@ -1,0 +1,84 @@
+// Homepage section tabs. Clicking a tile shows that section's panel instead of
+// scrolling through one long page. Links like #work, #about, and #contact
+// (from the header or from project pages) open the matching tab.
+(function () {
+  const explore = document.getElementById("explore");
+  if (!explore) return;
+
+  const tabs = Array.from(explore.querySelectorAll('[role="tab"]'));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // URL hash -> tab name
+  const routes = {
+    work: "analytics",
+    analytics: "analytics",
+    products: "products",
+    about: "about",
+    contact: "contact"
+  };
+
+  function activate(name, opts) {
+    opts = opts || {};
+    tabs.forEach(function (tab) {
+      const on = tab.dataset.tab === name;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute("aria-controls"));
+      panel.classList.toggle("is-active", on);
+      if (on && opts.focus) tab.focus();
+    });
+    if (opts.hash) history.replaceState(null, "", "#" + name);
+    if (opts.scroll) {
+      explore.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () {
+      activate(tab.dataset.tab, { hash: true });
+    });
+    // Arrow keys move between tabs
+    tab.addEventListener("keydown", function (e) {
+      let next = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % tabs.length;
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === "Home") next = 0;
+      if (e.key === "End") next = tabs.length - 1;
+      if (next === null) return;
+      e.preventDefault();
+      activate(tabs[next].dataset.tab, { focus: true, hash: true });
+    });
+  });
+
+  // In-page links (header nav, hero buttons) open the right tab
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    const name = routes[link.getAttribute("href").slice(1)];
+    if (!name) return;
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      activate(name, { hash: true, scroll: true });
+    });
+  });
+
+  // Back/forward buttons
+  window.addEventListener("hashchange", function () {
+    const name = routes[location.hash.slice(1)];
+    if (!name) return;
+    activate(name);
+    // Let the browser finish its own hash handling first
+    requestAnimationFrame(function () {
+      explore.scrollIntoView({ block: "start" });
+    });
+  });
+
+  // Arriving with a hash, e.g. from a project page's "All work" link
+  const initial = routes[location.hash.slice(1)];
+  if (initial) {
+    activate(initial);
+    // Wait a frame so layout is ready before scrolling
+    requestAnimationFrame(function () {
+      explore.scrollIntoView({ block: "start" });
+    });
+  }
+})();
