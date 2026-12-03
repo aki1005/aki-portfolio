@@ -1084,7 +1084,7 @@ h3 {
 }
 
 .travel-map {
-  height: 520px;
+  height: 500px;
   /* Matches the tinted ocean so space past the map's edge blends in */
   background: #dfe6f6 !important;
   font-family: var(--font-sans);
@@ -1187,9 +1187,23 @@ h3 {
 /* Region buttons above the map */
 .region-tabs {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 16px;
+  margin: 0 0 16px;
+  padding: 2px 2px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  /* Fade the right edge to hint that the row scrolls */
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, #000 88%, transparent);
+}
+
+.region-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.region-btn {
+  flex-shrink: 0;
 }
 
 .region-tabs:empty {
@@ -1362,7 +1376,7 @@ h3 {
 .place-card {
   display: flex;
   flex-direction: column;
-  max-height: 522px;
+  max-height: 502px;
   padding: 20px 14px 14px;
   background: var(--surface);
   border: 1px solid var(--line);

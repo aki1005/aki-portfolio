@@ -295,7 +295,9 @@
     // count; zooming in splits them apart again.
     const pinLayer = L.layerGroup().addTo(map);
     Object.keys(markers).forEach(function (k) { map.removeLayer(markers[k]); });
+    // Group pins are bigger and carry a label, so they need more room
     const MERGE_PX = 46;
+    const GROUP_MERGE_PX = 78;
 
     function coverOf(name) {
       const c = countries.find(function (x) { return x.name === name; });
@@ -351,13 +353,37 @@
 
     function updatePins() {
       // Keep an open card's marker if it survives the regrouping
-      const clusters = [];
+      let clusters = [];
       places.forEach(function (p) {
         const pt = map.latLngToLayerPoint([p.lat, p.lng]);
         const hit = clusters.find(function (c) { return c.pt.distanceTo(pt) < MERGE_PX; });
         if (hit) hit.list.push(p);
         else clusters.push({ pt: pt, list: [p] });
       });
+      // Merge groups that would still overlap, until none do
+      function centre(list) {
+        return map.latLngToLayerPoint([
+          list.reduce(function (n, p) { return n + p.lat; }, 0) / list.length,
+          list.reduce(function (n, p) { return n + p.lng; }, 0) / list.length
+        ]);
+      }
+      let merged = true;
+      while (merged) {
+        merged = false;
+        clusters.forEach(function (c) { c.pt = centre(c.list); });
+        outer:
+        for (let a = 0; a < clusters.length; a++) {
+          for (let b = a + 1; b < clusters.length; b++) {
+            const big = clusters[a].list.length > 1 || clusters[b].list.length > 1;
+            if (clusters[a].pt.distanceTo(clusters[b].pt) < (big ? GROUP_MERGE_PX : MERGE_PX)) {
+              clusters[a].list = clusters[a].list.concat(clusters[b].list);
+              clusters.splice(b, 1);
+              merged = true;
+              break outer;
+            }
+          }
+        }
+      }
       pinLayer.clearLayers();
       clusters.forEach(function (c) {
         if (c.list.length === 1) pinLayer.addLayer(markers[c.list[0].id]);
@@ -409,6 +435,10 @@
       });
     }
 
+    // Don't zoom out or pan past the edge of the world map
+    map.setMaxBounds([[-75, -200], [82, 200]]);
+    map.options.maxBoundsViscosity = 1;
+    map.setMinZoom(Math.ceil(Math.log2(mapEl.clientHeight / 256) * 4) / 4);
     map.fitBounds(boundsFor("all"), { padding: [56, 56] });
     updatePins();
     setRegion("all");

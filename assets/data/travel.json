@@ -23,6 +23,10 @@
     "South Korea": {
       "local": "대한민국",
       "region": "Asia"
+    },
+    "Australia": {
+      "local": "",
+      "region": "Oceania"
     }
   },
   "places": [
@@ -323,6 +327,31 @@
           "h": 1600,
           "alt": "Bowls of ramyeon and tteokbokki with two iced green drinks on a desk at a T1 Base Camp PC café",
           "caption": "Ramyeon, tteokbokki, and iced drinks at a T1 Base Camp PC café."
+        }
+      ]
+    },
+    {
+      "id": "perth",
+      "name": "Perth",
+      "local": "Rottnest Island",
+      "country": "Australia",
+      "lat": -31.996,
+      "lng": 115.54,
+      "cover": "perth-rottnest-quokka",
+      "photos": [
+        {
+          "file": "perth-rottnest-coast",
+          "w": 1600,
+          "h": 900,
+          "alt": "Turquoise and deep blue water along a rocky, bushy coastline on Rottnest Island under a clear sky",
+          "caption": "Clear turquoise water off Rottnest Island."
+        },
+        {
+          "file": "perth-rottnest-quokka",
+          "w": 899,
+          "h": 1600,
+          "alt": "A small furry quokka standing on paving stones",
+          "caption": "A quokka saying hello on Rottnest Island."
         }
       ]
     }
