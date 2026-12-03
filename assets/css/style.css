@@ -1109,52 +1109,159 @@ h3 {
   box-shadow: 0 6px 18px rgba(40, 55, 150, 0.12) !important;
 }
 
-/* Map pins */
+/* Map pins: round photo thumbnails */
 .map-pin {
   background: none;
   border: 0;
 }
 
-.map-pin-dot {
+.map-pin-photo {
   position: absolute;
-  inset: 3px;
+  inset: 0;
   border-radius: 50%;
-  background: var(--accent);
+  background-size: cover;
+  background-position: center;
   border: 3px solid #fff;
-  box-shadow: 0 3px 10px rgba(40, 55, 150, 0.4);
-  transition: transform 0.2s ease, background 0.2s ease;
+  box-shadow: 0 0 0 2px var(--accent), 0 6px 16px rgba(40, 55, 150, 0.35);
+  transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.2, 1), box-shadow 0.25s ease;
 }
 
-.map-pin:hover .map-pin-dot,
-.map-pin.is-active .map-pin-dot {
-  transform: scale(1.35);
-  background: #e05b80;
+.map-pin:hover .map-pin-photo,
+.map-pin.is-active .map-pin-photo {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 2px #e05b80, 0 10px 22px rgba(40, 55, 150, 0.4);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .map-pin::after {
     content: "";
     position: absolute;
-    inset: 3px;
+    inset: -2px;
     border-radius: 50%;
-    background: rgba(74, 98, 227, 0.35);
-    animation: hs-pulse 2.8s ease-out infinite;
+    border: 2px solid rgba(74, 98, 227, 0.5);
+    animation: pin-pulse 3s ease-out infinite;
     z-index: -1;
   }
 }
 
-.map-tip {
-  padding: 6px 10px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 0.82rem;
-  box-shadow: 0 8px 20px rgba(27, 31, 51, 0.2);
+@keyframes pin-pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  70%, 100% { transform: scale(1.55); opacity: 0; }
 }
 
-.map-tip::before {
-  border-top-color: var(--ink) !important;
+/* Photo preview card that pops up from a pin */
+.photo-pop .leaflet-popup-content-wrapper {
+  padding: 0;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 6px rgba(27, 31, 51, 0.06), 0 22px 50px rgba(40, 55, 150, 0.22);
+}
+
+.photo-pop .leaflet-popup-content {
+  width: auto !important;
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+.photo-pop .leaflet-popup-tip {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: none;
+}
+
+.pp {
+  padding: 18px 18px 14px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pp {
+    animation: pp-in 0.28s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  .pp-photo {
+    animation: pp-fan 0.45s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+}
+
+@keyframes pp-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pp-fan {
+  from { transform: translateX(-50%) rotate(0deg); opacity: 0; }
+}
+
+.pp-stack {
+  position: relative;
+  width: 230px;
+  height: 150px;
+  margin: 0 auto 12px;
+}
+
+.pp-photo {
+  position: absolute;
+  left: calc(50% + var(--x, 0px));
+  top: 6px;
+  width: 108px;
+  height: 136px;
+  padding: 6px 6px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(27, 31, 51, 0.22);
+  transform: translateX(-50%) rotate(var(--rot, 0deg));
+  cursor: zoom-in;
+  transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.2, 1), box-shadow 0.25s ease;
+}
+
+.pp-n1 .pp-photo {
+  width: 132px;
+  height: 150px;
+  top: 0;
+}
+
+.pp-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.pp-photo:hover,
+.pp-photo:focus-visible {
+  z-index: 2;
+  transform: translateX(-50%) rotate(0deg) translateY(-6px) scale(1.06);
+  box-shadow: 0 14px 30px rgba(27, 31, 51, 0.28);
+  outline: none;
+}
+
+.pp-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pp-name {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.pp-local {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.pp-count {
+  font-size: 0.75rem;
+  color: var(--accent);
 }
 
 /* Place list */

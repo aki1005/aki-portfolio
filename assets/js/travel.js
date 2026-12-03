@@ -123,8 +123,9 @@
     b.querySelector(".place-local").textContent = place.local;
     b.querySelector(".place-count").textContent = place.photos.length + (place.photos.length > 1 ? " photos" : " photo");
     b.addEventListener("click", function () {
-      if (map) map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), 7), { duration: 0.8 });
-      open(place.firstIndex);
+      if (!map) { open(place.firstIndex); return; }
+      map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), 7), { duration: 0.8 });
+      map.once("moveend", function () { showCard(place.id, true); });
     });
     b.addEventListener("mouseenter", function () { highlight(place.id); });
     b.addEventListener("mouseleave", function () { if (!dialog.open) highlight(null); });
@@ -136,6 +137,8 @@
   /* ---------- Map ---------- */
   let map = null;
   const markers = {};
+  let pinnedId = null;   // card opened by a click stays until closed
+  let closeTimer = null;
 
   function highlight(id) {
     Object.keys(markers).forEach(function (k) {
@@ -143,6 +146,50 @@
       if (el) el.classList.toggle("is-active", k === id);
       listItems[k].classList.toggle("is-active", k === id);
     });
+  }
+
+  // Preview card: the place's photos fanned out like polaroids
+  function cardHTML(place) {
+    const shown = place.photos.slice(0, 3);
+    const n = shown.length;
+    let stack = "";
+    shown.forEach(function (ph, k) {
+      // Spread the photos out: middle one straight, others tilted
+      const off = k - (n - 1) / 2;
+      const rot = n === 1 ? -3 : off * 9;
+      const x = off * 46;
+      stack +=
+        '<button type="button" class="pp-photo" data-index="' + (place.firstIndex + k) + '"' +
+        ' style="--rot:' + rot + 'deg;--x:' + x + 'px;--d:' + (k * 60) + 'ms"' +
+        ' aria-label="Open photo: ' + ph.alt.replace(/"/g, "&quot;") + '">' +
+        '<img src="' + ph.thumb + '" alt="">' +
+        "</button>";
+    });
+    const count = place.photos.length + (place.photos.length > 1 ? " photos" : " photo");
+    return (
+      '<div class="pp pp-n' + n + '">' +
+      '<div class="pp-stack">' + stack + "</div>" +
+      '<div class="pp-meta">' +
+      '<span class="pp-name">' + place.name + ' <span class="pp-local">' + place.local + "</span></span>" +
+      '<span class="pp-count">' + count + " · click a photo to enlarge</span>" +
+      "</div></div>"
+    );
+  }
+
+  function showCard(id, pin) {
+    clearTimeout(closeTimer);
+    if (pin) pinnedId = id;
+    const m = markers[id];
+    if (!m.isPopupOpen()) m.openPopup();
+    highlight(id);
+  }
+
+  function scheduleClose(id) {
+    if (pinnedId === id) return;
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function () {
+      markers[id].closePopup();
+    }, 280);
   }
 
   function initMap() {
@@ -153,7 +200,7 @@
       // On phones one finger scrolls the page; use the +/- buttons to zoom
       dragging: !touch,
       tap: false,
-      zoomSnap: 0.5
+      zoomSnap: 0.25
     });
     // Esri light gray basemap (no API key needed) with a separate label layer
     const esri = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
@@ -167,11 +214,13 @@
 
     const bounds = [];
     places.forEach(function (place) {
+      // Pin = a small round thumbnail of the place's first photo
       const icon = L.divIcon({
         className: "map-pin",
-        html: '<span class="map-pin-dot"></span>',
-        iconSize: [22, 22],
-        iconAnchor: [11, 11]
+        html: '<span class="map-pin-photo" style="background-image:url(' + place.photos[0].thumb + ')"></span>',
+        iconSize: [38, 38],
+        iconAnchor: [19, 19],
+        popupAnchor: [0, -20]
       });
       const m = L.marker([place.lat, place.lng], {
         icon: icon,
@@ -180,20 +229,39 @@
         keyboard: true,
         riseOnHover: true
       }).addTo(map);
-      m.bindTooltip(
-        "<strong>" + place.name + "</strong> " + place.local,
-        { direction: "top", offset: [0, -12], className: "map-tip" }
-      );
-      m.on("click", function () { open(place.firstIndex); });
-      m.on("keypress", function (e) {
-        if (e.originalEvent.key === "Enter") open(place.firstIndex);
+
+      m.bindPopup(cardHTML(place), {
+        className: "photo-pop",
+        closeButton: false,
+        autoPan: true,
+        autoPanPadding: [24, 24],
+        maxWidth: 320,
+        minWidth: 220
       });
-      m.on("mouseover", function () { highlight(place.id); });
-      m.on("mouseout", function () { if (!dialog.open) highlight(null); });
+
+      m.on("mouseover", function () { if (!pinnedId || pinnedId === place.id) showCard(place.id); });
+      m.on("mouseout", function () { scheduleClose(place.id); });
+      m.on("click", function () { showCard(place.id, true); });
+      m.on("keypress", function (e) {
+        if (e.originalEvent.key === "Enter") showCard(place.id, true);
+      });
+      m.on("popupopen", function (e) {
+        const el = e.popup.getElement();
+        // Keep the card open while the mouse is over it
+        el.onmouseenter = function () { clearTimeout(closeTimer); };
+        el.onmouseleave = function () { scheduleClose(place.id); };
+        el.querySelectorAll(".pp-photo").forEach(function (btn) {
+          btn.onclick = function () { open(Number(btn.dataset.index)); };
+        });
+      });
+      m.on("popupclose", function () {
+        if (pinnedId === place.id) pinnedId = null;
+        if (!dialog.open) highlight(null);
+      });
       markers[place.id] = m;
       bounds.push([place.lat, place.lng]);
     });
-    map.fitBounds(bounds, { padding: [40, 40] });
+    map.fitBounds(bounds, { padding: [48, 48] });
   }
 
   function onShown(name) {
