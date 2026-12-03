@@ -283,6 +283,28 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 13: 2026-12-03, homepage tabs instead of long scrolling
+
+**What I asked for**
+- Make the homepage look nicer: instead of scrolling down through every section, list all sections at the top and let visitors click one to see its work. I chose the "tabs on one page" layout over separate pages.
+
+**What the agent did**
+- Replaced the stacked About, Work, and Contact sections with four tiles under the hero: Data & Analytics, Products, About me, and Contact. Each tile has an icon and a short subtitle, and the active one turns navy.
+- Clicking a tile swaps in that section with a short fade, without leaving the page. Arrow keys move between tiles.
+- Header links and the project pages' "All work" / "About" / "Contact" links (#work, #about, #contact) open the right tab and scroll to it. The hero button now says "See my work".
+- Without JavaScript all sections still show, one after another.
+- Made the hero a little shorter so the tiles show on the first screen on desktop. Tiles become a 2 x 2 grid on phones.
+- Left out a Photos tab until the photo gallery exists.
+- Checked desktop and a 375px phone screen: tabs, header links, and incoming links work, with no sideways scrolling and no console errors.
+
+**What I reviewed or changed**
+- Picked the tab layout from two mockups (tabs vs. separate section pages).
+
+**Commits**
+- Turn homepage sections into clickable tabs
+
+---
+
 <!--
 Template for new sessions:
 
