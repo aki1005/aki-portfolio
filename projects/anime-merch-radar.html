@@ -116,12 +116,27 @@
         <h2>The dashboard</h2>
         <p>
           The website is where I manage everything. Its interface is in Chinese because it is built for a Chinese
-          marketplace, so each caption explains what the panel does. Click any screenshot to see it at full size.
+          marketplace. <strong>Hover over or tap the numbered dots</strong> to read each part of the screen in English, or click a screenshot to open it at full size.
         </p>
         <figure class="figure">
-          <a href="../assets/images/radar/dashboard.webp" target="_blank" rel="noopener">
-            <img src="../assets/images/radar/dashboard.webp" alt="Anime Merch Radar dashboard with a headline, four status cards, a new-listings feed, the wishlist keyword manager, and a mobile alerts panel" loading="lazy" width="1600" height="1761">
-          </a>
+          <div class="hotspots">
+            <a href="../assets/images/radar/dashboard.webp" target="_blank" rel="noopener">
+              <img src="../assets/images/radar/dashboard.webp" alt="Anime Merch Radar dashboard with a headline, four status cards, a new-listings feed, the wishlist keyword manager, and a mobile alerts panel" loading="lazy" width="1600" height="1761">
+            </a>
+            <button type="button" class="hotspot" style="--x:68.8%;--y:2.3%" data-zh="概览 · 收物清单 · 通知" data-title="Top menu: Overview · Wishlist · Alerts" data-text="The app is called 谷子雷达 (Guzi Radar). 谷子 is collector slang for anime merch.">1</button>
+            <button type="button" class="hotspot" style="--x:33.8%;--y:12.2%" data-zh="让想要的谷子，自己来找你" data-title="“Let the merch you want come to you”" data-text="Below it: manage Xianyu wishlist keywords, reference images, and phone alerts. Only sale and auction listings are kept; want-to-buy and trade posts are filtered out automatically.">2</button>
+            <button type="button" class="hotspot" style="--x:26.3%;--y:27.3%" data-zh="启用中的关键词" data-title="Active keywords: 1" data-text="Search keywords currently being watched on Xianyu.">3</button>
+            <button type="button" class="hotspot" style="--x:47.2%;--y:27.3%" data-zh="收物参考图片" data-title="Reference images: 0 sets" data-text="Photos of wanted items, saved for image matching later.">4</button>
+            <button type="button" class="hotspot" style="--x:68.0%;--y:27.3%" data-zh="手机通知通道 · 未绑定" data-title="Phone alert channel: not connected" data-text="Tag: to be set up.">5</button>
+            <button type="button" class="hotspot" style="--x:88.8%;--y:27.3%" data-zh="持续监测服务 · 等待接入" data-title="Background monitoring: waiting to connect" data-text="Tag: not started. This screenshot is the local version, before the always-on checker was deployed.">6</button>
+            <button type="button" class="hotspot" style="--x:18.8%;--y:35.9%" data-zh="上新记录" data-title="New listings feed" data-text="Once monitoring is on, each new item is saved here first and then sent to the phone, so a refresh never triggers a second alert. It is empty in this local version.">7</button>
+            <button type="button" class="hotspot" style="--x:47.5%;--y:34.1%" data-zh="保留最近 50 条 · 等待持续监测" data-title="Keep the latest 50 · Waiting for monitoring" data-text="A switch that keeps the last 50 listings as history, and a tag showing the monitor isn&#x27;t running yet.">8</button>
+            <button type="button" class="hotspot" style="--x:21.3%;--y:55.0%" data-zh="我的收物清单" data-title="My wishlist" data-text="Add keywords and an optional price cap; pause, edit, or delete them anytime. Shown up close in the next screenshot.">9</button>
+            <button type="button" class="hotspot" style="--x:84.4%;--y:35.9%" data-zh="手机上新提醒" data-title="Phone alerts for new listings" data-text="Choose Bark (iPhone notifications) or WeChat, then send a test alert. Shown up close in the tall screenshot.">10</button>
+            <button type="button" class="hotspot" style="--x:80.0%;--y:66.9%" data-zh="筛选规则" data-title="Filter rules" data-text="Keep sale and auction listings; drop want-to-buy, trade, and mixed sell-or-trade posts; alert only once per item.">11</button>
+            <button type="button" class="hotspot" style="--x:78.8%;--y:85.1%" data-zh="接入进度" data-title="Integration progress" data-text="✓ Xianyu keyword search tested · ✓ Reference images saved · ○ Continuous monitoring and image matching still to come.">12</button>
+            <button type="button" class="hotspot" style="--x:68.8%;--y:97.2%" data-zh="页脚说明" data-title="Footer note" data-text="Once monitoring is on, the radar records each listing before alerting, so refreshes and repeated checks never send duplicate alerts.">13</button>
+          </div>
           <figcaption>
             The full dashboard: status cards (active keywords, reference images, alert channel, monitoring service),
             the new-listings feed, my wishlist, and the alert settings on the right. This is the local version, before the
@@ -131,18 +146,38 @@
 
         <div class="figure-pair">
           <figure class="figure">
-            <a href="../assets/images/radar/wishlist.webp" target="_blank" rel="noopener">
-              <img src="../assets/images/radar/wishlist.webp" alt="Wishlist panel with a keyword field, a maximum price field, an add button, and one saved keyword" loading="lazy" width="1400" height="621">
-            </a>
+            <div class="hotspots">
+              <a href="../assets/images/radar/wishlist.webp" target="_blank" rel="noopener">
+                <img src="../assets/images/radar/wishlist.webp" alt="Wishlist panel with a keyword field, a maximum price field, an add button, and one saved keyword" loading="lazy" width="1400" height="621">
+              </a>
+              <button type="button" class="hotspot" style="--x:21.5%;--y:19.0%" data-zh="我的收物清单" data-title="My wishlist" data-text="The note at the top right says: add, pause, or change the budget anytime.">1</button>
+              <button type="button" class="hotspot" style="--x:31%;--y:32.7%" data-zh="关键词 · 收物图片" data-title="Keywords · Reference images" data-text="Two tabs: 1 keyword and 0 image sets saved so far.">2</button>
+              <button type="button" class="hotspot" style="--x:40%;--y:55.1%" data-zh="闲鱼关键词" data-title="Xianyu search keyword" data-text="The words to search for, e.g. “Gintama photo cards, older-logo edition”. Press 添加关键词 (Add keyword) to save it.">3</button>
+              <button type="button" class="hotspot" style="--x:79.6%;--y:55.1%" data-zh="最高页面标价（元）" data-title="Maximum listed price (CNY)" data-text="An optional budget cap. The default is 不限 (no limit).">4</button>
+              <button type="button" class="hotspot" style="--x:52.5%;--y:65.7%" data-zh="拍卖标价不代表最终成交价…" data-title="Price note" data-text="An auction&#x27;s listed price isn&#x27;t the final price. New items go through a duplicate check before an alert is sent.">5</button>
+              <button type="button" class="hotspot" style="--x:21.4%;--y:79.7%" data-zh="银魂 旧标相卡" data-title="Saved keyword" data-text="Gintama photo cards, older-logo edition. Status: ready to monitor, no price limit.">6</button>
+              <button type="button" class="hotspot" style="--x:82.9%;--y:82.8%" data-zh="编辑 · 暂停 · 删除" data-title="Edit · Pause · Delete" data-text="Each keyword can be changed, paused, or removed.">7</button>
+            </div>
             <figcaption>
               <strong>Wishlist.</strong> Add a keyword (here, a <em>Gintama</em> photo card search) and an optional
               maximum listed price. Each keyword can be edited, paused, or deleted.
             </figcaption>
           </figure>
           <figure class="figure figure-tall">
-            <a href="../assets/images/radar/alerts-filters.webp" target="_blank" rel="noopener">
-              <img src="../assets/images/radar/alerts-filters.webp" alt="Mobile alerts panel with Bark and WeChat options, a filter rules card, and a system status card" loading="lazy" width="632" height="2016">
-            </a>
+            <div class="hotspots">
+              <a href="../assets/images/radar/alerts-filters.webp" target="_blank" rel="noopener">
+                <img src="../assets/images/radar/alerts-filters.webp" alt="Mobile alerts panel with Bark and WeChat options, a filter rules card, and a system status card" loading="lazy" width="632" height="2016">
+              </a>
+              <button type="button" class="hotspot" style="--x:62%;--y:7.3%" data-zh="手机上新提醒" data-title="Phone alerts for new listings" data-text="">1</button>
+              <button type="button" class="hotspot" style="--x:88.6%;--y:12.3%" data-zh="Bark · 微信" data-title="Bark or WeChat" data-text="Bark sends iPhone system notifications; WeChat is the other channel.">2</button>
+              <button type="button" class="hotspot" style="--x:45.9%;--y:22.3%" data-zh="通过 iPhone 系统通知接收上新…" data-title="Why Bark" data-text="Good for frequent alerts, and you can open the listing link straight from the notification. The link opens the Bark app.">3</button>
+              <button type="button" class="hotspot" style="--x:82.3%;--y:29.3%" data-zh="Bark 推送地址" data-title="Bark push URL" data-text="Copy the full address from the Server page in the Bark app.">4</button>
+              <button type="button" class="hotspot" style="--x:63.3%;--y:37.8%" data-zh="保存 · 发送测试" data-title="Save · Send test alert" data-text="Save the address, then send a test alert to check that it works.">5</button>
+              <button type="button" class="hotspot" style="--x:44%;--y:44.1%" data-zh="未绑定通知工具" data-title="No alert tool connected yet" data-text="">6</button>
+              <button type="button" class="hotspot" style="--x:47%;--y:56.1%" data-zh="筛选规则" data-title="Filter rules" data-text="✓ Keep sale and auction listings · ✓ Exclude want-to-buy, trade, and mixed sell-or-trade posts · ✓ Alert only once per item.">7</button>
+              <button type="button" class="hotspot" style="--x:88.6%;--y:71.7%" data-zh="“不退不换”等售后说明…" data-title="Edge cases" data-text="Phrases like “no returns or exchanges” don&#x27;t mark a post as a trade. Similar-looking images still need a manual check of edition and material.">8</button>
+              <button type="button" class="hotspot" style="--x:39%;--y:84.6%" data-zh="接入进度" data-title="Integration progress" data-text="✓ Xianyu keyword search tested · ✓ Reference images saved · ○ Continuous monitoring and image matching not connected yet.">9</button>
+            </div>
             <figcaption>
               <strong>Alerts, filters, and status.</strong> Choose Bark or WeChat and send a test alert. The filter card
               lists the rules, and the status card shows what is done and what is still being connected.
@@ -249,5 +284,6 @@
   </footer>
 
   <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/hotspots.js"></script>
 </body>
 </html>

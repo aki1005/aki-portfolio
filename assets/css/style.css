@@ -756,10 +756,116 @@ th.num {
   margin: 0;
 }
 
-.figure-tall img {
-  max-height: 640px;
-  object-fit: contain;
-  object-position: top;
+/* Tall screenshot: fix the width so hotspot positions match the image */
+.figure-tall .hotspots {
+  width: min(100%, 200px);
+  margin: 0 auto;
+}
+
+/* Numbered hotspots on screenshots */
+.hotspots {
+  position: relative;
+}
+
+.hotspots > a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.hotspot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font: 600 11px/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(20, 42, 74, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+/* Bigger invisible tap target */
+.hotspot::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+}
+
+.hotspot:hover,
+.hotspot.is-active {
+  background: #c58b2a;
+  transform: scale(1.15);
+}
+
+.hotspot:focus-visible {
+  outline: 3px solid #c58b2a;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hotspot::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    animation: hs-pulse 2.4s ease-out infinite;
+    pointer-events: none;
+  }
+
+  .hotspot.is-active::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@keyframes hs-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  70%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+.hs-tip {
+  position: absolute;
+  z-index: 50;
+  max-width: min(300px, calc(100vw - 24px));
+  padding: 12px 14px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(20, 42, 74, 0.28);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+.hs-tip[hidden] {
+  display: none;
+}
+
+.hs-tip p {
+  margin: 0;
+}
+
+.hs-tip-zh {
+  font-size: 0.78rem;
+  color: #b7c0d4;
+  margin-bottom: 2px !important;
+}
+
+.hs-tip-title {
+  font-weight: 600;
+}
+
+.hs-tip-text {
+  margin-top: 4px !important;
+  color: #e3e7ef;
 }
 
 /* Status cards */
@@ -1125,10 +1231,15 @@ th.num {
     gap: 4px;
   }
 
-  .figure-tall img {
-    max-height: none;
-    max-width: 300px;
-    margin: 0 auto;
+  .figure-tall .hotspots {
+    width: min(100%, 300px);
+  }
+
+  .hotspot {
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    font-size: 10px;
   }
 
   th,
