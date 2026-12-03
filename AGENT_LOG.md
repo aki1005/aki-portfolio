@@ -221,6 +221,25 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 10: 2026-12-03, interactive notes on the radar screenshots
+
+**What I asked for**
+- Instead of translation tables, let visitors point at a part of a screenshot and see what that feature is in English.
+
+**What the agent did**
+- Added numbered hotspots to the three radar screenshots (13 on the dashboard, 7 on the wishlist, 9 on the alerts panel). Hovering, tapping, or tabbing to a dot shows a note with the original Chinese label, an English name, and a short explanation.
+- Wrote a small script (assets/js/hotspots.js) with one shared tooltip that stays inside the screen, flips above the dot near the bottom, and closes with Escape or a tap elsewhere.
+- Gave the tall alerts screenshot a fixed width so the dot positions line up with the image.
+- Checked on desktop and a 375px phone screen: dots line up, the tooltip fits, no sideways scrolling, no console errors.
+
+**What I reviewed or changed**
+- Design round: in the first version several dots covered the Chinese text they described, and two wishlist dots overlapped on phones. Moved them next to the labels.
+
+**Commits**
+- Add hover/tap hotspots with English notes to radar screenshots
+
+---
+
 <!--
 Template for new sessions:
 
