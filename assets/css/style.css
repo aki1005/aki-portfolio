@@ -1328,9 +1328,22 @@ h3 {
   border-radius: 6px;
   background: #fff;
   box-shadow: 0 6px 18px rgba(27, 31, 51, 0.22);
-  transform: translateX(-50%) rotate(var(--rot, 0deg));
+  transform: translateX(-50%) translateY(var(--y, 0px)) rotate(var(--rot, 0deg));
   cursor: zoom-in;
   transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.2, 1), box-shadow 0.25s ease;
+}
+
+/* Many photos: smaller cards in a wider fan */
+.pp-many .pp-stack {
+  width: min(300px, 72vw);
+  height: 150px;
+}
+
+.pp-many .pp-photo {
+  width: 84px;
+  height: 108px;
+  top: 14px;
+  padding: 4px 4px 14px;
 }
 
 .pp-n1 .pp-photo {
@@ -1349,7 +1362,7 @@ h3 {
 
 .pp-photo:hover,
 .pp-photo:focus-visible {
-  z-index: 2;
+  z-index: 20;
   transform: translateX(-50%) rotate(0deg) translateY(-6px) scale(1.06);
   box-shadow: 0 14px 30px rgba(27, 31, 51, 0.28);
   outline: none;

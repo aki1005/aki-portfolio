@@ -176,24 +176,35 @@
 
   // Preview card: the place's photos fanned out like polaroids
   function cardHTML(place) {
-    const shown = place.photos.slice(0, 3);
+    // Show every photo (up to 10). Up to 3 fan out at full size; more than
+    // that become smaller cards in a wider arc.
+    const shown = place.photos.slice(0, 10);
     const n = shown.length;
+    const many = n > 3;
     let stack = "";
     shown.forEach(function (ph, k) {
-      // Spread the photos out: middle one straight, others tilted
       const off = k - (n - 1) / 2;
-      const rot = n === 1 ? -3 : off * 9;
-      const x = off * 46;
+      let rot, x, y;
+      if (!many) {
+        rot = n === 1 ? -3 : off * 9;
+        x = off * 46;
+        y = 0;
+      } else {
+        const step = Math.min(38, 230 / (n - 1));
+        rot = off * Math.min(7, 42 / (n - 1));
+        x = off * step;
+        y = Math.round(off * off * 2.2); // edges dip slightly, like a hand of cards
+      }
       stack +=
         '<button type="button" class="pp-photo" data-index="' + (place.firstIndex + k) + '"' +
-        ' style="--rot:' + rot + 'deg;--x:' + x + 'px;--d:' + (k * 60) + 'ms"' +
+        ' style="--rot:' + rot + 'deg;--x:' + x + 'px;--y:' + y + 'px;--d:' + (k * 50) + 'ms"' +
         ' aria-label="Open photo: ' + ph.alt.replace(/"/g, "&quot;") + '">' +
         '<img src="' + ph.thumb + '" alt="">' +
         "</button>";
     });
     const count = place.photos.length + (place.photos.length > 1 ? " photos" : " photo");
     return (
-      '<div class="pp pp-n' + n + '">' +
+      '<div class="pp pp-n' + n + (many ? " pp-many" : "") + '">' +
       '<div class="pp-stack">' + stack + "</div>" +
       '<div class="pp-meta">' +
       '<span class="pp-name">' + place.name + (place.local !== place.name ? ' <span class="pp-local">' + place.local + "</span>" : "") + "</span>" +
@@ -267,7 +278,7 @@
         closeButton: false,
         autoPan: true,
         autoPanPadding: [24, 24],
-        maxWidth: 320,
+        maxWidth: 360,
         minWidth: 220
       });
 
