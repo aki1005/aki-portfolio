@@ -481,6 +481,21 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 22: 2026-12-03, Seoul on the travel map
+
+**What I asked for**
+- Add a photo from Seoul.
+
+**What the agent did**
+- Recognized the photo: ramyeon, tteokbokki, and iced drinks at a T1 Base Camp PC café. Only a hand is visible, with no faces. Checked for location data (none), saved it as WebP, and added Seoul and South Korea to the travel data.
+- Because of the distance-based grouping, Japan and South Korea merge into one "Asia" pin when zoomed out, with no code changes needed.
+- The gallery now has 21 photos from 15 places in 5 countries.
+
+**Commits**
+- Add Seoul to the travel map
+
+---
+
 <!--
 Template for new sessions:
 
