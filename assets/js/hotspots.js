@@ -1,4 +1,4 @@
-// Numbered hotspots on screenshots. Hover, focus, or tap a dot to see an
+// Hotspots on screenshots. Hover, focus, or tap a dot to see an
 // English note for that part of the interface. One shared tooltip is placed
 // next to the active dot and kept inside the viewport.
 (function () {
@@ -23,7 +23,7 @@
   let pinned = null;  // dot opened by click/tap (stays open on mouse leave)
 
   dots.forEach(function (dot) {
-    dot.setAttribute("aria-label", dot.textContent.trim() + ". " + dot.dataset.title);
+    dot.setAttribute("aria-label", dot.dataset.title);
   });
 
   function place() {
@@ -37,9 +37,12 @@
     left = Math.max(margin, Math.min(left, document.documentElement.clientWidth - w - margin));
     // Prefer below the dot; flip above if there isn't room
     let top = r.bottom + gap;
-    if (top + h > window.innerHeight - margin && r.top - gap - h > margin) {
-      top = r.top - gap - h;
-    }
+    const above = top + h > window.innerHeight - margin && r.top - gap - h > margin;
+    if (above) top = r.top - gap - h;
+    tip.classList.toggle("is-above", above);
+    // Point the arrow at the dot even when the card is shifted sideways
+    const arrowX = Math.max(16, Math.min(r.left + r.width / 2 - left, w - 16));
+    tip.style.setProperty("--arrow-x", arrowX + "px");
     tip.style.left = left + window.scrollX + "px";
     tip.style.top = top + window.scrollY + "px";
   }
@@ -56,6 +59,9 @@
     tipText.hidden = !dot.dataset.text;
     tip.hidden = false;
     place();
+    requestAnimationFrame(function () {
+      tip.classList.add("is-shown");
+    });
   }
 
   function hide() {
@@ -65,6 +71,7 @@
     }
     current = null;
     pinned = null;
+    tip.classList.remove("is-shown");
     tip.hidden = true;
   }
 

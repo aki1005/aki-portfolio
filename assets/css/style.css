@@ -762,7 +762,7 @@ th.num {
   margin: 0 auto;
 }
 
-/* Numbered hotspots on screenshots */
+/* Hotspots on screenshots */
 .hotspots {
   position: relative;
 }
@@ -776,48 +776,48 @@ th.num {
   position: absolute;
   left: var(--x);
   top: var(--y);
-  width: 24px;
-  height: 24px;
-  margin: -12px 0 0 -12px;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
   padding: 0;
-  border: 2px solid #fff;
+  border: 3px solid #fff;
   border-radius: 50%;
   background: var(--accent);
-  color: #fff;
-  font: 600 11px/1 Inter, system-ui, sans-serif;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(20, 42, 74, 0.35);
-  transition: transform 0.15s ease, background 0.15s ease;
+  z-index: 1;
+  box-shadow: 0 0 0 5px rgba(31, 59, 99, 0.16), 0 2px 6px rgba(20, 42, 74, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 /* Bigger invisible tap target */
 .hotspot::before {
   content: "";
   position: absolute;
-  inset: -8px;
+  inset: -14px;
   border-radius: 50%;
 }
 
 .hotspot:hover,
 .hotspot.is-active {
-  background: #c58b2a;
-  transform: scale(1.15);
+  transform: scale(1.2);
+  box-shadow: 0 0 0 7px rgba(31, 59, 99, 0.22), 0 2px 8px rgba(20, 42, 74, 0.3);
 }
 
 .hotspot:focus-visible {
-  outline: 3px solid #c58b2a;
-  outline-offset: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hotspot::after {
     content: "";
     position: absolute;
-    inset: -2px;
+    inset: -3px;
     border-radius: 50%;
-    border: 2px solid var(--accent);
-    animation: hs-pulse 2.4s ease-out infinite;
+    background: rgba(31, 59, 99, 0.35);
+    animation: hs-pulse 2.8s ease-out infinite;
     pointer-events: none;
+    z-index: -1;
   }
 
   .hotspot.is-active::after {
@@ -827,26 +827,61 @@ th.num {
 }
 
 @keyframes hs-pulse {
-  0% { transform: scale(1); opacity: 0.7; }
-  70%, 100% { transform: scale(1.9); opacity: 0; }
+  0% { transform: scale(1); opacity: 0.8; }
+  70%, 100% { transform: scale(2.6); opacity: 0; }
 }
 
 .hs-tip {
   position: absolute;
   z-index: 50;
-  max-width: min(300px, calc(100vw - 24px));
-  padding: 12px 14px;
-  background: var(--ink);
-  color: #fff;
-  border-radius: 10px;
-  box-shadow: 0 10px 28px rgba(20, 42, 74, 0.28);
-  font-size: 0.85rem;
-  line-height: 1.45;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 24px));
+  padding: 12px 14px 13px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(20, 42, 74, 0.16);
+  font-size: 0.84rem;
+  line-height: 1.5;
   pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.hs-tip.is-above {
+  transform: translateY(-4px);
+}
+
+.hs-tip.is-shown {
+  opacity: 1;
+  transform: none;
 }
 
 .hs-tip[hidden] {
   display: none;
+}
+
+/* Arrow pointing at the dot */
+.hs-tip::before {
+  content: "";
+  position: absolute;
+  left: var(--arrow-x, 50%);
+  top: -6px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  transform: rotate(45deg);
+}
+
+.hs-tip.is-above::before {
+  top: auto;
+  bottom: -6px;
+  transform: rotate(225deg);
 }
 
 .hs-tip p {
@@ -854,18 +889,20 @@ th.num {
 }
 
 .hs-tip-zh {
-  font-size: 0.78rem;
-  color: #b7c0d4;
-  margin-bottom: 2px !important;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }
 
 .hs-tip-title {
+  margin-top: 2px !important;
   font-weight: 600;
+  color: var(--accent);
 }
 
 .hs-tip-text {
   margin-top: 4px !important;
-  color: #e3e7ef;
+  color: var(--ink-soft);
 }
 
 /* Status cards */
@@ -1235,12 +1272,6 @@ th.num {
     width: min(100%, 300px);
   }
 
-  .hotspot {
-    width: 22px;
-    height: 22px;
-    margin: -11px 0 0 -11px;
-    font-size: 10px;
-  }
 
   th,
   td {
