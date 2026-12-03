@@ -531,6 +531,22 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 25: 2026-12-03, Sydney, and one pin per city
+
+**What I asked for**
+- Add two Sydney photos. I don't need pins for individual attractions.
+
+**What the agent did**
+- Added Sydney as one place with the Harbour Bridge and the Opera House. Checked for location data (none). Cropped a strip off the bottom of the bridge photo to remove a stranger's half-visible face.
+- Applied the same rule to New Zealand: its three attraction pins (Fox Glacier, Lake Tekapo, the alpine lake) are now one "New Zealand" place with three photos. That also settled the question of which lake it was.
+- At world zoom, Australia and New Zealand merge into one "Oceania" pin.
+- The gallery now has 28 photos from 18 places in 7 countries.
+
+**Commits**
+- Add Sydney and keep travel pins at city level
+
+---
+
 <!--
 Template for new sessions:
 
