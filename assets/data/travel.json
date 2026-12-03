@@ -248,7 +248,7 @@
     {
       "id": "san-diego",
       "name": "San Diego",
-      "local": "La Jolla",
+      "local": "California",
       "country": "United States",
       "lat": 32.8578,
       "lng": -117.257,
@@ -259,8 +259,23 @@
           "h": 1600,
           "alt": "A wide blue beach in La Jolla with gentle waves, sandstone cliffs, and Scripps Pier in the distance",
           "caption": "La Jolla's beach on a clear afternoon, with Scripps Pier in the distance."
+        },
+        {
+          "file": "sandiego-old-town-sign",
+          "w": 899,
+          "h": 1600,
+          "alt": "The Old Town San Diego State Historic Park sign beside a traffic light",
+          "caption": "The entrance to Old Town San Diego."
+        },
+        {
+          "file": "sandiego-tile-magnets",
+          "w": 899,
+          "h": 1600,
+          "alt": "A wall of colorful hand-painted Mexican tiles and magnets with Spanish phrases",
+          "caption": "Hand-painted tiles for sale in Old Town."
         }
-      ]
+      ],
+      "cover": "sandiego-la-jolla-beach"
     },
     {
       "id": "los-angeles",
@@ -325,6 +340,30 @@
           "h": 1200,
           "alt": "Van Gogh's painting The Starry Night hanging in a dark frame on a gallery wall",
           "caption": "Van Gogh's The Starry Night at MoMA."
+        }
+      ]
+    },
+    {
+      "id": "chicago",
+      "name": "Chicago",
+      "local": "Illinois",
+      "country": "United States",
+      "lat": 41.8881,
+      "lng": -87.6263,
+      "photos": [
+        {
+          "file": "chicago-river-day",
+          "w": 899,
+          "h": 1600,
+          "alt": "A white tour boat cruising the Chicago River between tall glass and stone skyscrapers on a cloudy day",
+          "caption": "An architecture boat on the Chicago River."
+        },
+        {
+          "file": "chicago-river-night",
+          "w": 899,
+          "h": 1600,
+          "alt": "The Chicago River at night with lit skyscrapers, the Wrigley Building clock tower, and the Wabash Avenue bridge",
+          "caption": "The riverfront lit up at night."
         }
       ]
     },
@@ -427,6 +466,13 @@
           "h": 1600,
           "alt": "Bowls of ramyeon and tteokbokki with two iced green drinks on a desk at a T1 Base Camp PC café",
           "caption": "Ramyeon, tteokbokki, and iced drinks at a T1 Base Camp PC café."
+        },
+        {
+          "file": "seoul-yg-winner",
+          "w": 1200,
+          "h": 1600,
+          "alt": "WINNER 10th-anniversary posters in the window under a lit YG Entertainment sign",
+          "caption": "WINNER's 10th-anniversary posters at YG Entertainment."
         }
       ]
     },

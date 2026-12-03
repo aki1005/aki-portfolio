@@ -243,7 +243,7 @@ window.TRAVEL_PLACES = [
   {
     "id": "san-diego",
     "name": "San Diego",
-    "local": "La Jolla",
+    "local": "California",
     "country": "United States",
     "lat": 32.8578,
     "lng": -117.257,
@@ -256,8 +256,27 @@ window.TRAVEL_PLACES = [
         "caption": "La Jolla's beach on a clear afternoon, with Scripps Pier in the distance.",
         "src": "assets/images/travel/sandiego-la-jolla-beach.webp",
         "thumb": "assets/images/travel/sandiego-la-jolla-beach-thumb.webp"
+      },
+      {
+        "file": "sandiego-old-town-sign",
+        "w": 899,
+        "h": 1600,
+        "alt": "The Old Town San Diego State Historic Park sign beside a traffic light",
+        "caption": "The entrance to Old Town San Diego.",
+        "src": "assets/images/travel/sandiego-old-town-sign.webp",
+        "thumb": "assets/images/travel/sandiego-old-town-sign-thumb.webp"
+      },
+      {
+        "file": "sandiego-tile-magnets",
+        "w": 899,
+        "h": 1600,
+        "alt": "A wall of colorful hand-painted Mexican tiles and magnets with Spanish phrases",
+        "caption": "Hand-painted tiles for sale in Old Town.",
+        "src": "assets/images/travel/sandiego-tile-magnets.webp",
+        "thumb": "assets/images/travel/sandiego-tile-magnets-thumb.webp"
       }
     ],
+    "cover": "sandiego-la-jolla-beach",
     "coverThumb": "assets/images/travel/sandiego-la-jolla-beach-thumb.webp"
   },
   {
@@ -338,6 +357,35 @@ window.TRAVEL_PLACES = [
       }
     ],
     "coverThumb": "assets/images/travel/nyc-night-view-thumb.webp"
+  },
+  {
+    "id": "chicago",
+    "name": "Chicago",
+    "local": "Illinois",
+    "country": "United States",
+    "lat": 41.8881,
+    "lng": -87.6263,
+    "photos": [
+      {
+        "file": "chicago-river-day",
+        "w": 899,
+        "h": 1600,
+        "alt": "A white tour boat cruising the Chicago River between tall glass and stone skyscrapers on a cloudy day",
+        "caption": "An architecture boat on the Chicago River.",
+        "src": "assets/images/travel/chicago-river-day.webp",
+        "thumb": "assets/images/travel/chicago-river-day-thumb.webp"
+      },
+      {
+        "file": "chicago-river-night",
+        "w": 899,
+        "h": 1600,
+        "alt": "The Chicago River at night with lit skyscrapers, the Wrigley Building clock tower, and the Wabash Avenue bridge",
+        "caption": "The riverfront lit up at night.",
+        "src": "assets/images/travel/chicago-river-night.webp",
+        "thumb": "assets/images/travel/chicago-river-night-thumb.webp"
+      }
+    ],
+    "coverThumb": "assets/images/travel/chicago-river-day-thumb.webp"
   },
   {
     "id": "michigan",
@@ -460,6 +508,15 @@ window.TRAVEL_PLACES = [
         "caption": "Ramyeon, tteokbokki, and iced drinks at a T1 Base Camp PC café.",
         "src": "assets/images/travel/seoul-pc-cafe-ramyeon.webp",
         "thumb": "assets/images/travel/seoul-pc-cafe-ramyeon-thumb.webp"
+      },
+      {
+        "file": "seoul-yg-winner",
+        "w": 1200,
+        "h": 1600,
+        "alt": "WINNER 10th-anniversary posters in the window under a lit YG Entertainment sign",
+        "caption": "WINNER's 10th-anniversary posters at YG Entertainment.",
+        "src": "assets/images/travel/seoul-yg-winner.webp",
+        "thumb": "assets/images/travel/seoul-yg-winner-thumb.webp"
       }
     ],
     "coverThumb": "assets/images/travel/seoul-pc-cafe-ramyeon-thumb.webp"
