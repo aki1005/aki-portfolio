@@ -362,10 +362,10 @@ window.TRAVEL_PLACES = [
   {
     "id": "perth",
     "name": "Perth",
-    "local": "Rottnest Island",
+    "local": "Western Australia",
     "country": "Australia",
-    "lat": -31.996,
-    "lng": 115.54,
+    "lat": -31.9523,
+    "lng": 115.8613,
     "cover": "perth-rottnest-quokka",
     "photos": [
       {
@@ -385,6 +385,15 @@ window.TRAVEL_PLACES = [
         "caption": "A quokka saying hello on Rottnest Island.",
         "src": "assets/images/travel/perth-rottnest-quokka.webp",
         "thumb": "assets/images/travel/perth-rottnest-quokka-thumb.webp"
+      },
+      {
+        "file": "perth-pink-lake",
+        "w": 1600,
+        "h": 1067,
+        "alt": "An aerial view of a bright pink salt lake with white salt crust beside dry scrubland and a road",
+        "caption": "A pink salt lake seen from above, a drive north of Perth.",
+        "src": "assets/images/travel/perth-pink-lake.webp",
+        "thumb": "assets/images/travel/perth-pink-lake-thumb.webp"
       }
     ],
     "coverThumb": "assets/images/travel/perth-rottnest-quokka-thumb.webp"
