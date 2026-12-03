@@ -515,6 +515,22 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 24: 2026-12-03, New Zealand and city labels
+
+**What I asked for**
+- Add three New Zealand photos.
+- I couldn't see Perth on the map.
+
+**What the agent did**
+- Checked the live site: the Perth data and photos were there. The likely problem was that a single city pin was just a round photo with no name, so nothing on the map said "Perth". Added a small name label under every city pin. A hard refresh also helps if the browser is showing an old cached version.
+- Recognized the New Zealand photos: Fox Glacier seen across farmland, Lake Tekapo at sunset, and a deep-blue alpine lake. The agent couldn't tell which lake the last one is, so it placed it at Queenstown for now and asked me to confirm. Checked for location data (none) and saved them as WebP.
+- The gallery now has 26 photos from 19 places in 7 countries.
+
+**Commits**
+- Add New Zealand and name labels under city pins
+
+---
+
 <!--
 Template for new sessions:
 
