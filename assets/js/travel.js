@@ -149,7 +149,7 @@
       b.querySelector(".place-count").textContent = place.photos.length + (place.photos.length > 1 ? " photos" : " photo");
       b.addEventListener("click", function () {
         if (!map) { open(place.firstIndex); return; }
-        map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), 7), { duration: 0.9 });
+        map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), 8), { duration: 0.9 });
         map.once("moveend", function () { showCard(place.id, true); });
       });
       b.addEventListener("mouseenter", function () { highlight(place.id); });
@@ -206,6 +206,12 @@
     clearTimeout(closeTimer);
     if (pin) pinnedId = id;
     const m = markers[id];
+    // If the pin is merged into a group right now, show the photos directly
+    if (!map || !map.hasLayer(m)) {
+      const p = places.find(function (x) { return x.id === id; });
+      open(p.firstIndex);
+      return;
+    }
     if (!m.isPopupOpen()) m.openPopup();
     highlight(id);
   }
@@ -285,96 +291,90 @@
       });
       markers[place.id] = m;
     });
-    // Zoomed out, nearby pins are grouped so they don't pile up:
-    // continent pins (whole world) -> country pins -> city pins
-    const placeLayer = L.layerGroup();
-    const countryLayer = L.layerGroup();
-    const regionLayer = L.layerGroup();
-    Object.keys(markers).forEach(function (k) {
-      map.removeLayer(markers[k]);
-      placeLayer.addLayer(markers[k]);
-    });
+    // Pins that would overlap on screen are merged into one group pin with a
+    // count; zooming in splits them apart again.
+    const pinLayer = L.layerGroup().addTo(map);
+    Object.keys(markers).forEach(function (k) { map.removeLayer(markers[k]); });
+    const MERGE_PX = 46;
 
-    function groupPin(lat, lng, cover, count, label, target) {
+    function coverOf(name) {
+      const c = countries.find(function (x) { return x.name === name; });
+      return (countryInfo[name] || {}).coverThumb || c.places[0].coverThumb || c.places[0].photos[0].thumb;
+    }
+
+    // A whole country uses its chosen cover; a partial group uses its first place
+    function groupCover(list) {
+      const c = countries.find(function (x) { return x.name === list[0].country; });
+      const whole = list.every(function (p) { return p.country === c.name; }) && list.length === c.places.length;
+      return whole ? coverOf(c.name) : (list[0].coverThumb || list[0].photos[0].thumb);
+    }
+
+    function groupLabel(list) {
+      const names = list.map(function (p) { return p.country; }).filter(function (v, k, a) { return a.indexOf(v) === k; });
+      if (names.length === 1) {
+        const c = countries.find(function (x) { return x.name === names[0]; });
+        // Whole country -> country name; part of it -> "Tokyo +2"
+        return list.length === c.places.length ? names[0] : list[0].name + " +" + (list.length - 1);
+      }
+      const regionsIn = names.map(function (n) { return (countryInfo[n] || {}).region; })
+        .filter(function (v, k, a) { return v && a.indexOf(v) === k; });
+      return regionsIn.length === 1 ? regionsIn[0] : list.length + " places";
+    }
+
+    function groupPin(list) {
+      const lat = list.reduce(function (n, p) { return n + p.lat; }, 0) / list.length;
+      const lng = list.reduce(function (n, p) { return n + p.lng; }, 0) / list.length;
+      const label = groupLabel(list);
       const icon = L.divIcon({
         className: "map-pin map-pin-country",
         html:
-          '<span class="map-pin-photo" style="background-image:url(' + cover + ')"></span>' +
-          '<span class="map-pin-badge">' + count + "</span>" +
+          '<span class="map-pin-photo" style="background-image:url(' + groupCover(list) + ')"></span>' +
+          '<span class="map-pin-badge">' + list.length + "</span>" +
           '<span class="map-pin-label">' + label + "</span>",
         iconSize: [52, 52],
         iconAnchor: [26, 26]
       });
       const m = L.marker([lat, lng], {
         icon: icon,
-        title: label + ": " + count + (count > 1 ? " places" : " place"),
+        title: label + ": " + list.length + " places",
         keyboard: true,
         riseOnHover: true
       });
-      m.on("click", function () { goTo(target); });
-      m.on("keypress", function (e) {
-        if (e.originalEvent.key === "Enter") goTo(target);
-      });
+      function zoomIn() {
+        const b = L.latLngBounds(list.map(function (p) { return [p.lat, p.lng]; }));
+        map.flyToBounds(b, { padding: [80, 80], maxZoom: Math.max(map.getZoom() + 2, 7), duration: 0.9 });
+      }
+      m.on("click", zoomIn);
+      m.on("keypress", function (e) { if (e.originalEvent.key === "Enter") zoomIn(); });
       return m;
     }
 
-    function coverOf(c) {
-      return (countryInfo[c.name] || {}).coverThumb || c.places[0].photos[0].thumb;
-    }
-
-    countries.forEach(function (c) {
-      countryLayer.addLayer(groupPin(c.lat, c.lng, coverOf(c), c.places.length, c.name, c.name));
-    });
-
-    // Continents: a continent with one country just shows that country
-    const regions = [];
-    countries.forEach(function (c) {
-      const name = (countryInfo[c.name] || {}).region || c.name;
-      let r = regions.find(function (x) { return x.name === name; });
-      if (!r) { r = { name: name, countries: [] }; regions.push(r); }
-      r.countries.push(c);
-    });
-    regions.forEach(function (r) {
-      const ps = [].concat.apply([], r.countries.map(function (c) { return c.places; }));
-      r.places = ps;
-      if (r.countries.length === 1) {
-        const c = r.countries[0];
-        regionLayer.addLayer(groupPin(c.lat, c.lng, coverOf(c), c.places.length, c.name, c.name));
-      } else {
-        const lat = ps.reduce(function (n, p) { return n + p.lat; }, 0) / ps.length;
-        const lng = ps.reduce(function (n, p) { return n + p.lng; }, 0) / ps.length;
-        regionLayer.addLayer(groupPin(lat, lng, coverOf(r.countries[0]), ps.length, r.name, "region:" + r.name));
-      }
-    });
-
-    const CITY_ZOOM = 4;
-    const COUNTRY_ZOOM = 2.75;
-    function updateLayers() {
-      const z = map.getZoom();
-      let want = placeLayer;
-      if (countries.length > 1 && z < CITY_ZOOM) want = countryLayer;
-      if (regions.length < countries.length && z < COUNTRY_ZOOM) want = regionLayer;
-      [placeLayer, countryLayer, regionLayer].forEach(function (layer) {
-        if (layer === want) { if (!map.hasLayer(layer)) map.addLayer(layer); }
-        else if (map.hasLayer(layer)) map.removeLayer(layer);
+    function updatePins() {
+      // Keep an open card's marker if it survives the regrouping
+      const clusters = [];
+      places.forEach(function (p) {
+        const pt = map.latLngToLayerPoint([p.lat, p.lng]);
+        const hit = clusters.find(function (c) { return c.pt.distanceTo(pt) < MERGE_PX; });
+        if (hit) hit.list.push(p);
+        else clusters.push({ pt: pt, list: [p] });
+      });
+      pinLayer.clearLayers();
+      clusters.forEach(function (c) {
+        if (c.list.length === 1) pinLayer.addLayer(markers[c.list[0].id]);
+        else pinLayer.addLayer(groupPin(c.list));
       });
     }
-    map.on("zoomend", updateLayers);
+    map.on("zoomend", updatePins);
 
     function boundsFor(name) {
-      let list = places;
-      if (name.indexOf("region:") === 0) {
-        list = regions.find(function (r) { return "region:" + r.name === name; }).places;
-      } else if (name !== "all") {
-        list = countries.find(function (c) { return c.name === name; }).places;
-      }
+      const list = name === "all" ? places : countries.find(function (c) { return c.name === name; }).places;
       return L.latLngBounds(list.map(function (p) { return [p.lat, p.lng]; }));
     }
 
     function goTo(name) {
       map.closePopup();
       const b = boundsFor(name);
-      const opts = { padding: [80, 80], maxZoom: 7 };
+      const opts = { padding: [80, 80], maxZoom: 9 };
       map.flyToBounds(b, Object.assign(opts, { duration: 0.9 }));
       setRegion(name);
     }
@@ -410,7 +410,7 @@
     }
 
     map.fitBounds(boundsFor("all"), { padding: [56, 56] });
-    updateLayers();
+    updatePins();
     setRegion("all");
   }
 
