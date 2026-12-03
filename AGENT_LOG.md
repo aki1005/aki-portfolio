@@ -349,6 +349,24 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 16: 2026-12-03, "Email me" seemed to do nothing
+
+**What I asked for**
+- The "Email me" button looked like it couldn't be clicked.
+
+**What the agent did**
+- Found the cause: the button is a mailto link, which only opens something when the computer has a default mail app, so for many visitors nothing visible happens.
+- Made every email link (the hero button and the address in the Contact tab) also copy the address and show a small message at the bottom: "Email address copied: …". The link still opens the mail app when there is one.
+- Tested the click in the browser: the address was copied and the message appeared.
+
+**What I reviewed or changed**
+- Reported the bug from my own testing.
+
+**Commits**
+- Copy email address and show a toast when an email link is clicked
+
+---
+
 <!--
 Template for new sessions:
 
