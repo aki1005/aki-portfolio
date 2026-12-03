@@ -127,54 +127,104 @@
           <div class="panel-head">
             <h2>About me</h2>
           </div>
-          <div class="about-grid">
-            <div class="about-intro">
-              <p>
-                I'm currently pursuing a Master of Science in Business Analytics at the
-                University of Illinois Urbana-Champaign. Before that, I earned my
-                bachelor's degree in Accounting at Shenzhen University.
+          <div class="about-v2">
+            <div class="about-story">
+              <p class="about-statement">
+                Accounting taught me to work carefully with <span class="hl">numbers</span>.
+                Business analytics is teaching me to turn them into <span class="hl">decisions</span>.
               </p>
               <p>
-                My accounting training taught me to work carefully with numbers, and
-                business analytics has taught me to turn data into decisions. I'm now
-                looking for roles in marketing, product operations, and product
-                management, where I can combine both.
+                I'm currently pursuing a Master of Science in Business Analytics at the University of Illinois
+                Urbana-Champaign, after earning my bachelor's degree in Accounting at Shenzhen University.
               </p>
               <p>
-                Outside of school, I love traveling and watching anime.
+                I'm now looking for roles in marketing, product operations, and product management, where I can
+                combine both: using data to understand customers and help build better products.
               </p>
             </div>
 
-            <aside class="about-facts">
-              <div class="fact-card">
-                <h3>Education</h3>
-                <ul class="timeline">
-                  <li>
-                    <span class="degree">MS, Business Analytics</span>
-                    <span class="school">University of Illinois Urbana-Champaign</span>
-                  </li>
-                  <li>
-                    <span class="degree">BA, Accounting</span>
-                    <span class="school">Shenzhen University</span>
-                  </li>
-                </ul>
+            <div class="path-card">
+              <p class="card-label">My path <span class="card-hint">click a step</span></p>
+              <ol class="path">
+                <li class="path-item">
+                  <button type="button" class="path-stop" aria-expanded="false" aria-controls="path-ba">
+                    <span class="path-dot" aria-hidden="true"></span>
+                    <span class="path-head">
+                      <span class="path-title">BA, Accounting</span>
+                      <span class="path-sub">Shenzhen University</span>
+                    </span>
+                    <span class="path-chevron" aria-hidden="true"></span>
+                  </button>
+                  <div class="path-detail" id="path-ba">
+                    <div><p>Where I learned to work carefully with numbers.</p></div>
+                  </div>
+                </li>
+                <li class="path-item is-open is-now">
+                  <button type="button" class="path-stop" aria-expanded="true" aria-controls="path-ms">
+                    <span class="path-dot" aria-hidden="true"></span>
+                    <span class="path-head">
+                      <span class="path-title">MS, Business Analytics <span class="now-badge">Now</span></span>
+                      <span class="path-sub">University of Illinois Urbana-Champaign</span>
+                    </span>
+                    <span class="path-chevron" aria-hidden="true"></span>
+                  </button>
+                  <div class="path-detail" id="path-ms">
+                    <div>
+                      <p>Learning to turn data into decisions: customer analytics, a game business review, and an interactive housing data site.</p>
+                      <a href="#work" class="path-link">See my analytics projects →</a>
+                    </div>
+                  </div>
+                </li>
+                <li class="path-item is-next">
+                  <button type="button" class="path-stop" aria-expanded="false" aria-controls="path-next">
+                    <span class="path-dot" aria-hidden="true"></span>
+                    <span class="path-head">
+                      <span class="path-title">Next</span>
+                      <span class="path-sub">The roles I'm looking for</span>
+                    </span>
+                    <span class="path-chevron" aria-hidden="true"></span>
+                  </button>
+                  <div class="path-detail" id="path-next">
+                    <div>
+                      <ul class="tags">
+                        <li>Marketing</li>
+                        <li>Product Operations</li>
+                        <li>Product Management</li>
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="interests">
+            <p class="card-label">Outside of school <span class="card-hint">hover or tap a card</span></p>
+            <div class="flip-grid">
+              <div class="flip-card flip-travel" tabindex="0" role="button" aria-pressed="false" aria-label="Travel. Flip the card.">
+                <div class="flip-inner">
+                  <div class="flip-face flip-front">
+                    <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5l19-8-6.5 15-3-6.5z"/><path d="M12 14l9.5-8.5"/></svg>
+                    <span class="flip-title">Travel</span>
+                  </div>
+                  <div class="flip-face flip-back">
+                    <p>I love exploring new places. Ask me about my favorite trips!</p>
+                  </div>
+                </div>
               </div>
-              <div class="fact-card">
-                <h3>Looking for</h3>
-                <ul class="tags">
-                  <li>Marketing</li>
-                  <li>Product Operations</li>
-                  <li>Product Management</li>
-                </ul>
+              <div class="flip-card flip-anime" tabindex="0" role="button" aria-pressed="false" aria-label="Anime. Flip the card.">
+                <div class="flip-inner">
+                  <div class="flip-face flip-front">
+                    <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg>
+                    <span class="flip-title">Anime</span>
+                  </div>
+                  <div class="flip-face flip-back">
+                    <p>I collect anime merch, and I even built a tool to help me find it.</p>
+                    <a href="projects/anime-merch-radar.html" class="path-link" tabindex="-1">See Anime Merch Radar →</a>
+                  </div>
+                </div>
               </div>
-              <div class="fact-card">
-                <h3>Interests</h3>
-                <ul class="tags tags-soft">
-                  <li>Travel</li>
-                  <li>Anime</li>
-                </ul>
-              </div>
-            </aside>
+            </div>
           </div>
         </div>
 
@@ -256,5 +306,6 @@
   <script src="assets/js/main.js"></script>
   <script src="assets/js/hero.js"></script>
   <script src="assets/js/tabs.js"></script>
+  <script src="assets/js/about.js"></script>
 </body>
 </html>

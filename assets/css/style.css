@@ -701,6 +701,371 @@ h3 {
   color: var(--accent-dark);
 }
 
+/* ===== About panel ===== */
+.about-v2 {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.about-statement {
+  margin: 0 0 24px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.about-story > p:not(.about-statement) {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+}
+
+/* Marker highlight that sweeps in when the tab opens */
+.hl {
+  background-image: linear-gradient(transparent 58%, #d9dffd 58%, #d9dffd 92%, transparent 92%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  padding: 0 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tab-panel.is-active .hl {
+    animation: hl-sweep 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) 0.25s both;
+  }
+
+  .tab-panel.is-active .hl + .hl,
+  .tab-panel.is-active .about-statement .hl:last-child {
+    animation-delay: 0.6s;
+  }
+}
+
+@keyframes hl-sweep {
+  from { background-size: 0% 100%; }
+  to { background-size: 100% 100%; }
+}
+
+.card-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card-hint {
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--accent);
+}
+
+.path-card {
+  padding: 24px 22px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(27, 31, 51, 0.04), 0 16px 40px rgba(40, 55, 150, 0.08);
+}
+
+.path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.path-item {
+  position: relative;
+}
+
+/* Line connecting the dots */
+.path-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 34px;
+  bottom: -14px;
+  width: 2px;
+  background: linear-gradient(var(--accent-soft), #d5dbfb);
+}
+
+.path-item.is-next:not(:last-child)::before,
+.path-item.is-now::before {
+  background: repeating-linear-gradient(to bottom, #c3cbf7 0 5px, transparent 5px 10px);
+}
+
+.path-stop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 12px 10px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.path-stop:hover {
+  background: var(--accent-soft);
+}
+
+.path-stop:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.path-dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid #c3cbf7;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.path-item.is-open .path-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.path-item.is-next .path-dot {
+  border-style: dashed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .path-item.is-now .path-dot::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    opacity: 0;
+    animation: hs-pulse 2.6s ease-out infinite;
+  }
+}
+
+.path-head {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.path-title {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.path-sub {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.now-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  vertical-align: 2px;
+}
+
+.path-chevron {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+}
+
+.path-item.is-open .path-chevron {
+  transform: rotate(-135deg);
+}
+
+/* Expands smoothly from 0 to its natural height */
+.path-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+
+.path-item.is-open .path-detail {
+  grid-template-rows: 1fr;
+}
+
+.path-detail > div {
+  overflow: hidden;
+  padding-left: 44px;
+}
+
+.path-detail p {
+  margin: 2px 0 8px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.path-detail .tags {
+  margin: 4px 0 10px;
+}
+
+.path-link {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.path-link:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
+/* Interests: cards that flip */
+.interests {
+  margin-top: 40px;
+}
+
+.flip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.flip-card {
+  height: 168px;
+  perspective: 1000px;
+  cursor: pointer;
+  border-radius: 22px;
+  outline: none;
+}
+
+.flip-card:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+.flip-inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) {
+  .flip-card:hover .flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px 26px;
+  border-radius: 22px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.flip-front {
+  align-items: flex-start;
+  justify-content: flex-end;
+  color: #fff;
+}
+
+.flip-travel .flip-front {
+  background:
+    radial-gradient(120px 50px at 80% 30%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(160px 60px at 20% 85%, rgba(255, 255, 255, 0.4), transparent 70%),
+    linear-gradient(160deg, #5a73ea, #9fb0f5);
+}
+
+.flip-anime .flip-front {
+  background:
+    radial-gradient(2px 2px at 20% 25%, #fff, transparent 60%),
+    radial-gradient(1.5px 1.5px at 70% 18%, #fff, transparent 60%),
+    radial-gradient(2px 2px at 85% 55%, #fff, transparent 60%),
+    radial-gradient(1.5px 1.5px at 40% 60%, #fff, transparent 60%),
+    linear-gradient(160deg, #f08fb0, #b69cf2);
+}
+
+.flip-icon {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.flip-title {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 40px rgba(40, 55, 150, 0.1);
+}
+
+.flip-back p {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.flip-back .path-link {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner,
+  .path-detail {
+    transition: none;
+  }
+}
+
 /* ===== Toast (e.g. "Email address copied") ===== */
 .toast {
   position: fixed;
@@ -1735,6 +2100,11 @@ th.num {
     grid-template-columns: 1fr;
     gap: 32px;
   }
+
+  .about-v2 {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1758,6 +2128,26 @@ th.num {
 
   .tab-panel {
     padding-top: 32px;
+  }
+
+  .flip-grid {
+    gap: 12px;
+  }
+
+  .flip-card {
+    height: 176px;
+  }
+
+  .flip-face {
+    padding: 18px;
+  }
+
+  .flip-title {
+    font-size: 1.8rem;
+  }
+
+  .flip-back p {
+    font-size: 1.1rem;
   }
 
   .contact-card {
