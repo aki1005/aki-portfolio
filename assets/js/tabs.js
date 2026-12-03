@@ -6,6 +6,22 @@
   if (!explore) return;
 
   const tabs = Array.from(explore.querySelectorAll('[role="tab"]'));
+  const bar = explore.querySelector(".section-tabs");
+
+  // Slide the highlight pill under the active tab
+  function moveIndicator(instant) {
+    const active = bar.querySelector(".section-tab.is-active");
+    if (!active) return;
+    if (instant) bar.classList.add("no-anim");
+    bar.style.setProperty("--ind-x", active.offsetLeft + "px");
+    bar.style.setProperty("--ind-w", active.offsetWidth + "px");
+    bar.classList.add("has-indicator");
+    if (instant) {
+      requestAnimationFrame(function () {
+        bar.classList.remove("no-anim");
+      });
+    }
+  }
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // URL hash -> tab name
@@ -28,6 +44,7 @@
       panel.classList.toggle("is-active", on);
       if (on && opts.focus) tab.focus();
     });
+    moveIndicator(opts.instant);
     if (opts.hash) history.replaceState(null, "", "#" + name);
     if (opts.scroll) {
       explore.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
@@ -72,10 +89,21 @@
     });
   });
 
+  moveIndicator(true);
+  window.addEventListener("resize", function () {
+    moveIndicator(true);
+  });
+  // Web fonts change the tab widths once they load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      moveIndicator(true);
+    });
+  }
+
   // Arriving with a hash, e.g. from a project page's "All work" link
   const initial = routes[location.hash.slice(1)];
   if (initial) {
-    activate(initial);
+    activate(initial, { instant: true });
     // Wait a frame so layout is ready before scrolling
     requestAnimationFrame(function () {
       explore.scrollIntoView({ block: "start" });

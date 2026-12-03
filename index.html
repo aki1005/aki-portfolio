@@ -54,7 +54,7 @@
         </p>
         <figure class="hero-art">
           <svg id="hero-art" viewBox="0 -24 324 304" role="img" aria-labelledby="hero-art-title">
-            <title id="hero-art-title">A small analyst standing on top of a bar chart</title>
+            <title id="hero-art-title">A small analyst girl standing on top of a bar chart</title>
             <g class="ha-grid" aria-hidden="true">
               <line x1="30" x2="294" y1="112" y2="112"></line>
               <line x1="30" x2="294" y1="162" y2="162"></line>
@@ -67,19 +67,27 @@
             <g class="ha-buddy" tabindex="0" role="button" aria-label="Shuffle the chart">
               <g transform="scale(1.4)"><g class="ha-bob">
                 <rect class="ha-hit" x="-30" y="-80" width="64" height="82" rx="10"></rect>
-                <rect class="ha-leg" x="-9" y="-12" width="6" height="12" rx="3"></rect>
-                <rect class="ha-leg" x="3" y="-12" width="6" height="12" rx="3"></rect>
-                <rect class="ha-torso" x="-14" y="-40" width="28" height="31" rx="11"></rect>
-                <line class="ha-arm" x1="10" y1="-30" x2="21" y2="-37"></line>
+                <path class="ha-hair" d="M-19,-57 C-22,-81 22,-81 19,-57 L21,-33 C15,-29 9,-31 7,-35 L-7,-35 C-9,-31 -15,-29 -21,-33 Z"></path>
+                <rect class="ha-leg" x="-8" y="-13" width="5" height="13" rx="2.5"></rect>
+                <rect class="ha-leg" x="3" y="-13" width="5" height="13" rx="2.5"></rect>
+                <path class="ha-dress" d="M-10,-40 Q0,-43 10,-40 L17,-12 Q0,-7 -17,-12 Z"></path>
+                <path class="ha-collar" d="M-6,-40.5 L0,-35 L6,-40.5"></path>
+                <line class="ha-arm" x1="9" y1="-32" x2="20" y2="-38"></line>
                 <circle class="ha-lens" cx="25" cy="-42" r="7"></circle>
                 <circle class="ha-head" cx="0" cy="-56" r="17"></circle>
-                <path class="ha-hair" d="M-17,-57 C-17,-78 17,-78 17,-57 C11,-64 -3,-67 -17,-57 Z"></path>
+                <path class="ha-bangs" d="M-17.5,-57 C-18,-78 18,-78 17.5,-57 C14,-63 9,-67 4,-65 C-1,-70 -11,-66 -17.5,-57 Z"></path>
+                <g class="ha-bow">
+                  <path d="M11,-70 L4,-75 L5,-65 Z"></path>
+                  <path d="M11,-70 L18,-75 L17,-65 Z"></path>
+                  <circle cx="11" cy="-70" r="2.2"></circle>
+                </g>
                 <circle class="ha-eye" cx="-6.5" cy="-55" r="4.2"></circle>
                 <circle class="ha-eye" cx="6.5" cy="-55" r="4.2"></circle>
                 <circle class="ha-pupil" cx="-6.5" cy="-55" r="2.2"></circle>
                 <circle class="ha-pupil" cx="6.5" cy="-55" r="2.2"></circle>
                 <rect class="ha-lid" x="-11" y="-60" width="9" height="10"></rect>
                 <rect class="ha-lid" x="2" y="-60" width="9" height="10"></rect>
+                <path class="ha-lash" d="M-10.2,-57.5 L-12.6,-59.6 M10.2,-57.5 L12.6,-59.6"></path>
                 <path class="ha-smile" d="M-4,-47 Q0,-44 4,-47"></path>
                 <circle class="ha-cheek" cx="-10" cy="-49" r="2.4"></circle>
                 <circle class="ha-cheek" cx="10" cy="-49" r="2.4"></circle>
@@ -100,25 +108,77 @@
       <div class="container">
         <p class="hand-eyebrow" aria-hidden="true">pick a section to explore ↓</p>
         <div class="section-tabs" role="tablist" aria-label="Portfolio sections">
-          <button type="button" class="section-tab is-active" role="tab" id="tab-analytics" aria-controls="panel-analytics" aria-selected="true" tabindex="0" data-tab="analytics">
-            <span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-6"/><path d="M21 20H3"/></svg></span>
-            <span class="st-text"><span class="st-title">Data &amp; Analytics</span><span class="st-sub">3 projects</span></span>
+          <span class="tab-indicator" aria-hidden="true"></span>
+          <button type="button" class="section-tab is-active" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true" tabindex="0" data-tab="about">
+            <svg class="st-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg><span>About me</span>
+          </button>
+          <button type="button" class="section-tab" role="tab" id="tab-analytics" aria-controls="panel-analytics" aria-selected="false" tabindex="-1" data-tab="analytics">
+            <svg class="st-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-6"/><path d="M21 20H3"/></svg><span class="label-full">Data &amp; Analytics</span><span class="label-short">Analytics</span>
           </button>
           <button type="button" class="section-tab" role="tab" id="tab-products" aria-controls="panel-products" aria-selected="false" tabindex="-1" data-tab="products">
-            <span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>
-            <span class="st-text"><span class="st-title">Products</span><span class="st-sub">Side projects</span></span>
-          </button>
-          <button type="button" class="section-tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-tab="about">
-            <span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg></span>
-            <span class="st-text"><span class="st-title">About me</span><span class="st-sub">Education &amp; interests</span></span>
+            <svg class="st-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg><span>Products</span>
           </button>
           <button type="button" class="section-tab" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1" data-tab="contact">
-            <span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
-            <span class="st-text"><span class="st-title">Contact</span><span class="st-sub">Get in touch</span></span>
+            <svg class="st-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span>Contact</span>
           </button>
         </div>
 
-        <div class="tab-panel is-active" role="tabpanel" id="panel-analytics" aria-labelledby="tab-analytics" tabindex="0">
+        <div class="tab-panel is-active" role="tabpanel" id="panel-about" aria-labelledby="tab-about" tabindex="0">
+          <div class="panel-head">
+            <h2>About me</h2>
+          </div>
+          <div class="about-grid">
+            <div class="about-intro">
+              <p>
+                I'm currently pursuing a Master of Science in Business Analytics at the
+                University of Illinois Urbana-Champaign. Before that, I earned my
+                bachelor's degree in Accounting at Shenzhen University.
+              </p>
+              <p>
+                My accounting training taught me to work carefully with numbers, and
+                business analytics has taught me to turn data into decisions. I'm now
+                looking for roles in marketing, product operations, and product
+                management, where I can combine both.
+              </p>
+              <p>
+                Outside of school, I love traveling and watching anime.
+              </p>
+            </div>
+
+            <aside class="about-facts">
+              <div class="fact-card">
+                <h3>Education</h3>
+                <ul class="timeline">
+                  <li>
+                    <span class="degree">MS, Business Analytics</span>
+                    <span class="school">University of Illinois Urbana-Champaign</span>
+                  </li>
+                  <li>
+                    <span class="degree">BA, Accounting</span>
+                    <span class="school">Shenzhen University</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="fact-card">
+                <h3>Looking for</h3>
+                <ul class="tags">
+                  <li>Marketing</li>
+                  <li>Product Operations</li>
+                  <li>Product Management</li>
+                </ul>
+              </div>
+              <div class="fact-card">
+                <h3>Interests</h3>
+                <ul class="tags tags-soft">
+                  <li>Travel</li>
+                  <li>Anime</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-analytics" aria-labelledby="tab-analytics" tabindex="0">
           <div class="panel-head">
             <h2>Data &amp; Business Analytics</h2>
             <p>Analysis projects that turn data into business recommendations.</p>
@@ -173,61 +233,6 @@
                 <p>An alert tool that watches a second-hand marketplace for the anime merch on my wishlist and pushes new listings to my phone.</p>
               </div>
             </a>
-          </div>
-        </div>
-
-        <div class="tab-panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about" tabindex="0">
-          <div class="panel-head">
-            <h2>About me</h2>
-          </div>
-          <div class="about-grid">
-            <div class="about-intro">
-              <p>
-                I'm currently pursuing a Master of Science in Business Analytics at the
-                University of Illinois Urbana-Champaign. Before that, I earned my
-                bachelor's degree in Accounting at Shenzhen University.
-              </p>
-              <p>
-                My accounting training taught me to work carefully with numbers, and
-                business analytics has taught me to turn data into decisions. I'm now
-                looking for roles in marketing, product operations, and product
-                management, where I can combine both.
-              </p>
-              <p>
-                Outside of school, I love traveling and watching anime.
-              </p>
-            </div>
-
-            <aside class="about-facts">
-              <div class="fact-card">
-                <h3>Education</h3>
-                <ul class="timeline">
-                  <li>
-                    <span class="degree">MS, Business Analytics</span>
-                    <span class="school">University of Illinois Urbana-Champaign</span>
-                  </li>
-                  <li>
-                    <span class="degree">BA, Accounting</span>
-                    <span class="school">Shenzhen University</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="fact-card">
-                <h3>Looking for</h3>
-                <ul class="tags">
-                  <li>Marketing</li>
-                  <li>Product Operations</li>
-                  <li>Product Management</li>
-                </ul>
-              </div>
-              <div class="fact-card">
-                <h3>Interests</h3>
-                <ul class="tags tags-soft">
-                  <li>Travel</li>
-                  <li>Anime</li>
-                </ul>
-              </div>
-            </aside>
           </div>
         </div>
 
