@@ -565,6 +565,20 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 27: 2026-12-03, Michigan in the fall
+
+**What I asked for**
+- Add two Michigan photos.
+
+**What the agent did**
+- Added a "Michigan" place under the United States with a red maple and a country road of golden trees beside a vineyard. I didn't name a city, so the pin sits in the middle of the state. Cropped the camera's burned-in date stamp off the bottom of the road photo. Checked for location data (none).
+- The gallery now has 34 photos from 21 places in 9 countries.
+
+**Commits**
+- Add Michigan fall photos to the travel map
+
+---
+
 <!--
 Template for new sessions:
 
