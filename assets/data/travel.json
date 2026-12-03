@@ -329,6 +329,31 @@
       ]
     },
     {
+      "id": "michigan",
+      "name": "Michigan",
+      "local": "Michigan",
+      "country": "United States",
+      "lat": 43.6,
+      "lng": -84.7,
+      "cover": "michigan-red-maple",
+      "photos": [
+        {
+          "file": "michigan-red-maple",
+          "w": 1125,
+          "h": 1500,
+          "alt": "A maple tree with bright red autumn leaves above a park bench on green grass",
+          "caption": "A maple turning bright red in the fall."
+        },
+        {
+          "file": "michigan-fall-road",
+          "w": 1600,
+          "h": 910,
+          "alt": "A country road lined with golden autumn trees beside a vineyard",
+          "caption": "A country road lined with golden trees next to a vineyard."
+        }
+      ]
+    },
+    {
       "id": "seoul",
       "name": "Seoul",
       "local": "서울",

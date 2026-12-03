@@ -340,6 +340,36 @@ window.TRAVEL_PLACES = [
     "coverThumb": "assets/images/travel/nyc-night-view-thumb.webp"
   },
   {
+    "id": "michigan",
+    "name": "Michigan",
+    "local": "Michigan",
+    "country": "United States",
+    "lat": 43.6,
+    "lng": -84.7,
+    "cover": "michigan-red-maple",
+    "photos": [
+      {
+        "file": "michigan-red-maple",
+        "w": 1125,
+        "h": 1500,
+        "alt": "A maple tree with bright red autumn leaves above a park bench on green grass",
+        "caption": "A maple turning bright red in the fall.",
+        "src": "assets/images/travel/michigan-red-maple.webp",
+        "thumb": "assets/images/travel/michigan-red-maple-thumb.webp"
+      },
+      {
+        "file": "michigan-fall-road",
+        "w": 1600,
+        "h": 910,
+        "alt": "A country road lined with golden autumn trees beside a vineyard",
+        "caption": "A country road lined with golden trees next to a vineyard.",
+        "src": "assets/images/travel/michigan-fall-road.webp",
+        "thumb": "assets/images/travel/michigan-fall-road-thumb.webp"
+      }
+    ],
+    "coverThumb": "assets/images/travel/michigan-red-maple-thumb.webp"
+  },
+  {
     "id": "seoul",
     "name": "Seoul",
     "local": "서울",
