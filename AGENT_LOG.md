@@ -240,6 +240,26 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 11: 2026-12-03, simpler and prettier screenshot notes
+
+**What I asked for**
+- The hotspots looked cluttered and a bit ugly. I asked for a nicer look and fewer of them, only for the main features.
+- I also pointed out that the app should be called "Merch" Radar in English, not "Guzi".
+
+**What the agent did**
+- Cut the hotspots from 29 to 9: three each on the dashboard (headline, status cards, listings feed), the wishlist (keyword and price cap, auction prices, edit/pause/delete), and the alerts panel (Bark or WeChat, filter rules, integration progress).
+- Restyled them: small dots with no numbers, a soft halo and pulse, and a white tooltip card with an arrow pointing at the dot and a short fade-in.
+- The "Guzi Radar" note was on a dot that was removed; checked that no "Guzi" text is left on the site.
+- Checked desktop and a 375px phone screen.
+
+**What I reviewed or changed**
+- Design round: chose fewer, lighter notes over full coverage.
+
+**Commits**
+- Simplify radar hotspots: fewer dots, lighter tooltip
+
+---
+
 <!--
 Template for new sessions:
 
