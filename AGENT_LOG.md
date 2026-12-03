@@ -367,6 +367,26 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 17: 2026-12-03, a more interactive About section
+
+**What I asked for**
+- Make the About section look better and add some interaction.
+
+**What the agent did**
+- Opened with a large serif statement built from my own words ("Accounting taught me to work carefully with numbers. Business analytics is teaching me to turn them into decisions."). A marker highlight sweeps under "numbers" and "decisions" when the tab opens.
+- Replaced the Education and Looking for cards with a "My path" timeline: BA, Accounting (Shenzhen University) → MS, Business Analytics (UIUC, marked "Now" with a soft pulse) → Next (the three roles I'm looking for). Clicking a step expands it smoothly, one at a time. The UIUC step links to my analytics projects.
+- Turned Travel and Anime into gradient cards that flip over on hover (desktop), tap (phone), or Enter/Space (keyboard). The Anime card's back links to Anime Merch Radar.
+- Added no new facts about me; every line comes from what was already on the site.
+- Checked desktop and a 375px phone screen: no sideways scrolling, and the expand and flip work by mouse, touch, and keyboard.
+
+**What I reviewed or changed**
+- Design round on the About section.
+
+**Commits**
+- Redesign About panel with a path timeline and flip cards
+
+---
+
 <!--
 Template for new sessions:
 
