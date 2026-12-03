@@ -406,10 +406,12 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 **What I reviewed or changed**
 - Chose the places and photos.
+- Design round: asked for a prettier map where hovering or clicking a place pops up a few photos, instead of jumping straight to the full-screen viewer. The agent turned each pin into a round photo thumbnail. Hovering or clicking a pin now opens a white card with the place's photos fanned out like polaroids, plus the place name in English and Japanese. Clicking a photo in the card opens the full-screen viewer, and clicking a place in the list flies the map there and opens its card. Also made the pulsing rings smaller.
 
 **Commits**
 - Add first batch of travel photos (Japan)
 - Add Travel tab with an interactive map and photo viewer
+- Travel map: photo-thumbnail pins and a polaroid preview card
 
 ---
 
