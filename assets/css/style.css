@@ -1066,6 +1066,400 @@ h3 {
   }
 }
 
+/* ===== Travel tab ===== */
+.travel-layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.travel-map-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #eef0f7;
+  box-shadow: 0 1px 2px rgba(27, 31, 51, 0.04), 0 16px 40px rgba(40, 55, 150, 0.08);
+}
+
+.travel-map {
+  height: 520px;
+  background: #eef0f7;
+  font-family: var(--font-sans);
+}
+
+.leaflet-container a {
+  color: var(--accent-dark);
+}
+
+/* Tint the gray basemap toward the site's periwinkle */
+.travel-map .leaflet-tile-pane {
+  filter: sepia(0.25) hue-rotate(185deg) saturate(1.5) brightness(1.03);
+}
+
+.leaflet-control-zoom a {
+  color: var(--ink) !important;
+}
+
+.leaflet-bar {
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(40, 55, 150, 0.12) !important;
+}
+
+/* Map pins */
+.map-pin {
+  background: none;
+  border: 0;
+}
+
+.map-pin-dot {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid #fff;
+  box-shadow: 0 3px 10px rgba(40, 55, 150, 0.4);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.map-pin:hover .map-pin-dot,
+.map-pin.is-active .map-pin-dot {
+  transform: scale(1.35);
+  background: #e05b80;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .map-pin::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: rgba(74, 98, 227, 0.35);
+    animation: hs-pulse 2.8s ease-out infinite;
+    z-index: -1;
+  }
+}
+
+.map-tip {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.82rem;
+  box-shadow: 0 8px 20px rgba(27, 31, 51, 0.2);
+}
+
+.map-tip::before {
+  border-top-color: var(--ink) !important;
+}
+
+/* Place list */
+.place-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(27, 31, 51, 0.04), 0 16px 40px rgba(40, 55, 150, 0.08);
+}
+
+.place-card .card-label {
+  padding: 0 8px;
+}
+
+.place-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.place-btn {
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.place-btn:hover,
+.place-btn.is-active {
+  background: var(--accent-soft);
+}
+
+.place-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.place-pin {
+  grid-row: 1 / 3;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.place-btn.is-active .place-pin {
+  background: #e05b80;
+}
+
+.place-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.place-local {
+  grid-column: 2;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.place-count {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Photo grid */
+.travel-gallery {
+  margin-top: 40px;
+}
+
+.photo-grid {
+  columns: 4 200px;
+  column-gap: 14px;
+}
+
+.photo-tile {
+  position: relative;
+  display: block;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: 18px;
+  break-inside: avoid;
+  background: var(--navy-soft);
+  cursor: zoom-in;
+  box-shadow: 0 1px 2px rgba(27, 31, 51, 0.05);
+}
+
+.photo-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.photo-tile:hover img {
+  transform: scale(1.05);
+}
+
+.photo-tile-label {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.photo-tile:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Photo viewer */
+.lightbox {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 24px 72px 112px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  overflow: hidden;
+}
+
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox::backdrop {
+  background: rgba(14, 17, 34, 0.86);
+  backdrop-filter: blur(6px);
+}
+
+body.lb-open {
+  overflow: hidden;
+}
+
+.lb-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+
+.lb-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 1100px);
+  max-height: calc(100dvh - 220px);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.lb-img.is-loaded {
+  opacity: 1;
+  transform: none;
+}
+
+.lb-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-top: 14px;
+  text-align: center;
+}
+
+.lb-place {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+}
+
+.lb-text {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.lb-count {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.lb-close,
+.lb-nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.lb-close:hover,
+.lb-nav:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.lb-close {
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.lb-nav {
+  top: calc(50% - 56px);
+  width: 48px;
+  height: 48px;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.lb-prev { left: 16px; }
+.lb-next { right: 16px; }
+
+.lb-thumbs {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  display: flex;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 6px;
+  transform: translateX(-50%);
+  overflow-x: auto;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  scrollbar-width: none;
+}
+
+.lb-thumb {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: none;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.lb-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lb-thumb:hover {
+  opacity: 0.9;
+}
+
+.lb-thumb.is-current {
+  opacity: 1;
+  border-color: #fff;
+}
+
+.lb-close:focus-visible,
+.lb-nav:focus-visible,
+.lb-thumb:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
 /* ===== Toast (e.g. "Email address copied") ===== */
 .toast {
   position: fixed;
@@ -2105,13 +2499,26 @@ th.num {
     grid-template-columns: 1fr;
     gap: 28px;
   }
+
+  .travel-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .travel-map {
+    height: 400px;
+  }
+
+  .place-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 640px) {
   .section-tab {
     gap: 0;
-    padding: 11px 4px;
-    font-size: 0.86rem;
+    padding: 11px 2px;
+    font-size: 0.8rem;
   }
 
   .st-icon {
@@ -2132,6 +2539,49 @@ th.num {
 
   .flip-grid {
     gap: 12px;
+  }
+
+  .travel-map {
+    height: 340px;
+  }
+
+  .place-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .place-btn {
+    column-gap: 8px;
+    padding: 8px;
+  }
+
+  .place-count {
+    display: none;
+  }
+
+  .photo-grid {
+    columns: 2;
+    column-gap: 10px;
+  }
+
+  .photo-tile {
+    margin-bottom: 10px;
+    border-radius: 14px;
+  }
+
+  .lightbox {
+    padding: 64px 12px 104px;
+  }
+
+  .lb-nav {
+    top: auto;
+    bottom: 92px;
+    width: 40px;
+    height: 40px;
+    display: none;
+  }
+
+  .lb-img {
+    max-height: calc(100dvh - 260px);
   }
 
   .flip-card {

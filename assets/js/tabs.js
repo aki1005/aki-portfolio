@@ -29,6 +29,8 @@
     work: "analytics",
     analytics: "analytics",
     products: "products",
+    travel: "travel",
+    photos: "travel",
     about: "about",
     contact: "contact"
   };
@@ -45,6 +47,8 @@
       if (on && opts.focus) tab.focus();
     });
     moveIndicator(opts.instant);
+    // Let other scripts (e.g. the travel map) know which tab is showing
+    document.dispatchEvent(new CustomEvent("tab:shown", { detail: name }));
     if (opts.hash) history.replaceState(null, "", "#" + name);
     if (opts.scroll) {
       explore.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
