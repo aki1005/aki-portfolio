@@ -597,6 +597,23 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 29: 2026-12-03, Chicago, San Diego, and Seoul
+
+**What I asked for**
+- Add five photos: two from Chicago, two from San Diego, and one from Seoul.
+
+**What the agent did**
+- Added Chicago as a new place: a tour boat on the Chicago River, and the riverfront at night with the Wrigley Building.
+- Added the Old Town San Diego sign and a wall of hand-painted tiles to San Diego, and changed its subtitle from "La Jolla" to "California" now that the photos come from more than one part of the city.
+- Added the WINNER 10th-anniversary posters at YG Entertainment to Seoul.
+- Checked for location data (none) and saved them as WebP.
+- The gallery now has 46 photos from 23 places in 9 countries.
+
+**Commits**
+- Add Chicago, more San Diego, and another Seoul photo
+
+---
+
 <!--
 Template for new sessions:
 
