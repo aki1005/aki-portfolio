@@ -254,9 +254,11 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 **What I reviewed or changed**
 - Design round: chose fewer, lighter notes over full coverage.
+- Follow-up: removed the headline dot too, since the headline didn't need explaining (8 dots left).
 
 **Commits**
 - Simplify radar hotspots: fewer dots, lighter tooltip
+- Remove headline hotspot from radar dashboard screenshot
 
 ---
 
