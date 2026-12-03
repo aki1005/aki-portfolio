@@ -381,9 +381,11 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 **What I reviewed or changed**
 - Design round on the About section.
+- Follow-up: added that the accounting degree is where I learned the basic language of business.
 
 **Commits**
 - Redesign About panel with a path timeline and flip cards
+- Mention learning the basic language of business in About path
 
 ---
 
