@@ -1184,6 +1184,13 @@ h3 {
   white-space: nowrap;
 }
 
+.map-pin-label-sm {
+  top: calc(100% + 4px);
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  pointer-events: none;
+}
+
 /* Region buttons above the map */
 .region-tabs {
   display: flex;

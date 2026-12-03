@@ -248,7 +248,8 @@
       // Pin = a small round thumbnail of the place's first photo
       const icon = L.divIcon({
         className: "map-pin",
-        html: '<span class="map-pin-photo" style="background-image:url(' + (place.coverThumb || place.photos[0].thumb) + ')"></span>',
+        html: '<span class="map-pin-photo" style="background-image:url(' + (place.coverThumb || place.photos[0].thumb) + ')"></span>' +
+          '<span class="map-pin-label map-pin-label-sm">' + place.name + '</span>',
         iconSize: [38, 38],
         iconAnchor: [19, 19],
         popupAnchor: [0, -20]

@@ -27,6 +27,11 @@
     "Australia": {
       "local": "",
       "region": "Oceania"
+    },
+    "New Zealand": {
+      "local": "Aotearoa",
+      "region": "Oceania",
+      "cover": "nz-lake-tekapo-sunset"
     }
   },
   "places": [
@@ -352,6 +357,57 @@
           "h": 1600,
           "alt": "A small furry quokka standing on paving stones",
           "caption": "A quokka saying hello on Rottnest Island."
+        }
+      ]
+    },
+    {
+      "id": "fox-glacier",
+      "name": "Fox Glacier",
+      "local": "West Coast",
+      "country": "New Zealand",
+      "lat": -43.464,
+      "lng": 170.017,
+      "photos": [
+        {
+          "file": "nz-fox-glacier",
+          "w": 1600,
+          "h": 900,
+          "alt": "Fox Glacier flowing down between dark forested mountains under low clouds, seen across a golden field",
+          "caption": "Fox Glacier between the mountains on a cloudy day."
+        }
+      ]
+    },
+    {
+      "id": "queenstown",
+      "name": "Queenstown",
+      "local": "Otago",
+      "country": "New Zealand",
+      "lat": -45.0312,
+      "lng": 168.6626,
+      "photos": [
+        {
+          "file": "nz-queenstown-lake",
+          "w": 1600,
+          "h": 900,
+          "alt": "A calm deep-blue alpine lake with forested hills and mountains under a blue sky",
+          "caption": "A calm, deep-blue alpine lake under a clear sky."
+        }
+      ]
+    },
+    {
+      "id": "tekapo",
+      "name": "Lake Tekapo",
+      "local": "Canterbury",
+      "country": "New Zealand",
+      "lat": -44.0047,
+      "lng": 170.4771,
+      "photos": [
+        {
+          "file": "nz-lake-tekapo-sunset",
+          "w": 1600,
+          "h": 900,
+          "alt": "Mountains glowing pink and orange at sunset above a pale blue Lake Tekapo, with golden grass in front",
+          "caption": "Sunset turning the mountains pink above Lake Tekapo."
         }
       ]
     }
