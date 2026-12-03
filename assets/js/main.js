@@ -26,3 +26,15 @@
     if (e.key === "Escape") setOpen(false);
   });
 })();
+
+// Homepage: the header is transparent over the sky hero and turns solid
+// once the page scrolls.
+(function () {
+  const header = document.querySelector(".site-header.over-hero");
+  if (!header) return;
+  function update() {
+    header.classList.toggle("is-scrolled", window.scrollY > 8);
+  }
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+})();

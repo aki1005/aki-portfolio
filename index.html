@@ -7,12 +7,12 @@
   <meta name="description" content="Aki Wang, MS in Business Analytics student at the University of Illinois Urbana-Champaign, interested in marketing, product operations, and product management.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header over-hero">
     <div class="container header-inner">
       <a href="#top" class="logo">Aki Wang</a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
@@ -27,21 +27,31 @@
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <p class="eyebrow">MS in Business Analytics · UIUC</p>
-          <h1>Hi, I'm Aki Wang.</h1>
-          <p class="lead">
-            I'm a business analytics graduate student with a background in accounting.
-            I'm interested in marketing, product operations, and product management:
-            using data to understand customers and help build better products.
-          </p>
-          <div class="hero-actions">
-            <a href="#work" class="btn btn-primary">See my work</a>
-            <a href="mailto:aiqi.app@outlook.com" class="btn btn-ghost">Email me</a>
-          </div>
+    <section class="hero hero-sky">
+      <div class="sky" aria-hidden="true">
+        <span class="cloud cloud-1"></span>
+        <span class="cloud cloud-2"></span>
+        <span class="cloud cloud-3"></span>
+        <span class="cloud cloud-4"></span>
+      </div>
+      <div class="container hero-center">
+        <p class="eyebrow">MS in Business Analytics · UIUC</p>
+        <h1>Hi, I'm Aki Wang.</h1>
+        <p class="lead">
+          I'm a business analytics graduate student with a background in accounting.
+          I'm interested in marketing, product operations, and product management:
+          using data to understand customers and help build better products.
+        </p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-light">See my work</a>
+          <a href="mailto:aiqi.app@outlook.com" class="btn btn-glass">Email me</a>
         </div>
+      </div>
+      <div class="container showcase">
+        <p class="hand-note" aria-hidden="true">
+          psst, click me!<br>I shuffle the data
+          <svg viewBox="0 0 90 50"><path d="M4 8 C 30 6, 60 14, 80 40"/><path d="M70 38 L 81 41 L 79 29"/></svg>
+        </p>
         <figure class="hero-art">
           <svg id="hero-art" viewBox="0 -24 324 304" role="img" aria-labelledby="hero-art-title">
             <title id="hero-art-title">A small analyst standing on top of a bar chart</title>
@@ -88,6 +98,7 @@
 
     <section id="explore" class="explore">
       <div class="container">
+        <p class="hand-eyebrow" aria-hidden="true">pick a section to explore ↓</p>
         <div class="section-tabs" role="tablist" aria-label="Portfolio sections">
           <button type="button" class="section-tab is-active" role="tab" id="tab-analytics" aria-controls="panel-analytics" aria-selected="true" tabindex="0" data-tab="analytics">
             <span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-6"/><path d="M21 20H3"/></svg></span>
