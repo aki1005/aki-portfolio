@@ -459,6 +459,28 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 21: 2026-12-03, United States on the travel map
+
+**What I asked for**
+- Add six photos from San Diego, Los Angeles, Orlando, and New York.
+
+**What the agent did**
+- Recognized the places: La Jolla beach with Scripps Pier (San Diego), the Route 66 "End of the Trail" sign on the Santa Monica Pier (Los Angeles), Cinderella Castle and the Hogwarts castle (Orlando), the night view from the Empire State Building, and Van Gogh's The Starry Night at MoMA (New York). Checked for location data (none) and saved them as WebP.
+- I didn't say where the Hogwarts photo was taken. Both Los Angeles and Orlando have that castle, so the agent placed it in Orlando and asked me to confirm.
+- The fixed zoom levels for country and city pins broke with the US: the whole country fits at a lower zoom than Japan, and San Diego and LA only separate when zoomed in. Replaced them with grouping by on-screen distance. Pins that would overlap merge into one pin with a count and a label (a country, a continent, or "Tokyo +2"), clicking it zooms in, and the pins split apart as you go.
+- Merged pins use a photo from a place inside the group. Clicking a place in the list now flies close enough for its pin to stand alone.
+- Matched the map background to the tinted ocean so the empty space above the world map doesn't show as a gray band.
+- The gallery now has 20 photos from 14 places in 4 countries.
+
+**What I reviewed or changed**
+- Chose the photos and places.
+
+**Commits**
+- Add United States travel photos
+- Add US places and group map pins by on-screen distance
+
+---
+
 <!--
 Template for new sessions:
 
