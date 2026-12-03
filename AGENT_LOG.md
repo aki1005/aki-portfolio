@@ -550,6 +550,21 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 26: 2026-12-03, Thailand and Singapore
+
+**What I asked for**
+- Add a photo from Thailand and two from Singapore.
+
+**What the agent did**
+- Recognized the photos: a mirror on Banana Beach (Koh Hey, off Phuket), the Rain Vortex at Jewel Changi Airport, and the Singapore River with Marina Bay Sands. Pinned them at city level: Phuket and Singapore. The people in the Singapore photos are too small to identify. Checked for location data (none) and saved them as WebP.
+- Both join the "Asia" group when zoomed out.
+- The gallery now has 32 photos from 20 places in 9 countries.
+
+**Commits**
+- Add Phuket and Singapore to the travel map
+
+---
+
 <!--
 Template for new sessions:
 
