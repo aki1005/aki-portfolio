@@ -415,6 +415,29 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 19: 2026-12-03, Italy on the travel map
+
+**What I asked for**
+- Add my Italy photos (Rome and Milan) to the travel map.
+
+**What the agent did**
+- Recognized the places from the photos: the painted ceiling of Sant'Ignazio, the Trevi Fountain, and sunset from the top of the Spanish Steps in Rome, and the Duomo in Milan. Checked them for location data (none) and saved them as WebP.
+- Moved the place list into a data file (assets/data/travel.json). A small script (tools/build_travel.py) builds the map data and the static photo grid from it, so each new batch only means adding a few lines and running one command.
+- With two countries on the map: zoomed out, the map shows one photo pin per country with a count badge. Clicking a country zooms into its cities. All / Japan / Italy buttons above the map fly between regions, and the place list is grouped by country.
+- Chose cover photos for pins (the Trevi Fountain for Italy and Rome, the Kamakura train for Japan), because the busy ceiling fresco didn't read well at small size.
+- Fixed an empty strip under the map: the place list now has the same height as the map and scrolls on its own.
+- The gallery now has 11 photos, which meets the 10-photo requirement.
+- Checked desktop and a 375px phone screen.
+
+**What I reviewed or changed**
+- Chose the photos and places.
+
+**Commits**
+- Add Italy travel photos (Rome, Milan)
+- Travel map: multiple countries, region buttons, and a data file
+
+---
+
 <!--
 Template for new sessions:
 
