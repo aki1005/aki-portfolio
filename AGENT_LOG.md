@@ -542,8 +542,11 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - At world zoom, Australia and New Zealand merge into one "Oceania" pin.
 - The gallery now has 28 photos from 18 places in 7 countries.
 
+- Follow-up: added an aerial photo of a pink salt lake north of Perth under the Perth pin. Moved the Perth pin from Rottnest Island to the city and labeled it "Western Australia", keeping every pin at city level. The gallery now has 29 photos.
+
 **Commits**
 - Add Sydney and keep travel pins at city level
+- Add pink lake photo to Perth and pin Perth at the city
 
 ---
 
