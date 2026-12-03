@@ -756,6 +756,127 @@ th.num {
   margin: 0;
 }
 
+/* Small decision flow under the wishlist screenshot */
+.pair-col {
+  display: grid;
+  gap: 24px;
+}
+
+.mini-flow-card {
+  margin: 0;
+  padding: 20px 22px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.mini-flow-title {
+  margin: 0 0 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.mini-flow {
+  --node-w: 200px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mini-flow li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--node-w) 1fr;
+  align-items: center;
+  padding-bottom: 26px;
+}
+
+.mini-flow li:last-child {
+  padding-bottom: 0;
+}
+
+/* Connector line and arrowhead down to the next step */
+.mini-flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--node-w) / 2 - 1px);
+  bottom: 6px;
+  width: 2px;
+  height: 18px;
+  background: #c9d1de;
+}
+
+.mini-flow li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--node-w) / 2 - 5px);
+  bottom: 1px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #c9d1de;
+}
+
+.mf-node {
+  display: block;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.84rem;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--ink);
+}
+
+.mf-check .mf-node {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent-dark);
+}
+
+.mf-start .mf-node,
+.mf-end .mf-node {
+  background: var(--accent);
+  border-color: transparent;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.mf-out {
+  position: relative;
+  justify-self: start;
+  margin-left: 28px;
+  padding: 3px 10px;
+  border: 1px dashed #c3c8d2;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.mf-out b {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* Dashed branch from the question to the exit */
+.mf-out::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 28px;
+  border-top: 1px dashed #c3c8d2;
+}
+
+.mini-flow-card figcaption {
+  margin-top: 16px;
+}
+
 /* Tall screenshot: fix the width so hotspot positions match the image */
 .figure-tall .hotspots {
   width: min(100%, 200px);
@@ -1270,6 +1391,18 @@ th.num {
 
   .figure-tall .hotspots {
     width: min(100%, 300px);
+  }
+
+  .mini-flow {
+    --node-w: 168px;
+  }
+
+  .mf-out {
+    margin-left: 18px;
+  }
+
+  .mf-out::before {
+    width: 18px;
   }
 
 
