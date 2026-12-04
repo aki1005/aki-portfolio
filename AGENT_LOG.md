@@ -628,12 +628,14 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 - Then I asked for hover to only reveal a little of the card, with clicking to enlarge, and for two rows when the cards don't fit. Hover now lifts the card slightly and eases its neighbours aside, with quicker, smoother motion, and the deck splits into two rows when one row would make the cards too thin.
 - Added two Seoul photos (Christmas decorations outside a dessert cafe, and snow on a side street). Blurred a person's face in a window and a car's licence plate; neither photo had location data. The gallery now has 48 photos.
+- Added two Michigan photos (an autumn harbour and the red pier lighthouse on Lake Michigan) and six Kyushu photos (wagyu katsu, an azalea hillside, Kokura Castle, a water lily pond, an eagle owl, and a station mirror). Cropped a passer-by off the edge of the castle photo; no photo had location data. The gallery now has 56 photos.
 
 **Commits**
 - Remove the place list and photo grid from the Travel tab
 - Show all travel photos as a fanned-out deck of cards
 - Make the photo deck peek on hover and split into two rows
 - Add two more Seoul photos
+- Add two Michigan photos and six Kyushu photos
 
 <!--
 Template for new sessions:
