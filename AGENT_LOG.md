@@ -614,6 +614,20 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 ---
 
+## Session 30: 2026-12-04, Connect getdesign.md and simplify the Travel tab
+
+**What I asked for**
+- Connect Claude Code to getdesign.md (the design reference site) through its MCP server.
+- Remove the place list and the "All photos" grid from the Travel tab, keep the map, and make room for a better way to show the photos.
+
+**What the agent did**
+- Added the getdesign MCP server to Claude Code with the command from getdesign.md's setup page; I signed in myself.
+- Removed the place list beside the map and the photo grid below it, along with their code and styles. The map now spans the full width.
+- Every photo is still reachable through the map pins and the photo viewer.
+
+**Commits**
+- Remove the place list and photo grid from the Travel tab
+
 <!--
 Template for new sessions:
 
