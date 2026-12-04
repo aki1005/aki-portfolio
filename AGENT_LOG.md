@@ -630,6 +630,7 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Added two Seoul photos (Christmas decorations outside a dessert cafe, and snow on a side street). Blurred a person's face in a window and a car's licence plate; neither photo had location data. The gallery now has 48 photos.
 - Added two Michigan photos (an autumn harbour and the red pier lighthouse on Lake Michigan) and six Kyushu photos (wagyu katsu, an azalea hillside, Kokura Castle, a water lily pond, an eagle owl, and a station mirror). Cropped a passer-by off the edge of the castle photo; no photo had location data. The gallery now has 56 photos.
 - Added a view over the green Aso highlands to Mt. Aso (no location data). The gallery now has 57 photos.
+- Asked for every chart on the MapleStory page to use blues. The cost and marketing-mix bars were orange, green, yellow and pink; they are now five shades of blue from navy to pale, and the middle shade uses dark text so its labels stay readable.
 
 **Commits**
 - Remove the place list and photo grid from the Travel tab
@@ -638,6 +639,7 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Add two more Seoul photos
 - Add two Michigan photos and six Kyushu photos
 - Add a photo of the Aso highlands
+- Use shades of blue for the MapleStory charts
 
 <!--
 Template for new sessions:
