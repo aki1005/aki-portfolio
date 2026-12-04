@@ -1470,14 +1470,14 @@ h3 {
 
 .deck-track {
   position: relative;
-  height: 320px;
+  height: 300px; /* the script sets the real height */
   min-width: 100%;
 }
 
 .deck-card {
   position: absolute;
   left: 0;
-  top: 64px;
+  top: 0;
   width: 150px;
   padding: 7px 7px 0;
   border: 0;
@@ -1487,8 +1487,17 @@ h3 {
   cursor: zoom-in;
   transform-origin: 50% 100%;
   transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--r, 0deg));
+  will-change: transform;
   transition:
     transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms),
+    box-shadow 0.3s ease,
+    opacity 0.4s ease;
+}
+
+/* Once dealt, hover moves are quick and smooth with no stagger */
+.deck-track.is-ready .deck-card {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1),
     box-shadow 0.3s ease,
     opacity 0.4s ease;
 }
@@ -1516,8 +1525,7 @@ h3 {
 }
 
 .deck-card.is-hovered {
-  box-shadow: 0 2px 4px rgba(27, 31, 51, 0.08), 0 22px 40px rgba(40, 55, 150, 0.28);
-  transition-delay: 0ms;
+  box-shadow: 0 2px 4px rgba(27, 31, 51, 0.08), 0 16px 32px rgba(40, 55, 150, 0.24);
 }
 
 .deck-card.is-hovered .deck-name {
@@ -1530,8 +1538,9 @@ h3 {
 }
 
 /* The pile the cards are dealt from (and gathered back into) */
-.deck-card.is-stacked {
-  transform: translate(var(--cx, 0px), 20px) rotate(var(--sr, 0deg));
+.deck-card.is-stacked,
+.deck-track.is-ready .deck-card.is-stacked {
+  transform: translate(var(--cx, 0px), var(--cy, 20px)) rotate(var(--sr, 0deg));
   transition-delay: 0ms;
 }
 
@@ -2801,12 +2810,7 @@ th.num {
     font-size: 1.6rem;
   }
 
-  .deck-track {
-    height: 236px;
-  }
-
   .deck-card {
-    top: 40px;
     width: 116px;
     padding: 5px 5px 0;
   }

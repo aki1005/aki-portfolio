@@ -138,18 +138,23 @@
       b.innerHTML = '<img alt="" loading="lazy" decoding="async"><span class="deck-name"></span>';
       b.querySelector("img").src = ph.thumb;
       b.querySelector(".deck-name").textContent = ph.place.name;
-      b.addEventListener("click", function () { open(i); });
-      b.addEventListener("mouseenter", function () { if (canHover) setHover(b); });
-      b.addEventListener("focus", function () { setHover(b); });
-      b.addEventListener("keydown", onKey);
       track.appendChild(b);
-      return { el: b, photo: ph };
+      const card = { el: b, photo: ph, index: i };
+      // With a mouse, open the card that is peeking out (the pointer decides
+      // which one, not the element underneath, so the two always agree)
+      b.addEventListener("click", function () {
+        open(canHover && hovered ? hovered.index : i);
+      });
+      b.addEventListener("focus", function () { setHover(card); });
+      b.addEventListener("keydown", onKey);
+      return card;
     });
 
     let order = cards.slice();   // visual order of the cards being shown
     let hovered = null;
     let dealt = false;
     let country = "all";
+    let rows = [];               // [{ list, x0, dx, top }] from the last layout
 
     function shown() {
       return order.filter(function (c) {
@@ -157,59 +162,76 @@
       });
     }
 
-    // Card positions: an even row across the stage, tilted and dipping at the
-    // ends like a hand of cards. The hovered card lifts and its neighbours
-    // slide aside so it can be seen in full.
+    // Card positions: each row is a hand of cards, tilted and dipping at the
+    // ends. If one row would squeeze the cards too thin, they split into two
+    // rows. The hovered card rises a little and its neighbours ease aside.
     function layout() {
       const list = shown();
       const n = list.length;
       const W = stage.clientWidth;
-      if (!W) return;
+      if (!W || !n) return;
       const cw = cards[0].el.offsetWidth;
+      const ch = cards[0].el.offsetHeight;
       const pad = 24;
-      const minDx = W < 640 ? 26 : 16;
+      const phone = W < 640;
+      const minDx = phone ? 26 : 16;
       const maxDx = cw * 0.72;
-      const dx = n > 1 ? Math.min(maxDx, Math.max(minDx, (W - cw - pad * 2) / (n - 1))) : 0;
-      const span = (n - 1) * dx + cw;
-      const trackW = Math.max(W, span + pad * 2);
-      track.style.width = trackW + "px";
-      track.style.setProperty("--cx", (trackW - cw) / 2 + "px");
-      const x0 = (trackW - span) / 2;
-      const half = Math.max(1, (n - 1) / 2);
-      // When the hand is wider than the screen (phones) it scrolls sideways,
-      // so keep the tilt gentle there
+      const fit = function (m) { return m > 1 ? (W - cw - pad * 2) / (m - 1) : maxDx; };
+      const rowCount = n > 8 && fit(n) < cw * 0.3 ? 2 : 1;
+      const perRow = Math.ceil(n / rowCount);
+      const dx = Math.min(maxDx, Math.max(minDx, fit(perRow)));
+      const trackW = Math.max(W, (perRow - 1) * dx + cw + pad * 2);
       const scrolls = trackW > W + 1;
-      const rstep = Math.min(5, (scrolls ? 12 : 26) / half);
-      const dip = Math.min(3, (scrolls ? 20 : 36) / (half * half));
+      const top = 34;
+      const rowGap = Math.round(ch * 0.82);
+      track.style.width = trackW + "px";
+      track.style.height = top + ch + (rowCount - 1) * rowGap + (rowCount > 1 ? 30 : 44) + "px";
+      track.style.setProperty("--cx", (trackW - cw) / 2 + "px");
+      track.style.setProperty("--cy", top + ((rowCount - 1) * rowGap) / 2 + "px");
 
-      const h = hovered ? list.indexOf(hovered) : -1;
-      const push = h >= 0 ? Math.max(0, cw * 0.8 - dx) : 0;
-      const reach = push ? Math.ceil(push / dx) + 1 : 1;
+      rows = [];
+      for (let r = 0; r < rowCount; r++) {
+        const items = list.slice(r * perRow, (r + 1) * perRow);
+        const m = items.length;
+        const span = (m - 1) * dx + cw;
+        rows.push({ list: items, x0: (trackW - span) / 2, dx: dx, top: top + r * rowGap });
+      }
 
-      list.forEach(function (c, i) {
-        const off = i - (n - 1) / 2;
-        let x = x0 + i * dx;
-        let y = off * off * dip;
-        let rot = off * rstep;
-        let lift = 0;
-        if (h >= 0 && i !== h) {
-          const d = Math.abs(i - h);
-          x += Math.sign(i - h) * push * Math.max(0, 1 - (d - 1) / reach);
-        }
-        if (i === h) {
-          lift = -38;
-          rot = 0;
-          y = 0;
-        }
-        const el = c.el;
-        el.classList.remove("is-hidden");
-        el.classList.toggle("is-hovered", i === h);
-        el.style.setProperty("--x", x + "px");
-        el.style.setProperty("--y", y + lift + "px");
-        el.style.setProperty("--r", rot + "deg");
-        el.style.setProperty("--d", (dealt ? 0 : i * 18) + "ms");
-        el.style.zIndex = i === h ? 500 : i + 1;
+      const peekPush = Math.max(0, cw * 0.42 - dx);
+      let k = 0;
+      rows.forEach(function (row, r) {
+        const m = row.list.length;
+        const half = Math.max(1, (m - 1) / 2);
+        // Gentler tilt when the hand scrolls sideways or sits in two rows
+        const rstep = Math.min(5, (scrolls ? 12 : rowCount > 1 ? 18 : 26) / half);
+        const dip = Math.min(3, (scrolls ? 16 : rowCount > 1 ? 18 : 36) / (half * half));
+        const h = hovered ? row.list.indexOf(hovered) : -1;
+        const reach = peekPush ? Math.ceil(peekPush / dx) + 1 : 1;
+
+        row.list.forEach(function (c, i) {
+          const off = i - (m - 1) / 2;
+          let x = row.x0 + i * dx;
+          let y = row.top + off * off * dip;
+          let rot = off * rstep;
+          if (h >= 0 && i !== h) {
+            const d = Math.abs(i - h);
+            x += Math.sign(i - h) * peekPush * Math.max(0, 1 - (d - 1) / reach);
+          }
+          if (i === h) {
+            y -= 22;
+            rot *= 0.3;
+          }
+          const el = c.el;
+          el.classList.remove("is-hidden");
+          el.classList.toggle("is-hovered", i === h);
+          el.style.setProperty("--x", x.toFixed(1) + "px");
+          el.style.setProperty("--y", y.toFixed(1) + "px");
+          el.style.setProperty("--r", rot.toFixed(2) + "deg");
+          el.style.setProperty("--d", (k++ * 16) + "ms");
+          el.style.zIndex = i === h ? 900 : r * 100 + i + 1;
+        });
       });
+
       // Cards outside the current filter fold back into the pile
       cards.forEach(function (c) {
         if (list.indexOf(c) === -1) {
@@ -217,36 +239,62 @@
           c.el.tabIndex = -1;
         }
       });
-      // One tab stop for the whole hand; arrow keys move between cards
+      // One tab stop for the whole deck; arrow keys move between cards
       const focusable = hovered && list.indexOf(hovered) >= 0 ? hovered : list[0];
       list.forEach(function (c) { c.el.tabIndex = c === focusable ? 0 : -1; });
     }
 
-    function setHover(el) {
-      if (!dealt) return;
-      const c = cards.find(function (x) { return x.el === el; });
-      if (hovered === c) return;
-      hovered = c;
+    function setHover(card) {
+      if (!dealt || hovered === card) return;
+      hovered = card;
       layout();
     }
 
-    track.addEventListener("mouseleave", function () {
-      if (track.contains(document.activeElement)) return;
+    // Work out which card the pointer is over from the resting positions, so
+    // cards sliding aside never make the hover jump back and forth
+    function cardAt(px, py) {
+      if (!rows.length) return null;
+      let row = rows[0];
+      for (let r = 1; r < rows.length; r++) {
+        if (py >= rows[r].top) row = rows[r];
+      }
+      const m = row.list.length;
+      const cw = cards[0].el.offsetWidth;
+      if (px < row.x0 || px > row.x0 + (m - 1) * row.dx + cw) return null;
+      const i = Math.min(m - 1, Math.floor((px - row.x0) / row.dx));
+      return row.list[Math.max(0, i)];
+    }
+
+    let frame = 0;
+    let lastPoint = null;
+    track.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      lastPoint = e;
+      if (frame) return;
+      frame = requestAnimationFrame(function () {
+        frame = 0;
+        const box = track.getBoundingClientRect();
+        const card = cardAt(lastPoint.clientX - box.left, lastPoint.clientY - box.top);
+        if (card) setHover(card);
+      });
+    });
+    track.addEventListener("pointerleave", function (e) {
+      if (e.pointerType !== "mouse" || track.contains(document.activeElement)) return;
       hovered = null;
-      layout();
+      if (dealt) layout();
     });
     track.addEventListener("focusout", function (e) {
       if (track.contains(e.relatedTarget)) return;
       hovered = null;
-      layout();
+      if (dealt) layout();
     });
 
     function onKey(e) {
       const list = shown();
       const i = list.findIndex(function (c) { return c.el === e.currentTarget; });
       let next = null;
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") next = Math.min(list.length - 1, i + 1);
-      if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = Math.max(0, i - 1);
+      if (e.key === "ArrowRight") next = Math.min(list.length - 1, i + 1);
+      if (e.key === "ArrowLeft") next = Math.max(0, i - 1);
       if (e.key === "Home") next = 0;
       if (e.key === "End") next = list.length - 1;
       if (next === null) return;
@@ -261,6 +309,7 @@
       clearTimeout(dealTimer);
       dealt = false;
       hovered = null;
+      track.classList.remove("is-ready");
       cards.forEach(function (c) { c.el.classList.add("is-stacked"); });
       dealTimer = setTimeout(function () {
         layout();
@@ -268,7 +317,10 @@
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
             shown().forEach(function (c) { c.el.classList.remove("is-stacked"); });
-            dealTimer = setTimeout(function () { dealt = true; layout(); }, 1000);
+            dealTimer = setTimeout(function () {
+              dealt = true;
+              track.classList.add("is-ready");
+            }, 600 + shown().length * 16);
           });
         });
       }, gather ? 420 : 0);
@@ -278,7 +330,7 @@
       const list = shown();
       title.textContent = country === "all" ? "All photos" : "Photos from " + country;
       hint.textContent = list.length + (list.length > 1 ? " photos · " : " photo · ") +
-        (canHover ? "hover to fan them out, click to open" : "swipe to browse, tap to open");
+        (canHover ? "hover to peek, click to open" : "swipe to browse, tap to open");
     }
 
     shuffleBtn.addEventListener("click", function () {
