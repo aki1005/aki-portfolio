@@ -2472,11 +2472,11 @@ th.num {
   --tier-1: #86b6ef;
   --tier-2: #2a78d6;
   --tier-3: #104281;
-  --cat-1: #2a78d6;
-  --cat-2: #eb6834;
-  --cat-3: #1baf7a;
-  --cat-4: #eda100;
-  --cat-5: #e87ba4;
+  --cat-1: #0d3b78;
+  --cat-2: #2a78d6;
+  --cat-3: #6aa5ec;
+  --cat-4: #a9cbf5;
+  --cat-5: #d6e6fb;
   padding: 20px 22px;
   background: var(--surface);
   border: 1px solid var(--line);
