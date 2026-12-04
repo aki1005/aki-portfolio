@@ -1,5 +1,6 @@
 // Travel tab: a map of places I've visited and a photo viewer.
-// Hovering or clicking a pin shows that place's photos; clicking a photo opens the viewer.
+// Hovering or clicking a pin shows that place's photos, and a fanned-out deck
+// below the map holds every photo. Clicking any photo opens the viewer.
 (function () {
   const places = window.TRAVEL_PLACES || [];
   const countryInfo = window.TRAVEL_COUNTRIES || {};
@@ -115,6 +116,220 @@
     c.lat = c.places.reduce(function (n, p) { return n + p.lat; }, 0) / c.places.length;
     c.lng = c.places.reduce(function (n, p) { return n + p.lng; }, 0) / c.places.length;
   });
+
+  /* ---------- Photo deck (all photos fanned out like a hand of cards) ---------- */
+  const deck = (function () {
+    const stage = document.getElementById("deck-stage");
+    const track = document.getElementById("deck-track");
+    const hint = document.getElementById("deck-hint");
+    const title = document.getElementById("deck-title");
+    const shuffleBtn = document.getElementById("deck-shuffle");
+    if (!stage || !track) return { filter: function () {} };
+
+    const canHover = window.matchMedia("(hover: hover)").matches;
+    const cards = photos.map(function (ph, i) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "deck-card is-stacked";
+      b.setAttribute("role", "listitem");
+      b.setAttribute("aria-label", ph.place.name + ": " + ph.alt);
+      b.tabIndex = -1;
+      b.style.setProperty("--sr", (Math.random() * 12 - 6).toFixed(1) + "deg");
+      b.innerHTML = '<img alt="" loading="lazy" decoding="async"><span class="deck-name"></span>';
+      b.querySelector("img").src = ph.thumb;
+      b.querySelector(".deck-name").textContent = ph.place.name;
+      b.addEventListener("click", function () { open(i); });
+      b.addEventListener("mouseenter", function () { if (canHover) setHover(b); });
+      b.addEventListener("focus", function () { setHover(b); });
+      b.addEventListener("keydown", onKey);
+      track.appendChild(b);
+      return { el: b, photo: ph };
+    });
+
+    let order = cards.slice();   // visual order of the cards being shown
+    let hovered = null;
+    let dealt = false;
+    let country = "all";
+
+    function shown() {
+      return order.filter(function (c) {
+        return country === "all" || c.photo.place.country === country;
+      });
+    }
+
+    // Card positions: an even row across the stage, tilted and dipping at the
+    // ends like a hand of cards. The hovered card lifts and its neighbours
+    // slide aside so it can be seen in full.
+    function layout() {
+      const list = shown();
+      const n = list.length;
+      const W = stage.clientWidth;
+      if (!W) return;
+      const cw = cards[0].el.offsetWidth;
+      const pad = 24;
+      const minDx = W < 640 ? 26 : 16;
+      const maxDx = cw * 0.72;
+      const dx = n > 1 ? Math.min(maxDx, Math.max(minDx, (W - cw - pad * 2) / (n - 1))) : 0;
+      const span = (n - 1) * dx + cw;
+      const trackW = Math.max(W, span + pad * 2);
+      track.style.width = trackW + "px";
+      track.style.setProperty("--cx", (trackW - cw) / 2 + "px");
+      const x0 = (trackW - span) / 2;
+      const half = Math.max(1, (n - 1) / 2);
+      // When the hand is wider than the screen (phones) it scrolls sideways,
+      // so keep the tilt gentle there
+      const scrolls = trackW > W + 1;
+      const rstep = Math.min(5, (scrolls ? 12 : 26) / half);
+      const dip = Math.min(3, (scrolls ? 20 : 36) / (half * half));
+
+      const h = hovered ? list.indexOf(hovered) : -1;
+      const push = h >= 0 ? Math.max(0, cw * 0.8 - dx) : 0;
+      const reach = push ? Math.ceil(push / dx) + 1 : 1;
+
+      list.forEach(function (c, i) {
+        const off = i - (n - 1) / 2;
+        let x = x0 + i * dx;
+        let y = off * off * dip;
+        let rot = off * rstep;
+        let lift = 0;
+        if (h >= 0 && i !== h) {
+          const d = Math.abs(i - h);
+          x += Math.sign(i - h) * push * Math.max(0, 1 - (d - 1) / reach);
+        }
+        if (i === h) {
+          lift = -38;
+          rot = 0;
+          y = 0;
+        }
+        const el = c.el;
+        el.classList.remove("is-hidden");
+        el.classList.toggle("is-hovered", i === h);
+        el.style.setProperty("--x", x + "px");
+        el.style.setProperty("--y", y + lift + "px");
+        el.style.setProperty("--r", rot + "deg");
+        el.style.setProperty("--d", (dealt ? 0 : i * 18) + "ms");
+        el.style.zIndex = i === h ? 500 : i + 1;
+      });
+      // Cards outside the current filter fold back into the pile
+      cards.forEach(function (c) {
+        if (list.indexOf(c) === -1) {
+          c.el.classList.add("is-hidden", "is-stacked");
+          c.el.tabIndex = -1;
+        }
+      });
+      // One tab stop for the whole hand; arrow keys move between cards
+      const focusable = hovered && list.indexOf(hovered) >= 0 ? hovered : list[0];
+      list.forEach(function (c) { c.el.tabIndex = c === focusable ? 0 : -1; });
+    }
+
+    function setHover(el) {
+      if (!dealt) return;
+      const c = cards.find(function (x) { return x.el === el; });
+      if (hovered === c) return;
+      hovered = c;
+      layout();
+    }
+
+    track.addEventListener("mouseleave", function () {
+      if (track.contains(document.activeElement)) return;
+      hovered = null;
+      layout();
+    });
+    track.addEventListener("focusout", function (e) {
+      if (track.contains(e.relatedTarget)) return;
+      hovered = null;
+      layout();
+    });
+
+    function onKey(e) {
+      const list = shown();
+      const i = list.findIndex(function (c) { return c.el === e.currentTarget; });
+      let next = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") next = Math.min(list.length - 1, i + 1);
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = Math.max(0, i - 1);
+      if (e.key === "Home") next = 0;
+      if (e.key === "End") next = list.length - 1;
+      if (next === null) return;
+      e.preventDefault();
+      list[next].el.focus({ preventScroll: true });
+      list[next].el.scrollIntoView({ block: "nearest", inline: "center" });
+    }
+
+    // Gather the cards into a pile, then deal them out again
+    let dealTimer = null;
+    function deal(gather) {
+      clearTimeout(dealTimer);
+      dealt = false;
+      hovered = null;
+      cards.forEach(function (c) { c.el.classList.add("is-stacked"); });
+      dealTimer = setTimeout(function () {
+        layout();
+        // Let the pile render before the cards fly out
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            shown().forEach(function (c) { c.el.classList.remove("is-stacked"); });
+            dealTimer = setTimeout(function () { dealt = true; layout(); }, 1000);
+          });
+        });
+      }, gather ? 420 : 0);
+    }
+
+    function updateText() {
+      const list = shown();
+      title.textContent = country === "all" ? "All photos" : "Photos from " + country;
+      hint.textContent = list.length + (list.length > 1 ? " photos · " : " photo · ") +
+        (canHover ? "hover to fan them out, click to open" : "swipe to browse, tap to open");
+    }
+
+    shuffleBtn.addEventListener("click", function () {
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = order[i]; order[i] = order[j]; order[j] = t;
+      }
+      stage.scrollTo({ left: 0 });
+      deal(true);
+    });
+
+    // Deal the first time the deck scrolls into view
+    let seen = false;
+    function maybeDeal() {
+      if (seen || !stage.clientWidth) return;
+      seen = true;
+      deal();
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries, obs) {
+        if (entries.some(function (en) { return en.isIntersecting; })) {
+          obs.disconnect();
+          maybeDeal();
+        }
+      }, { threshold: 0.25 }).observe(stage);
+    } else {
+      document.addEventListener("tab:shown", function (e) { if (e.detail === "travel") maybeDeal(); });
+    }
+
+    let resizeTimer = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(layout, 120);
+    });
+    document.addEventListener("tab:shown", function (e) {
+      if (e.detail === "travel" && seen) setTimeout(layout, 60);
+    });
+
+    updateText();
+    return {
+      // Called when a region button above the map is picked
+      filter: function (name) {
+        name = name || "all";
+        if (name === country) return;
+        country = name;
+        updateText();
+        stage.scrollTo({ left: 0 });
+        if (seen) deal(true);
+      }
+    };
+  })();
 
   /* ---------- Map ---------- */
   let map = null;
@@ -375,6 +590,7 @@
     // Region buttons above the map: All · Japan · Italy ...
     const regionBar = document.getElementById("region-tabs");
     function setRegion(name) {
+      deck.filter(name);
       if (!regionBar) return;
       regionBar.querySelectorAll("button").forEach(function (btn) {
         const on = btn.dataset.region === name;

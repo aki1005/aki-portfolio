@@ -302,6 +302,21 @@
               <div id="travel-map" class="travel-map" role="region" aria-label="Map of places I've visited"></div>
             </div>
           </div>
+          <section class="photo-deck" aria-labelledby="deck-title">
+            <div class="deck-head">
+              <div>
+                <h3 class="deck-title" id="deck-title">All photos</h3>
+                <p class="deck-hint" id="deck-hint"></p>
+              </div>
+              <button type="button" class="deck-shuffle" id="deck-shuffle">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                Shuffle
+              </button>
+            </div>
+            <div class="deck-stage" id="deck-stage">
+              <div class="deck-track" id="deck-track" role="list" aria-label="Travel photos"></div>
+            </div>
+          </section>
         </div>
 
         <div class="tab-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" tabindex="0">

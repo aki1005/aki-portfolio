@@ -1385,6 +1385,167 @@ h3 {
   color: var(--accent);
 }
 
+/* Photo deck: every photo fanned out like a hand of cards */
+.photo-deck {
+  margin-top: 48px;
+}
+
+.deck-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.deck-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.deck-hint {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.deck-shuffle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.deck-shuffle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s ease;
+}
+
+.deck-shuffle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.deck-shuffle:hover svg {
+  transform: rotate(180deg);
+}
+
+.deck-shuffle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.deck-stage {
+  margin: 0 -8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.deck-stage::-webkit-scrollbar {
+  display: none;
+}
+
+.deck-track {
+  position: relative;
+  height: 320px;
+  min-width: 100%;
+}
+
+.deck-card {
+  position: absolute;
+  left: 0;
+  top: 64px;
+  width: 150px;
+  padding: 7px 7px 0;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(27, 31, 51, 0.08), 0 8px 20px rgba(27, 31, 51, 0.16);
+  cursor: zoom-in;
+  transform-origin: 50% 100%;
+  transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--r, 0deg));
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms),
+    box-shadow 0.3s ease,
+    opacity 0.4s ease;
+}
+
+.deck-card img {
+  display: block;
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+  border-radius: 2px;
+  background: var(--accent-soft);
+}
+
+.deck-name {
+  display: block;
+  overflow: hidden;
+  padding: 3px 2px 5px;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  line-height: 1.2;
+  color: var(--ink-soft);
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.deck-card.is-hovered {
+  box-shadow: 0 2px 4px rgba(27, 31, 51, 0.08), 0 22px 40px rgba(40, 55, 150, 0.28);
+  transition-delay: 0ms;
+}
+
+.deck-card.is-hovered .deck-name {
+  color: var(--accent);
+}
+
+.deck-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The pile the cards are dealt from (and gathered back into) */
+.deck-card.is-stacked {
+  transform: translate(var(--cx, 0px), 20px) rotate(var(--sr, 0deg));
+  transition-delay: 0ms;
+}
+
+.deck-card.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-card {
+    transition: opacity 0.2s ease;
+  }
+}
+
 /* Photo viewer */
 .lightbox {
   width: 100vw;
@@ -2630,6 +2791,32 @@ th.num {
 
   .travel-map {
     height: 340px;
+  }
+
+  .photo-deck {
+    margin-top: 36px;
+  }
+
+  .deck-title {
+    font-size: 1.6rem;
+  }
+
+  .deck-track {
+    height: 236px;
+  }
+
+  .deck-card {
+    top: 40px;
+    width: 116px;
+    padding: 5px 5px 0;
+  }
+
+  .deck-card img {
+    height: 128px;
+  }
+
+  .deck-name {
+    font-size: 1rem;
   }
 
   .lightbox {
