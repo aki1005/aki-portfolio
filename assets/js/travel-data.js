@@ -517,6 +517,24 @@ window.TRAVEL_PLACES = [
         "caption": "WINNER's 10th-anniversary posters at YG Entertainment.",
         "src": "assets/images/travel/seoul-yg-winner.webp",
         "thumb": "assets/images/travel/seoul-yg-winner-thumb.webp"
+      },
+      {
+        "file": "seoul-margaret-christmas",
+        "w": 1125,
+        "h": 1500,
+        "alt": "A stone fountain and a tall tree covered in red and gold Christmas ornaments outside Margaret Dessert Cafe",
+        "caption": "Christmas decorations outside Margaret Dessert Cafe.",
+        "src": "assets/images/travel/seoul-margaret-christmas.webp",
+        "thumb": "assets/images/travel/seoul-margaret-christmas-thumb.webp"
+      },
+      {
+        "file": "seoul-snowy-street",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Snow falling on a narrow Seoul side street lined with brick houses and power lines",
+        "caption": "Snow falling on a quiet side street.",
+        "src": "assets/images/travel/seoul-snowy-street.webp",
+        "thumb": "assets/images/travel/seoul-snowy-street-thumb.webp"
       }
     ],
     "coverThumb": "assets/images/travel/seoul-pc-cafe-ramyeon-thumb.webp"
