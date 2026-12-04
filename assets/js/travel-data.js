@@ -117,6 +117,15 @@ window.TRAVEL_PLACES = [
         "file": "aso-crater",
         "src": "assets/images/travel/aso-crater.webp",
         "thumb": "assets/images/travel/aso-crater-thumb.webp"
+      },
+      {
+        "file": "aso-green-valley",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Green volcanic hills and a winding road across the Aso highlands under heavy clouds",
+        "caption": "The green Aso highlands under a cloudy sky.",
+        "src": "assets/images/travel/aso-green-valley.webp",
+        "thumb": "assets/images/travel/aso-green-valley-thumb.webp"
       }
     ],
     "country": "Japan",
