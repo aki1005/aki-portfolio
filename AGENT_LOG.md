@@ -626,9 +626,12 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Every photo is still reachable through the map pins and the photo viewer.
 - Then, as I asked, added an "All photos" deck under the map: all 46 photos laid out like a hand of playing cards (polaroids with the place name). Hovering spreads the hand and lifts a card, clicking opens the photo viewer, Shuffle gathers the cards and deals them again, and the country buttons above the map also filter the deck. On phones the hand scrolls sideways and a tap opens the photo.
 
+- Then I asked for hover to only reveal a little of the card, with clicking to enlarge, and for two rows when the cards don't fit. Hover now lifts the card slightly and eases its neighbours aside, with quicker, smoother motion, and the deck splits into two rows when one row would make the cards too thin.
+
 **Commits**
 - Remove the place list and photo grid from the Travel tab
 - Show all travel photos as a fanned-out deck of cards
+- Make the photo deck peek on hover and split into two rows
 
 <!--
 Template for new sessions:
