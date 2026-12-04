@@ -624,9 +624,11 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Added the getdesign MCP server to Claude Code with the command from getdesign.md's setup page; I signed in myself.
 - Removed the place list beside the map and the photo grid below it, along with their code and styles. The map now spans the full width.
 - Every photo is still reachable through the map pins and the photo viewer.
+- Then, as I asked, added an "All photos" deck under the map: all 46 photos laid out like a hand of playing cards (polaroids with the place name). Hovering spreads the hand and lifts a card, clicking opens the photo viewer, Shuffle gathers the cards and deals them again, and the country buttons above the map also filter the deck. On phones the hand scrolls sideways and a tap opens the photo.
 
 **Commits**
 - Remove the place list and photo grid from the Travel tab
+- Show all travel photos as a fanned-out deck of cards
 
 <!--
 Template for new sessions:
