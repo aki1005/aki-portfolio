@@ -137,10 +137,65 @@ window.TRAVEL_PLACES = [
         "file": "kyushu-forest-hall",
         "src": "assets/images/travel/kyushu-forest-hall.webp",
         "thumb": "assets/images/travel/kyushu-forest-hall-thumb.webp"
+      },
+      {
+        "file": "kyushu-wagyu-katsu",
+        "w": 1600,
+        "h": 1200,
+        "alt": "A plate of sliced Japanese black wagyu katsu with shredded cabbage, a small grill, and a glass of beer",
+        "caption": "Wagyu katsu with a little tabletop grill.",
+        "src": "assets/images/travel/kyushu-wagyu-katsu.webp",
+        "thumb": "assets/images/travel/kyushu-wagyu-katsu-thumb.webp"
+      },
+      {
+        "file": "kyushu-azalea-hill",
+        "w": 1200,
+        "h": 1600,
+        "alt": "A hillside covered in pink, red, and white azaleas under a bright blue sky",
+        "caption": "A hillside of azaleas in full bloom.",
+        "src": "assets/images/travel/kyushu-azalea-hill.webp",
+        "thumb": "assets/images/travel/kyushu-azalea-hill-thumb.webp"
+      },
+      {
+        "file": "kyushu-kokura-castle",
+        "w": 1065,
+        "h": 1500,
+        "alt": "Kokura Castle seen through green maple trees above a garden pond",
+        "caption": "Kokura Castle behind fresh green maples.",
+        "src": "assets/images/travel/kyushu-kokura-castle.webp",
+        "thumb": "assets/images/travel/kyushu-kokura-castle-thumb.webp"
+      },
+      {
+        "file": "kyushu-lily-pond",
+        "w": 1125,
+        "h": 1500,
+        "alt": "A pond of tropical water lilies in front of a densely wooded green hill",
+        "caption": "A water lily pond below a wooded hill.",
+        "src": "assets/images/travel/kyushu-lily-pond.webp",
+        "thumb": "assets/images/travel/kyushu-lily-pond-thumb.webp"
+      },
+      {
+        "file": "kyushu-owl",
+        "w": 1200,
+        "h": 1600,
+        "alt": "A Siberian eagle owl with orange eyes perched on a branch",
+        "caption": "A Siberian eagle owl at an owl park.",
+        "src": "assets/images/travel/kyushu-owl.webp",
+        "thumb": "assets/images/travel/kyushu-owl-thumb.webp"
+      },
+      {
+        "file": "kyushu-station-mirror",
+        "w": 1200,
+        "h": 1600,
+        "alt": "A platform mirror at a small country train station reflecting the platform and trees",
+        "caption": "A platform mirror at a small country station.",
+        "src": "assets/images/travel/kyushu-station-mirror.webp",
+        "thumb": "assets/images/travel/kyushu-station-mirror-thumb.webp"
       }
     ],
     "country": "Japan",
-    "coverThumb": "assets/images/travel/kyushu-forest-hall-thumb.webp"
+    "cover": "kyushu-azalea-hill",
+    "coverThumb": "assets/images/travel/kyushu-azalea-hill-thumb.webp"
   },
   {
     "id": "rome",
@@ -413,6 +468,24 @@ window.TRAVEL_PLACES = [
         "caption": "A country road lined with golden trees next to a vineyard.",
         "src": "assets/images/travel/michigan-fall-road.webp",
         "thumb": "assets/images/travel/michigan-fall-road-thumb.webp"
+      },
+      {
+        "file": "michigan-autumn-harbor",
+        "w": 1600,
+        "h": 900,
+        "alt": "Lakeside houses and docks framed by red, orange, and gold autumn trees under a blue sky",
+        "caption": "Autumn colours around a quiet harbour.",
+        "src": "assets/images/travel/michigan-autumn-harbor.webp",
+        "thumb": "assets/images/travel/michigan-autumn-harbor-thumb.webp"
+      },
+      {
+        "file": "michigan-pier-lighthouse",
+        "w": 1600,
+        "h": 900,
+        "alt": "A long concrete pier with an elevated catwalk leading to a red lighthouse on calm Lake Michigan",
+        "caption": "The red pier lighthouse on Lake Michigan.",
+        "src": "assets/images/travel/michigan-pier-lighthouse.webp",
+        "thumb": "assets/images/travel/michigan-pier-lighthouse-thumb.webp"
       }
     ],
     "coverThumb": "assets/images/travel/michigan-red-maple-thumb.webp"

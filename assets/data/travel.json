@@ -160,9 +160,52 @@
           "alt": "A small wooden hall with a tiled roof among bright green trees",
           "caption": "A quiet wooden hall in the forest.",
           "file": "kyushu-forest-hall"
+        },
+        {
+          "file": "kyushu-wagyu-katsu",
+          "w": 1600,
+          "h": 1200,
+          "alt": "A plate of sliced Japanese black wagyu katsu with shredded cabbage, a small grill, and a glass of beer",
+          "caption": "Wagyu katsu with a little tabletop grill."
+        },
+        {
+          "file": "kyushu-azalea-hill",
+          "w": 1200,
+          "h": 1600,
+          "alt": "A hillside covered in pink, red, and white azaleas under a bright blue sky",
+          "caption": "A hillside of azaleas in full bloom."
+        },
+        {
+          "file": "kyushu-kokura-castle",
+          "w": 1065,
+          "h": 1500,
+          "alt": "Kokura Castle seen through green maple trees above a garden pond",
+          "caption": "Kokura Castle behind fresh green maples."
+        },
+        {
+          "file": "kyushu-lily-pond",
+          "w": 1125,
+          "h": 1500,
+          "alt": "A pond of tropical water lilies in front of a densely wooded green hill",
+          "caption": "A water lily pond below a wooded hill."
+        },
+        {
+          "file": "kyushu-owl",
+          "w": 1200,
+          "h": 1600,
+          "alt": "A Siberian eagle owl with orange eyes perched on a branch",
+          "caption": "A Siberian eagle owl at an owl park."
+        },
+        {
+          "file": "kyushu-station-mirror",
+          "w": 1200,
+          "h": 1600,
+          "alt": "A platform mirror at a small country train station reflecting the platform and trees",
+          "caption": "A platform mirror at a small country station."
         }
       ],
-      "country": "Japan"
+      "country": "Japan",
+      "cover": "kyushu-azalea-hill"
     },
     {
       "id": "rome",
@@ -389,6 +432,20 @@
           "h": 910,
           "alt": "A country road lined with golden autumn trees beside a vineyard",
           "caption": "A country road lined with golden trees next to a vineyard."
+        },
+        {
+          "file": "michigan-autumn-harbor",
+          "w": 1600,
+          "h": 900,
+          "alt": "Lakeside houses and docks framed by red, orange, and gold autumn trees under a blue sky",
+          "caption": "Autumn colours around a quiet harbour."
+        },
+        {
+          "file": "michigan-pier-lighthouse",
+          "w": 1600,
+          "h": 900,
+          "alt": "A long concrete pier with an elevated catwalk leading to a red lighthouse on calm Lake Michigan",
+          "caption": "The red pier lighthouse on Lake Michigan."
         }
       ]
     },
