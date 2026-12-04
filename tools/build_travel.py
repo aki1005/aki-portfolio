@@ -1,22 +1,16 @@
 """Build the Travel tab from assets/data/travel.json.
 
-Writes assets/js/travel-data.js (used by the map) and refreshes the static
-photo grid in index.html between the travel-gallery markers, so the gallery
-still shows without JavaScript.
+Writes assets/js/travel-data.js, which the map and photo viewer use.
 
 Usage (from the repo root):  python3 tools/build_travel.py
 """
-import html
 import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "assets" / "data" / "travel.json"
 JS_OUT = ROOT / "assets" / "js" / "travel-data.js"
-INDEX = ROOT / "index.html"
 IMG_DIR = "assets/images/travel/"
-START = "<!-- travel-gallery:start -->"
-END = "<!-- travel-gallery:end -->"
 
 
 def main():
@@ -48,29 +42,8 @@ def main():
     )
     JS_OUT.write_text(js, encoding="utf-8")
 
-    tiles = []
-    index = 0
-    for place in places:
-        for ph in place["photos"]:
-            tiles.append(
-                '              <a href="{src}" class="photo-tile" data-index="{i}" target="_blank" rel="noopener">\n'
-                '                <img src="{thumb}" alt="{alt}" loading="lazy">\n'
-                '                <span class="photo-tile-label">{name}</span>\n'
-                "              </a>".format(
-                    src=ph["src"], i=index, thumb=ph["thumb"],
-                    alt=html.escape(ph["alt"]), name=html.escape(place["name"]),
-                )
-            )
-            index += 1
-
-    page = INDEX.read_text(encoding="utf-8")
-    a = page.index(START) + len(START)
-    b = page.index(END)
-    page = page[:a] + "\n" + "\n".join(tiles) + "\n              " + page[b:]
-    INDEX.write_text(page, encoding="utf-8")
-
     countries = sorted({p["country"] for p in places})
-    print("{} places, {} photos, countries: {}".format(len(places), index, ", ".join(countries)))
+    print("{} places, {} photos, countries: {}".format(len(places), sum(len(p["photos"]) for p in places), ", ".join(countries)))
 
 
 if __name__ == "__main__":

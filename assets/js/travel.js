@@ -1,11 +1,9 @@
 // Travel tab: a map of places I've visited and a photo viewer.
-// Clicking a pin, a place in the list, or a photo tile opens the viewer.
+// Hovering or clicking a pin shows that place's photos; clicking a photo opens the viewer.
 (function () {
   const places = window.TRAVEL_PLACES || [];
   const countryInfo = window.TRAVEL_COUNTRIES || {};
   const mapEl = document.getElementById("travel-map");
-  const listEl = document.getElementById("place-list");
-  const grid = document.getElementById("photo-grid");
   const dialog = document.getElementById("lightbox");
   if (!places.length || !mapEl || !dialog) return;
 
@@ -101,14 +99,6 @@
     if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
   });
 
-  // Gallery tiles open the viewer instead of the raw image
-  grid.querySelectorAll(".photo-tile").forEach(function (tile) {
-    tile.addEventListener("click", function (e) {
-      e.preventDefault();
-      open(Number(tile.dataset.index));
-    });
-  });
-
   /* ---------- Countries ---------- */
   // Group places by country, keeping the order they appear in the data
   const countries = [];
@@ -126,40 +116,6 @@
     c.lng = c.places.reduce(function (n, p) { return n + p.lng; }, 0) / c.places.length;
   });
 
-  /* ---------- Place list (grouped by country) ---------- */
-  const listItems = {};
-  const total = document.getElementById("place-total");
-  if (total) total.textContent = places.length + " places · " + photos.length + " photos";
-  countries.forEach(function (c) {
-    const head = document.createElement("li");
-    head.className = "place-group";
-    head.textContent = c.name + (c.local && c.local !== c.name ? " · " + c.local : "");
-    listEl.appendChild(head);
-    c.places.forEach(function (place) {
-      const li = document.createElement("li");
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "place-btn";
-      b.innerHTML =
-        '<span class="place-pin" aria-hidden="true"></span>' +
-        '<span class="place-name"></span><span class="place-local"></span>' +
-        '<span class="place-count"></span>';
-      b.querySelector(".place-name").textContent = place.name;
-      b.querySelector(".place-local").textContent = place.local !== place.name ? place.local : c.name;
-      b.querySelector(".place-count").textContent = place.photos.length + (place.photos.length > 1 ? " photos" : " photo");
-      b.addEventListener("click", function () {
-        if (!map) { open(place.firstIndex); return; }
-        map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), 8), { duration: 0.9 });
-        map.once("moveend", function () { showCard(place.id, true); });
-      });
-      b.addEventListener("mouseenter", function () { highlight(place.id); });
-      b.addEventListener("mouseleave", function () { if (!dialog.open) highlight(null); });
-      li.appendChild(b);
-      listEl.appendChild(li);
-      listItems[place.id] = b;
-    });
-  });
-
   /* ---------- Map ---------- */
   let map = null;
   const markers = {};
@@ -170,7 +126,6 @@
     Object.keys(markers).forEach(function (k) {
       const el = markers[k].getElement();
       if (el) el.classList.toggle("is-active", k === id);
-      listItems[k].classList.toggle("is-active", k === id);
     });
   }
 
