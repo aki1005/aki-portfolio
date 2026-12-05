@@ -631,6 +631,7 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Added two Michigan photos (an autumn harbour and the red pier lighthouse on Lake Michigan) and six Kyushu photos (wagyu katsu, an azalea hillside, Kokura Castle, a water lily pond, an eagle owl, and a station mirror). Cropped a passer-by off the edge of the castle photo; no photo had location data. The gallery now has 56 photos.
 - Added a view over the green Aso highlands to Mt. Aso (no location data). The gallery now has 57 photos.
 - Asked for every chart on the MapleStory page to use blues. The cost and marketing-mix bars were orange, green, yellow and pink; they are now five shades of blue from navy to pale, and the middle shade uses dark text so its labels stay readable.
+- Asked to add the JumpFly team project to Products, with my adapters, the Codespace demo flow and the cost calculator. The agent found the team repo and my demo deck on my computer and built a project page: the problem, the pipeline, Adapter B's export rules, Adapter C's matching and de-duplication, the Pipeline Console I built, the live demo in Zoho and CallHippo, and an interactive version of my cost calculator. It ran the console on sample test leads to take new screenshots, cropped browser tabs out of the Zoho screenshots, and left out teammates' phone numbers and the Zoho account details. Teammates are credited for their parts. The Codespace section waits for my steps.
 
 **Commits**
 - Remove the place list and photo grid from the Travel tab
@@ -640,6 +641,8 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Add two Michigan photos and six Kyushu photos
 - Add a photo of the Aso highlands
 - Use shades of blue for the MapleStory charts
+- Add the JumpFly outbound call pipeline project page
+- Add the JumpFly project to the Products tab
 
 <!--
 Template for new sessions:
