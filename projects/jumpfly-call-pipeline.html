@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JumpFly Outbound Call Pipeline | Aki Wang</title>
+  <meta name="description" content="Team project for JumpFly: adapters that move approved leads from Zoho CRM into the CallHippo dialer and bring call results back, a console that runs the whole flow, and a cost calculator for the tool stack.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">Aki Wang</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project">
+    <section class="project-hero">
+      <div class="container narrow">
+        <a href="../index.html#work" class="back-link">← All work</a>
+        <p class="eyebrow">Product · Team Project for JumpFly</p>
+        <h1>JumpFly Outbound Call Pipeline</h1>
+        <p class="lead">
+          JumpFly wanted to start calling prospects instead of waiting for them. Our team designed a
+          working prototype that connects Zoho CRM with the CallHippo dialer. I built the two adapters
+          that carry leads into the dialer and call results back into the CRM, combined the team's
+          adapters into one console, and made a calculator for what the tool stack would cost.
+        </p>
+        <dl class="project-meta">
+          <div><dt>Client</dt><dd>JumpFly, a US digital advertising agency (paid search and social ads)</dd></div>
+          <div><dt>Team</dt><dd>Five students: Jisu (lead), Prashil (Zoho CRM), Yanxi (Adapter A), Jie (outcome rules and dashboards), and me</dd></div>
+          <div><dt>My part</dt><dd>Adapter B and Adapter C, the Pipeline Console that runs all three adapters, the live demo, and the cost calculator</dd></div>
+          <div><dt>Tech</dt><dd>Python (standard library), CSV interfaces, Zoho CRM sandbox and API, CallHippo, a local web console</dd></div>
+          <div><dt>Status</dt><dd>Sandbox prototype, tested with test leads and teammates' phones (with their consent). Not a production integration.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>The problem</h2>
+        <p>
+          JumpFly manages advertising for several hundred clients. New clients find them through search
+          and referrals, so the prospect always moves first. The agency wanted an outbound channel:
+          callers who qualify prospects and book meetings for the Sales Director. They had never run a
+          dialer or a calling team before.
+        </p>
+        <p>
+          The tools they were considering don't talk to each other on the plans we could test.
+          <strong>Zoho CRM</strong> holds the leads, owners and outcomes. <strong>CallHippo</strong>
+          places the calls and records what happened. A paid, automatic connector between them was not
+          available to us, so leads and results would have to move by hand, which is slow and easy to get
+          wrong.
+        </p>
+        <ul>
+          <li><strong>Only approved leads should be dialed.</strong> Every call script needs a manager's approval first, and people who asked not to be called must never reach the dialer.</li>
+          <li><strong>Results must land on the right lead.</strong> A call result written to the wrong record, or written twice, breaks the follow-up tasks and the dashboards.</li>
+          <li><strong>No overclaiming.</strong> The demo had to say clearly which steps were real and which were simulated.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>How the pipeline works</h2>
+        <p>
+          The team agreed on one contract first: every lead gets a stable <code>JumpFly_Lead_ID</code>,
+          Zoho assigns a <code>Zoho_Record_ID</code>, and every call has a CallHippo <code>Call_SID</code>.
+          Records are never matched by name. Each adapter reads and writes plain CSV files, so each step can
+          be checked and re-run.
+        </p>
+        <ol class="flow">
+          <li><span class="flow-step">A</span><div><h3>Lead intake and call scripts <span class="jf-owner">Yanxi</span></h3><p>Checks the client's lead file, assigns IDs, and drafts a call script for each lead.</p></div></li>
+          <li><span class="flow-step">✓</span><div><h3>Manager review in Zoho <span class="jf-owner">Prashil</span></h3><p>A manager approves or rejects each script, and each lead gets a Zoho record and a caller.</p></div></li>
+          <li><span class="flow-step">B</span><div><h3>CRM → CallHippo <span class="jf-owner">Me</span></h3><p>Turns approved, eligible leads into CallHippo's upload format, and saves a crosswalk from phone number back to the Zoho lead.</p></div></li>
+          <li><span class="flow-step">☎</span><div><h3>Calls in CallHippo <span class="jf-owner">Callers</span></h3><p>Callers dial the list, pick a disposition after each call, and export the call log.</p></div></li>
+          <li><span class="flow-step">C</span><div><h3>CallHippo → CRM <span class="jf-owner">Me</span></h3><p>Matches each call to its lead, turns the disposition into a shared outcome, and writes files that update the existing Zoho lead.</p></div></li>
+          <li><span class="flow-step">→</span><div><h3>Next action <span class="jf-owner">Jie</span></h3><p>Outcome rules decide the follow-up: a task on the requested date, a hold, or removal from the call list.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Adapter B: from CRM to dialer</h2>
+        <p>
+          Adapter B reads the lead file exported from Zoho and decides who may be called. A lead goes to
+          CallHippo only if it passes every check. Everything else is written to an errors file with the
+          reason, so nobody has to guess why a lead is missing.
+        </p>
+        <div class="jf-checks">
+          <div><strong>Script approved</strong><span>Only <code>APPROVED</code> scripts. Draft, pending or rejected leads are skipped.</span></div>
+          <div><strong>Allowed to call</strong><span>Contact eligibility must be <code>ELIGIBLE</code>. Do-not-call and review-required leads stay out.</span></div>
+          <div><strong>Usable phone</strong><span>The number must normalize to 10 US digits.</span></div>
+          <div><strong>Has a caller</strong><span>An assigned rep is required.</span></div>
+          <div><strong>Real Zoho ID</strong><span>Placeholder IDs are refused, so results can always be written back.</span></div>
+          <div><strong>No duplicates</strong><span>Leads sharing an ID or a phone number are all held back, not just the second one.</span></div>
+        </div>
+        <p>
+          The upload file has only the columns in CallHippo's own template (<code>name</code>,
+          <code>phoneNumber</code>), read from the template file rather than hard-coded. Alongside it,
+          <code>dialer_crosswalk.csv</code> records each lead's IDs, phone, caller and export batch. Adapter C
+          depends on it.
+        </p>
+        <figure class="figure">
+          <a href="../assets/images/jumpfly/console-adapter-b.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/jumpfly/console-adapter-b.webp" alt="Console step 3: four leads exported to CallHippo, one skipped, with the upload list, the dialer crosswalk and the skipped row" loading="lazy" width="1600" height="980">
+          </a>
+          <figcaption>Adapter B in the console, run on sample test leads (555 numbers, fake Zoho IDs). Four approved leads are exported. The fifth was rejected in review, so it is skipped and listed below.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Adapter C: from dialer back to CRM</h2>
+        <p>
+          After the calls, CallHippo's call log is exported as CSV. Adapter C reads it and prepares the
+          update for Zoho. The hard part is being safe: a result must never go to the wrong lead, create a
+          new lead, or be counted twice.
+        </p>
+        <ul>
+          <li><strong>Match by crosswalk.</strong> Each call is matched to a lead through the crosswalk from Adapter B. A number that isn't there, or matches more than one lead, goes to <code>sync_errors.csv</code> instead of being guessed.</li>
+          <li><strong>Keep phone status and business result apart.</strong> "Completed" only means the call connected. The caller's disposition is mapped to the team's shared outcomes, such as <code>Follow up → FOLLOW_UP_REQUESTED</code>. A disposition that isn't in the mapping becomes <code>UNKNOWN</code>.</li>
+          <li><strong>Update, never create.</strong> The lead update file holds the Zoho record ID and the call fields only, with no name or company columns. Even a wrong import setting can't add a new lead.</li>
+          <li><strong>Latest call wins.</strong> If a lead was called twice, the newest call updates the lead, even when it arrives in a later export.</li>
+          <li><strong>Safe to re-run.</strong> Processed calls are stored by <code>Call_SID</code> between runs. Running the same export again adds nothing, and every call gets a line in an audit log.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <caption class="table-note">Adapter C, first run on a test call log (TEST DATA)</caption>
+            <thead><tr><th>Lead</th><th>CallHippo result</th><th>Disposition</th><th>Written to Zoho</th><th>Next action (Jie's rules)</th></tr></thead>
+            <tbody>
+              <tr><td>JF-000001</td><td>Completed, 2:41</td><td>Follow up</td><td>FOLLOW_UP_REQUESTED</td><td>Follow-up task on the requested date</td></tr>
+              <tr><td>JF-000002</td><td>Completed, 1:05</td><td>Closed lost</td><td>NOT_INTERESTED</td><td>Remove from future call lists</td></tr>
+              <tr><td>JF-000003</td><td>No answer</td><td>(none)</td><td>UNKNOWN</td><td>Hold for manual review</td></tr>
+              <tr><td>(not in crosswalk)</td><td>Completed, 0:30</td><td>Follow up</td><td>Nothing</td><td>Sent to sync errors</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="figure">
+          <a href="../assets/images/jumpfly/console-dedup.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/jumpfly/console-dedup.webp" alt="Console step 5, second run: three calls already processed were skipped, zero new Call records, zero lead updates, one sync error" loading="lazy" width="1600" height="799">
+          </a>
+          <figcaption>Running Adapter C a second time on the same export: the 3 matched calls are skipped, so nothing is written twice. The unmatched call stays in the errors and will be retried once its number is fixed.</figcaption>
+        </figure>
+
+        <div class="stat-grid">
+          <div class="stat"><span class="stat-num">15</span><span class="stat-label">automated tests for Adapter B</span></div>
+          <div class="stat"><span class="stat-num">18</span><span class="stat-label">automated tests for Adapter C</span></div>
+          <div class="stat"><span class="stat-num">12</span><span class="stat-label">tests for the console's Zoho API layer</span></div>
+          <div class="stat"><span class="stat-num">0</span><span class="stat-label">new leads created by a lead update</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>The Pipeline Console</h2>
+        <p>
+          Each adapter worked on its own, but running them in order meant many terminal commands and
+          copying files between folders. I built a local web page that runs the whole flow in five steps.
+          It calls each teammate's script as it is, without copying their code, so any update they make is
+          picked up automatically.
+        </p>
+        <figure class="figure">
+          <a href="../assets/images/jumpfly/console-top.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/jumpfly/console-top.webp" alt="JumpFly Pipeline Console: five steps from leads to Zoho, with step 1 showing five valid sample leads and their draft scripts" loading="lazy" width="1600" height="625">
+          </a>
+          <figcaption>The console in manual mode. The five steps along the top run Adapter A, manager review, Adapter B, the CallHippo calls, and Adapter C.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Two versions.</strong> The manual version never contacts Zoho and gives you files to import. The API version adds a "Write to Zoho" button to the review and sync steps, and every write is previewed and confirmed first.</li>
+          <li><strong>Fills the gaps between adapters.</strong> Adapter A leaves the caller blank on purpose, but Adapter B needs one, so the review step collects callers and Zoho IDs and passes them on.</li>
+          <li><strong>Choices per call.</strong> For each call you can set the Zoho Lead Status and a next follow-up date. The page flags a missing date when the outcome needs one.</li>
+          <li><strong>Every run kept apart.</strong> Each run has its own folder and can be reopened later. Run folders are git-ignored because they can contain real phone numbers.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Live demo with the real apps</h2>
+        <p>
+          I also ran the flow once with the real tools: a Zoho CRM sandbox, a CallHippo account, and a real
+          call to my own test lead. Teammates' numbers were used only with their consent, and none of them
+          are shown here.
+        </p>
+        <ol class="flow">
+          <li><span class="flow-step">1</span><div><h3>Start from an approved lead</h3><p>Of four team test leads, only mine was approved, so Adapter B exported 1 lead and skipped 3 as <code>not_approved</code>.</p></div></li>
+          <li><span class="flow-step">2</span><div><h3>Upload and call</h3><p>I uploaded the file to CallHippo as a new contact list, placed a real call, and exported the call log with the Call Sid, duration and status.</p></div></li>
+          <li><span class="flow-step">3</span><div><h3>Run Adapter C</h3><p>It matched 1 call to the lead and wrote the lead update and Call import files.</p></div></li>
+          <li><span class="flow-step">4</span><div><h3>Import into Zoho</h3><p>Import mode "update existing Leads only", matched by Lead Id, with no assignment rules or automations triggered.</p></div></li>
+        </ol>
+        <figure class="figure">
+          <img src="../assets/images/jumpfly/callhippo-list.webp" alt="CallHippo contact lists page showing the uploaded list Jumpfly test list-AIQI, source Manual, uploaded 20 Nov 2026" loading="lazy" width="1400" height="112">
+          <figcaption>The Adapter B file uploaded to CallHippo as a contact list.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="../assets/images/jumpfly/zoho-import-assign.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/jumpfly/zoho-import-assign.webp" alt="Zoho Import Leads wizard on the Assign step, with assignment rules, approval and automation options unchecked" loading="lazy" width="1600" height="883">
+          </a>
+          <figcaption>The last step of the Zoho import. All options stay unchecked, so the import only updates fields on the existing lead.</figcaption>
+        </figure>
+        <figure class="figure jf-before-after">
+          <img src="../assets/images/jumpfly/zoho-lead-before.webp" alt="Zoho lead before import: Script_Status APPROVED, Call_Outcome and Last_Call_SID empty" loading="lazy" width="1400" height="254">
+          <img src="../assets/images/jumpfly/zoho-lead-after.webp" alt="Zoho lead after import: Call_Outcome FOLLOW_UP_REQUESTED and Last_Call_SID filled in" loading="lazy" width="1400" height="271">
+          <figcaption>The test lead in Zoho before (top) and after (bottom) the import. Call_Outcome and Last_Call_SID were filled in. Last_Call_At still didn't display, which is an open issue.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>What would it cost?</h2>
+        <p>
+          The adapters work around a missing connector, but JumpFly also needed to know the price of the
+          tools themselves. I built a small calculator for a Zoho CRM + CallHippo Parallel Dialer setup:
+          every caller needs a CRM seat and a dialer seat, while managers only need a CRM seat. Try it below.
+        </p>
+
+        <div class="jf-calc" id="jf-calc">
+          <div class="jf-calc-inputs">
+            <label>Callers <input type="number" id="jc-callers" min="0" max="500" value="3" inputmode="numeric"></label>
+            <label>CRM-only users <input type="number" id="jc-crm" min="0" max="500" value="1" inputmode="numeric"></label>
+            <label>Zoho CRM edition
+              <select id="jc-edition">
+                <option value="standard">Standard</option>
+                <option value="professional" selected>Professional</option>
+                <option value="enterprise">Enterprise</option>
+              </select>
+            </label>
+            <label>CRM billing
+              <select id="jc-billing">
+                <option value="monthly" selected>Monthly</option>
+                <option value="annual">Annual (monthly equivalent)</option>
+              </select>
+            </label>
+            <label>Dialer plan
+              <select id="jc-dialer">
+                <option value="35" selected>Basic · $35 / user / month</option>
+                <option value="200">Ultimate · $200 / user / month</option>
+              </select>
+            </label>
+          </div>
+          <div class="jf-calc-result" aria-live="polite">
+            <p class="jf-calc-label">Estimated monthly subscription</p>
+            <p class="jf-calc-total" id="jc-total">$245.00</p>
+            <dl class="jf-calc-break">
+              <div><dt id="jc-crm-label">Zoho CRM Professional · 4 users × $35</dt><dd id="jc-crm-cost">$140.00</dd></div>
+              <div><dt id="jc-dial-label">Parallel Dialer Basic · 3 callers × $35</dt><dd id="jc-dial-cost">$105.00</dd></div>
+              <div><dt>Per caller / month</dt><dd id="jc-per">$81.67</dd></div>
+              <div><dt>12 months at this rate</dt><dd id="jc-year">$2,940.00</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption class="table-note">Professional CRM, monthly billing, 1 CRM-only user</caption>
+            <thead><tr><th class="num">Callers</th><th class="num">CRM / mo</th><th class="num">With Basic dialer</th><th class="num">With Ultimate dialer</th></tr></thead>
+            <tbody>
+              <tr><td class="num">1</td><td class="num">$70</td><td class="num">$105</td><td class="num">$270</td></tr>
+              <tr><td class="num">3</td><td class="num">$140</td><td class="num">$245</td><td class="num">$740</td></tr>
+              <tr><td class="num">5</td><td class="num">$210</td><td class="num">$385</td><td class="num">$1,210</td></tr>
+              <tr><td class="num">10</td><td class="num">$385</td><td class="num">$735</td><td class="num">$2,385</td></tr>
+              <tr><td class="num">20</td><td class="num">$735</td><td class="num">$1,435</td><td class="num">$4,735</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          Formula: (callers + CRM-only users) × CRM rate + callers × dialer rate. Zoho rates: Standard $20,
+          Professional $35, Enterprise $50 per user per month ($14, $23, $40 billed annually). Dialer rates
+          come from CallHippo's pricing page as of 4 December 2026. This is an estimate, not a vendor quote:
+          it leaves out phone numbers, call minutes, taxes and add-ons, and assumes the Parallel Dialer
+          replaces a regular CallHippo plan. The original calculator is
+          <a href="https://jumpfly-parallel-cost-jie-1204.promisingkiwi5.chatgpt.site" target="_blank" rel="noopener">here</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>What I learned</h2>
+        <ul>
+          <li><strong>Agree on IDs before writing code.</strong> Five people's files only fit together because the team fixed the ID fields and outcome values first.</li>
+          <li><strong>Refuse instead of guessing.</strong> Each time I was tempted to match by name or fill in a missing value, an errors file with a clear reason turned out to be more useful.</li>
+          <li><strong>Test with the real export.</strong> I built Adapter C against a call log actually downloaded from CallHippo, not only the columns listed in its help pages.</li>
+          <li><strong>Be honest in the demo.</strong> The free CallHippo plan has no parallel dialing, and the call import into Zoho's Calls module is still untested. The demo says so instead of hiding it.</li>
+        </ul>
+        <p class="note">
+          Team project. Adapter A and the call scripts are by Yanxi, the Zoho setup is by Prashil, and the
+          outcome rules and dashboards are by Jie. Jisu led the team. All leads and calls shown on this page
+          are test data. Teammates' real phone numbers and the Zoho account details are not published.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Aki Wang</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/jumpfly-calc.js"></script>
+</body>
+</html>
