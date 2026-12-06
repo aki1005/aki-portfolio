@@ -34,13 +34,14 @@
         <p class="lead">
           JumpFly wanted to start calling prospects instead of waiting for them. Our team designed a
           working prototype that connects Zoho CRM with the CallHippo dialer. I built the two adapters
-          that carry leads into the dialer and call results back into the CRM, combined the team's
-          adapters into one console, and made a calculator for what the tool stack would cost.
+          that carry leads into the dialer and call results back into the CRM. On my own, I then joined
+          every teammate's piece into one Pipeline Console that runs the whole flow from lead file to Zoho,
+          and made a calculator for what the tool stack would cost.
         </p>
         <dl class="project-meta">
           <div><dt>Client</dt><dd>JumpFly, a US digital advertising agency (paid search and social ads)</dd></div>
           <div><dt>Team</dt><dd>Five students: Jisu (lead), Prashil (Zoho CRM), Yanxi (Adapter A), Jie (outcome rules and dashboards), and me</dd></div>
-          <div><dt>My part</dt><dd>Adapter B and Adapter C, the Pipeline Console that runs all three adapters, the live demo, and the cost calculator</dd></div>
+          <div><dt>My part</dt><dd>Adapter B and Adapter C; the whole integration (the Pipeline Console that runs Adapter A, the manager review, Adapter B, the calls, Adapter C, Jie's outcome rules and the Zoho API writes); the live demo; and the cost calculator</dd></div>
           <div><dt>Tech</dt><dd>Python (standard library), CSV interfaces, Zoho CRM sandbox and API, CallHippo, a local web console</dd></div>
           <div><dt>Status</dt><dd>Sandbox prototype, tested with test leads and teammates' phones (with their consent). Not a production integration.</dd></div>
         </dl>
@@ -77,8 +78,9 @@
         <p>
           The team agreed on one contract first: every lead gets a stable <code>JumpFly_Lead_ID</code>,
           Zoho assigns a <code>Zoho_Record_ID</code>, and every call has a CallHippo <code>Call_SID</code>.
-          Records are never matched by name. Each adapter reads and writes plain CSV files, so each step can
-          be checked and re-run.
+          Records are never matched by name. Each piece reads and writes plain CSV files, so each step can
+          be checked and re-run. Teammates built their pieces separately. I joined all of them into one
+          working pipeline.
         </p>
         <ol class="flow">
           <li><span class="flow-step">A</span><div><h3>Lead intake and call scripts <span class="jf-owner">Yanxi</span></h3><p>Checks the client's lead file, assigns IDs, and drafts a call script for each lead.</p></div></li>
@@ -93,11 +95,112 @@
 
     <section class="project-section">
       <div class="container narrow">
-        <h2>Adapter B: from CRM to dialer</h2>
+        <h2>The Pipeline Console: everything in one place</h2>
         <p>
-          Adapter B reads the lead file exported from Zoho and decides who may be called. A lead goes to
-          CallHippo only if it passes every check. Everything else is written to an errors file with the
-          reason, so nobody has to guess why a lead is missing.
+          Each piece worked on its own, but nobody could run the whole flow. It took many terminal
+          commands, files copied between five folders, and steps that didn't fit: Adapter A leaves the caller
+          blank, Adapter B refuses a lead without one. I did the integration alone. The result is the
+          Pipeline Console, a local web page that runs every adapter, the manager review, the calls and
+          the sync to Zoho in five steps.
+        </p>
+        <figure class="figure">
+          <a href="../assets/images/jumpfly/console-top.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/jumpfly/console-top.webp" alt="JumpFly Pipeline Console: five steps from leads to Zoho, with step 1 showing five valid sample leads and their draft scripts" loading="lazy" width="1600" height="625">
+          </a>
+          <figcaption>The console. The five steps along the top run Adapter A, the manager review, Adapter B, the CallHippo calls, and Adapter C with Jie's outcome rules.</figcaption>
+        </figure>
+
+        <h3>How I built it</h3>
+        <ul>
+          <li><strong>Teammates' code runs as it is.</strong> The server (<code>server.py</code>) calls each script as a separate process, without copying it. When a teammate updates their adapter, the console uses the new version automatically.</li>
+          <li><strong>It fills the gaps between the pieces.</strong> The review step collects the caller and the Zoho ID for each lead and passes them to Adapter B in a separate handoff file, so Adapter A's own output stays unchanged.</li>
+          <li><strong>Every run kept apart.</strong> Each run has its own folder. After a refresh the page reopens the current run, and earlier runs can be reopened from a list. Run folders are git-ignored because they can contain real phone numbers.</li>
+          <li><strong>Python standard library only.</strong> Nothing to install and no account needed to try it: <code>python3 pipeline_app/server.py</code>.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <caption class="table-note">Two versions of the console</caption>
+            <thead><tr><th>Version</th><th>Start it</th><th>Zoho</th></tr></thead>
+            <tbody>
+              <tr><td>Manual (no API)</td><td><code>server.py --manual</code></td><td>Never contacted. The console writes the CSV files and says which Zoho import to use for each one.</td></tr>
+              <tr><td>Zoho API</td><td><code>server.py</code></td><td>Steps 2 and 5 get a "Write to Zoho" button. Every write is previewed first and needs a second click to confirm. Credentials stay in a git-ignored file and never reach the page.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          The step screenshots below come from one run of the API version on the sample test leads
+          (555 numbers). To show the Zoho writes without touching the team's account, the console was pointed
+          at <code>fake_zoho.py</code>, a local stand-in for the Zoho API that I wrote for testing. The record
+          IDs in these screenshots come from it, not from Zoho.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Step 1 · Lead intake <span class="jf-owner">Adapter A by Yanxi</span></h2>
+        <p>
+          Upload a client lead file (CSV or Excel), or start with the sample. Adapter A checks each row,
+          gives each lead a <code>JumpFly_Lead_ID</code>, and writes a draft call script. The page shows
+          the counts, the leads and any validation errors, with every output file one click away.
+        </p>
+        <ul>
+          <li><strong>My change to Adapter A.</strong> The team's real test leads already had IDs, and Adapter A only accepted those through a fixed roster file. I changed it to check existing IDs by rule instead: the ID format, one row per ID, and the same contact as in earlier runs. The roster is still available as an optional, stricter check. I added 6 tests for this.</li>
+          <li><strong>Safe default for consent.</strong> If the file has no eligibility column, blank rows become <code>UNKNOWN</code>, and Adapter B blocks them. The page says to choose <code>ELIGIBLE</code> only when consent has actually been checked.</li>
+        </ul>
+        <figure class="figure">
+          <a href="../assets/images/jumpfly/console-step1-adapter-a.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/jumpfly/console-step1-adapter-a.webp" alt="Console step 1: five valid leads, zero validation issues, each with a JumpFly ID, ELIGIBLE status and a DRAFT script" loading="lazy" width="1600" height="890">
+          </a>
+          <figcaption>Step 1 on the sample leads: 5 valid leads, 0 issues, each with a draft script.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Step 2 · Manager review and Zoho <span class="jf-owner">Review flow by Prashil</span></h2>
+        <p>
+          The manager reads each script and approves or rejects it, with a reason required for a
+          rejection. The same table collects each lead's caller. Applying the review re-runs Adapter A with
+          these decisions, then the console makes a copy of each approved script with the caller's name in
+          place of <code>[Representative Name]</code>. The approved version itself is not changed.
+        </p>
+        <figure class="figure">
+          <a href="../assets/images/jumpfly/console-step2-review.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/jumpfly/console-step2-review.webp" alt="Console step 2: review table with lead, company, eligibility, the full script text and an Approved decision for each lead" loading="lazy" width="1600" height="712">
+          </a>
+          <figcaption>The review table. Each script version is approved or rejected on its own.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="../assets/images/jumpfly/console-step2-handoff.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/jumpfly/console-step2-handoff.webp" alt="After the review: 4 approved scripts, 4 dialer-eligible, 5 reps assigned, Zoho Record ID still missing, and scripts with the caller's name filled in" loading="lazy" width="1600" height="938">
+          </a>
+          <figcaption>After the review: 4 approved, 1 rejected, callers assigned, and scripts ready for each caller. The Zoho IDs are still missing, so Adapter B would refuse these leads.</figcaption>
+        </figure>
+        <p>
+          The leads then need real Zoho records. In the API version, <strong>Write to Zoho</strong> creates
+          or updates each lead, adds the approved script as a Note on it, and copies the new Record IDs into
+          the handoff for Adapter B. Leads already in Zoho are found by <code>JumpFly_Lead_ID</code> and
+          updated, not created again. In the manual version, the console gives the import files instead.
+        </p>
+        <figure class="figure">
+          <a href="../assets/images/jumpfly/console-step2-zoho-write.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/jumpfly/console-step2-zoho-write.webp" alt="Write to Zoho result: five leads created, four script notes added, each with a new Zoho Record ID" loading="lazy" width="1600" height="980">
+          </a>
+          <figcaption>Written to the stand-in Zoho API: 5 leads created and 4 approved scripts added as Notes. The rejected lead gets no script Note.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Step 3 · Adapter B: from CRM to dialer <span class="jf-owner">My adapter</span></h2>
+        <p>
+          Adapter B decides who may be called. A lead goes to CallHippo only if it passes every check.
+          Everything else is written to an errors file with the reason, so nobody has to guess why a lead
+          is missing.
         </p>
         <div class="jf-checks">
           <div><strong>Script approved</strong><span>Only <code>APPROVED</code> scripts. Draft, pending or rejected leads are skipped.</span></div>
@@ -111,24 +214,45 @@
           The upload file has only the columns in CallHippo's own template (<code>name</code>,
           <code>phoneNumber</code>), read from the template file rather than hard-coded. Alongside it,
           <code>dialer_crosswalk.csv</code> records each lead's IDs, phone, caller and export batch. Adapter C
-          depends on it.
+          depends on it. The console can also split the list into one file per caller.
         </p>
         <figure class="figure">
           <a href="../assets/images/jumpfly/console-adapter-b.webp" target="_blank" rel="noopener">
             <img src="../assets/images/jumpfly/console-adapter-b.webp" alt="Console step 3: four leads exported to CallHippo, one skipped, with the upload list, the dialer crosswalk and the skipped row" loading="lazy" width="1600" height="980">
           </a>
-          <figcaption>Adapter B in the console, run on sample test leads (555 numbers, fake Zoho IDs). Four approved leads are exported. The fifth was rejected in review, so it is skipped and listed below.</figcaption>
+          <figcaption>Adapter B in the console. Four approved leads are exported. The fifth was rejected in review, so it is skipped and listed below with the reason.</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="project-section">
       <div class="container narrow">
-        <h2>Adapter C: from dialer back to CRM</h2>
+        <h2>Step 4 · Calls in CallHippo <span class="jf-owner">Callers</span></h2>
         <p>
-          After the calls, CallHippo's call log is exported as CSV. Adapter C reads it and prepares the
-          update for Zoho. The hard part is being safe: a result must never go to the wrong lead, create a
-          new lead, or be counted twice.
+          The callers upload the list to CallHippo, make the calls, pick a disposition after each one, and
+          download the call log (the Activity Feed Report). The console accepts that real export only;
+          it doesn't make up calls. For each call, it then adds two choices that go back to Zoho:
+        </p>
+        <ul>
+          <li><strong>Lead Status.</strong> In the API version the options are read from Zoho's own Lead Status list, such as Contacted, Contact in Future or Lost Lead.</li>
+          <li><strong>Next follow-up date.</strong> The page flags a missing date when the disposition or status means the lead should be called again (from Jie's rules), and flags dates in the past.</li>
+          <li><strong>Listen.</strong> Each call has a link to its recording in CallHippo.</li>
+        </ul>
+        <figure class="figure">
+          <a href="../assets/images/jumpfly/console-step4-calls.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/jumpfly/console-step4-calls.webp" alt="Console step 4: four test calls from the CallHippo export, each with a Lead Status dropdown and a follow-up date, one flagged follow-up date needed" loading="lazy" width="1600" height="705">
+          </a>
+          <figcaption>A test call log with four calls. The last one was marked Follow up but has no date, so the page flags it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Step 5 · Adapter C: from dialer back to CRM <span class="jf-owner">My adapter + Jie's rules</span></h2>
+        <p>
+          Adapter C reads the call log and prepares the update for Zoho. The hard part is being safe: a
+          result must never go to the wrong lead, create a new lead, or be counted twice.
         </p>
         <ul>
           <li><strong>Match by crosswalk.</strong> Each call is matched to a lead through the crosswalk from Adapter B. A number that isn't there, or matches more than one lead, goes to <code>sync_errors.csv</code> instead of being guessed.</li>
@@ -137,57 +261,54 @@
           <li><strong>Latest call wins.</strong> If a lead was called twice, the newest call updates the lead, even when it arrives in a later export.</li>
           <li><strong>Safe to re-run.</strong> Processed calls are stored by <code>Call_SID</code> between runs. Running the same export again adds nothing, and every call gets a line in an audit log.</li>
         </ul>
+        <p>
+          In the console, the result shows next to Jie's outcome rules, so each outcome comes with its
+          business action: a follow-up task, removal from future call lists, or a hold for manual review.
+        </p>
+        <figure class="figure">
+          <a href="../assets/images/jumpfly/console-step5-adapter-c.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/jumpfly/console-step5-adapter-c.webp" alt="Console step 5: 4 calls parsed, 3 lead updates, 1 sync error; tables of Zoho lead updates, lead status and follow-up updates, and the next business action for each outcome" loading="lazy" width="1600" height="1182">
+          </a>
+          <figcaption>First run: 3 calls matched and 1 sent to sync errors. Each lead gets its call fields, the Lead Status and follow-up date from step 4, and a next action from Jie's rules.</figcaption>
+        </figure>
 
         <div class="table-wrap">
           <table>
-            <caption class="table-note">Adapter C, first run on a test call log (TEST DATA)</caption>
+            <caption class="table-note">The same run as a table (TEST DATA)</caption>
             <thead><tr><th>Lead</th><th>CallHippo result</th><th>Disposition</th><th>Written to Zoho</th><th>Next action (Jie's rules)</th></tr></thead>
             <tbody>
-              <tr><td>JF-000001</td><td>Completed, 2:41</td><td>Follow up</td><td>FOLLOW_UP_REQUESTED</td><td>Follow-up task on the requested date</td></tr>
-              <tr><td>JF-000002</td><td>Completed, 1:05</td><td>Closed lost</td><td>NOT_INTERESTED</td><td>Remove from future call lists</td></tr>
-              <tr><td>JF-000003</td><td>No answer</td><td>(none)</td><td>UNKNOWN</td><td>Hold for manual review</td></tr>
+              <tr><td>JF-000001</td><td>Completed, 2:41</td><td>Follow up</td><td>FOLLOW_UP_REQUESTED, Contact in Future, follow up 11 Dec</td><td>Follow-up task on the requested date</td></tr>
+              <tr><td>JF-000002</td><td>Completed, 1:05</td><td>Closed lost</td><td>NOT_INTERESTED, Lost Lead</td><td>Remove from future call lists</td></tr>
+              <tr><td>JF-000003</td><td>No answer</td><td>(none)</td><td>UNKNOWN, Attempted to Contact, follow up 8 Dec</td><td>Hold for manual review</td></tr>
               <tr><td>(not in crosswalk)</td><td>Completed, 0:30</td><td>Follow up</td><td>Nothing</td><td>Sent to sync errors</td></tr>
             </tbody>
           </table>
         </div>
 
+        <p>
+          <strong>Write call results to Zoho</strong> then updates each lead's call fields, Lead Status and
+          follow-up date, and creates a Call record linked to the lead. A value that isn't one of Zoho's
+          options is left unchanged rather than forced in.
+        </p>
+        <figure class="figure">
+          <a href="../assets/images/jumpfly/console-step5-zoho-write.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/jumpfly/console-step5-zoho-write.webp" alt="Write call results to Zoho: three lead updates and three new Call records; Call_Outcome UNKNOWN is not a Zoho option and is left unchanged" loading="lazy" width="1600" height="752">
+          </a>
+          <figcaption>Written to the stand-in Zoho API: 3 lead updates and 3 Call records. For the unanswered call, <code>UNKNOWN</code> isn't a Zoho option, so that field is left as it was.</figcaption>
+        </figure>
         <figure class="figure">
           <a href="../assets/images/jumpfly/console-dedup.webp" target="_blank" rel="noopener">
             <img src="../assets/images/jumpfly/console-dedup.webp" alt="Console step 5, second run: three calls already processed were skipped, zero new Call records, zero lead updates, one sync error" loading="lazy" width="1600" height="799">
           </a>
-          <figcaption>Running Adapter C a second time on the same export: the 3 matched calls are skipped, so nothing is written twice. The unmatched call stays in the errors and will be retried once its number is fixed.</figcaption>
+          <figcaption>Running Adapter C a second time on the same export: the 3 matched calls are skipped, so nothing is written twice. The unmatched call stays in the errors until its number is fixed.</figcaption>
         </figure>
 
         <div class="stat-grid">
           <div class="stat"><span class="stat-num">15</span><span class="stat-label">automated tests for Adapter B</span></div>
           <div class="stat"><span class="stat-num">18</span><span class="stat-label">automated tests for Adapter C</span></div>
           <div class="stat"><span class="stat-num">12</span><span class="stat-label">tests for the console's Zoho API layer</span></div>
-          <div class="stat"><span class="stat-num">0</span><span class="stat-label">new leads created by a lead update</span></div>
+          <div class="stat"><span class="stat-num">6</span><span class="stat-label">tests I added to Adapter A</span></div>
         </div>
-      </div>
-    </section>
-
-    <section class="project-section">
-      <div class="container narrow">
-        <h2>The Pipeline Console</h2>
-        <p>
-          Each adapter worked on its own, but running them in order meant many terminal commands and
-          copying files between folders. I built a local web page that runs the whole flow in five steps.
-          It calls each teammate's script as it is, without copying their code, so any update they make is
-          picked up automatically.
-        </p>
-        <figure class="figure">
-          <a href="../assets/images/jumpfly/console-top.webp" target="_blank" rel="noopener">
-            <img src="../assets/images/jumpfly/console-top.webp" alt="JumpFly Pipeline Console: five steps from leads to Zoho, with step 1 showing five valid sample leads and their draft scripts" loading="lazy" width="1600" height="625">
-          </a>
-          <figcaption>The console in manual mode. The five steps along the top run Adapter A, manager review, Adapter B, the CallHippo calls, and Adapter C.</figcaption>
-        </figure>
-        <ul>
-          <li><strong>Two versions.</strong> The manual version never contacts Zoho and gives you files to import. The API version adds a "Write to Zoho" button to the review and sync steps, and every write is previewed and confirmed first.</li>
-          <li><strong>Fills the gaps between adapters.</strong> Adapter A leaves the caller blank on purpose, but Adapter B needs one, so the review step collects callers and Zoho IDs and passes them on.</li>
-          <li><strong>Choices per call.</strong> For each call you can set the Zoho Lead Status and a next follow-up date. The page flags a missing date when the outcome needs one.</li>
-          <li><strong>Every run kept apart.</strong> Each run has its own folder and can be reopened later. Run folders are git-ignored because they can contain real phone numbers.</li>
-        </ul>
       </div>
     </section>
 
@@ -297,6 +418,7 @@
         <h2>What I learned</h2>
         <ul>
           <li><strong>Agree on IDs before writing code.</strong> Five people's files only fit together because the team fixed the ID fields and outcome values first.</li>
+          <li><strong>Integration is its own job.</strong> Every adapter passed its own tests, but they still didn't fit together: a caller left blank on one side and required on the other, placeholder IDs, a roster that rejected real leads. These gaps only show up when the pieces are joined.</li>
           <li><strong>Refuse instead of guessing.</strong> Each time I was tempted to match by name or fill in a missing value, an errors file with a clear reason turned out to be more useful.</li>
           <li><strong>Test with the real export.</strong> I built Adapter C against a call log actually downloaded from CallHippo, not only the columns listed in its help pages.</li>
           <li><strong>Be honest in the demo.</strong> The free CallHippo plan has no parallel dialing, and the call import into Zoho's Calls module is still untested. The demo says so instead of hiding it.</li>
