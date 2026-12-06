@@ -644,6 +644,21 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Add the JumpFly outbound call pipeline project page
 - Add the JumpFly project to the Products tab
 
+## Session 31: 2026-12-06, The whole JumpFly pipeline
+
+**What I asked for**
+- Show the integrated adapter as completely as possible on the JumpFly page, not only my own adapters, because I did the integration alone.
+
+**What the agent did**
+- Ran my Pipeline Console from start to finish on the sample test leads, in the Zoho API version, pointed at my local stand-in for the Zoho API so the team's real Zoho account was not touched. Took a screenshot of each of the five steps.
+- Rebuilt the middle of the JumpFly page around the console: how I built it, the manual and API versions, then one section per step (Adapter A intake with my rule-based ID change, manager review and the Zoho write, Adapter B, the calls with Lead Status and follow-up dates, Adapter C with Jie's outcome rules, the Zoho write and the re-run check). Each step names who wrote that piece. The page says the record IDs in those screenshots come from the stand-in, not from Zoho.
+- Found a bug in the console while doing this: when several Lead Status or date choices are saved at the same moment, `calls/call_choices.json` can be written twice at once and break. Reported it to me; the team repo was not changed.
+
+**Commits**
+- Show the whole integrated JumpFly pipeline step by step
+- Describe the JumpFly card by the integrated console
+- Log the integrated JumpFly page
+
 <!--
 Template for new sessions:
 
