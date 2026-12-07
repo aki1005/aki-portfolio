@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Who Are Our Most Valuable Customers? | Aki Wang</title>
-  <meta name="description" content="Customer value and retention analysis of a UK online gift retailer using the UCI Online Retail II dataset and Tableau.">
+  <meta name="description" content="Customer value and retention analysis of a UK online gift retailer using the UCI Online Retail II dataset, Tableau, and Python (k-means, hypothesis tests, logistic regression).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,19 +29,21 @@
     <section class="project-hero">
       <div class="container narrow">
         <a href="../index.html#work" class="back-link">← All work</a>
-        <p class="eyebrow">Business Intelligence · Tableau</p>
+        <p class="eyebrow">Business Intelligence · Tableau · Python</p>
         <h1>Who Are Our Most Valuable Customers?</h1>
         <p class="lead">
           A customer value and retention analysis of a UK online gift retailer.
           Using 12 months of real transaction data, I segmented customers by
-          purchasing behavior and looked at what drives customer value and churn
-          risk, so the business can focus retention and marketing spend where it pays off.
+          purchasing behavior, looked at what drives customer value and churn
+          risk in Tableau, and then tested those patterns in Python with k-means clustering,
+          group significance tests and a logistic regression, so the business can focus
+          retention and marketing spend where it pays off.
         </p>
         <dl class="project-meta">
           <div><dt>Course</dt><dd>BADM 557 Business Intelligence, UIUC</dd></div>
-          <div><dt>My role</dt><dd>Team project; I did the data preparation, analysis, and Tableau dashboards</dd></div>
-          <div><dt>Tools</dt><dd>Tableau, Excel / CSV data preparation</dd></div>
-          <div><dt>Methods</dt><dd>RFM segmentation, Pareto analysis, CRISP-DM</dd></div>
+          <div><dt>My role</dt><dd>Team project; I did the data preparation, analysis, Tableau dashboards, and Python models</dd></div>
+          <div><dt>Tools</dt><dd>Tableau; Python (pandas, scikit-learn, statsmodels, SciPy); Excel / CSV data preparation</dd></div>
+          <div><dt>Methods</dt><dd>RFM segmentation, Pareto analysis, k-means clustering, hypothesis tests, logistic regression, CRISP-DM</dd></div>
           <div><dt>Data</dt><dd>UCI Online Retail II (Dec 2010 – Nov 2011)</dd></div>
         </dl>
       </div>
@@ -271,13 +273,160 @@
 
     <section class="project-section">
       <div class="container narrow">
+        <h2>Testing the patterns in Python</h2>
+        <p>
+          Tableau showed the patterns. I then used Python to check them: k-means clustering to see if the
+          data finds the same segments on its own, statistical tests to see which group differences are
+          real, and a logistic regression to measure what is linked to churn. All three use the same
+          customer table: 4,297 customers, measured on 1 December 2011, with churn defined as no purchase in
+          the last 90 days (33.9% of customers).
+        </p>
+
+        <article class="finding">
+          <p class="finding-label">K-means clustering</p>
+          <h3>The data finds the same value pattern on its own</h3>
+          <p>
+            The RFM rules in RQ2 were set by hand. To check them, I clustered customers on recency,
+            frequency and spending. The three measures are very skewed, so I log-transformed and
+            standardized them first; otherwise spending would dominate the distances.
+          </p>
+          <figure class="figure">
+            <a href="../assets/images/retail/kmeans-choose-k.webp" target="_blank" rel="noopener">
+              <img src="../assets/images/retail/kmeans-choose-k.webp" alt="Elbow chart of inertia falling from 6,557 at K=2 to 2,371 at K=8, and silhouette scores from 0.43 at K=2 to 0.28 at K=8, with K=4 circled at 0.34" loading="lazy" width="1600" height="608">
+            </a>
+            <figcaption>Choosing the number of clusters. The elbow flattens around K = 4, and the silhouette score has a local peak there (0.34).</figcaption>
+          </figure>
+          <p>
+            K = 2 has a higher silhouette (0.43) but only splits customers into "good" and "bad", which is
+            too coarse for marketing. I chose <strong>K = 4</strong>: the groups are easy to explain, and a
+            silhouette of 0.34 means they are moderately separated, not perfectly distinct.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <caption class="table-note">The four k-means segments</caption>
+              <thead><tr><th>Segment</th><th class="num">Customers</th><th class="num">Median recency / orders / spending</th><th class="num">Revenue share</th><th class="num">Churned</th></tr></thead>
+              <tbody>
+                <tr><td>VIP Active</td><td class="num">622 (14.5%)</td><td class="num">8.5 days / 11 / £3,837</td><td class="num">61.5%</td><td class="num">0.2%</td></tr>
+                <tr><td>Steady Regulars</td><td class="num">1,199 (27.9%)</td><td class="num">48 days / 4 / £1,400</td><td class="num">26.5%</td><td class="num">18.8%</td></tr>
+                <tr><td>New / Occasional</td><td class="num">875 (20.4%)</td><td class="num">16 days / 2 / £411</td><td class="num">5.0%</td><td class="num">0%</td></tr>
+                <tr><td>Lost Low-Value</td><td class="num">1,601 (37.3%)</td><td class="num">179 days / 1 / £304</td><td class="num">7.0%</td><td class="num">76.9%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="figure">
+            <a href="../assets/images/retail/kmeans-segments.webp" target="_blank" rel="noopener">
+              <img src="../assets/images/retail/kmeans-segments.webp" alt="Scatter plot of recency against order frequency on a log scale; VIP Active customers cluster at low recency and high frequency, Lost Low-Value customers spread along one or two orders at high recency" loading="lazy" width="1600" height="832">
+            </a>
+            <figcaption>Each dot is a customer, sized by spending. VIPs sit top left (recent, frequent). Lost Low-Value customers stretch along the bottom: one or two orders, long ago.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>Same story as the rule-based segments.</strong> 14.5% of customers bring in 61.5% of revenue, close to the Champions result in RQ2.</li>
+            <li><strong>A group the rules missed.</strong> The 875 New / Occasional customers bought recently but only once or twice. None of them has churned yet, so they are the best target for a second-order offer.</li>
+          </ul>
+        </article>
+
+        <article class="finding">
+          <p class="finding-label">A/B group tests</p>
+          <h3>Which differences are real, and which are noise</h3>
+          <p>
+            The Tableau charts compare groups: UK vs international customers, returners vs non-returners,
+            frequency bands. I tested whether each gap is statistically significant. Customer spending is
+            heavily skewed, so each spending comparison uses two tests: a Welch t-test on log values and a
+            rank-based test (Mann-Whitney U or Kruskal-Wallis) that doesn't assume a normal distribution.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <caption class="table-note">Group comparisons (significant at p &lt; 0.05)</caption>
+              <thead><tr><th>Comparison</th><th>Metric</th><th>Group values</th><th>Test</th><th class="num">p-value</th><th>Significant?</th></tr></thead>
+              <tbody>
+                <tr><td>UK vs international</td><td>Spending</td><td>£1,753 vs £3,787</td><td>Welch t (log) + Mann-Whitney U</td><td class="num">&lt; 0.001</td><td>Yes</td></tr>
+                <tr><td>UK vs international</td><td>Orders</td><td>4.1 vs 4.4</td><td>Welch t (log) + Mann-Whitney U</td><td class="num">0.94</td><td>No</td></tr>
+                <tr><td>UK vs international</td><td>Average order value</td><td>£371 vs £667</td><td>Welch t (log) + Mann-Whitney U</td><td class="num">&lt; 0.001</td><td>Yes</td></tr>
+                <tr><td>Return groups (3)</td><td>Spending</td><td>£816 / £4,104 / £3,546</td><td>Kruskal-Wallis</td><td class="num">&lt; 0.001</td><td>Yes</td></tr>
+                <tr><td>Order-frequency bands</td><td>Churn</td><td>56% / 34% / 12% / 2%</td><td>Chi-square</td><td class="num">&lt; 0.001</td><td>Yes</td></tr>
+                <tr><td>UK vs international</td><td>Churn</td><td>34% vs 34%</td><td>Chi-square</td><td class="num">1.00</td><td>No</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>International customers spend more because their orders are bigger</strong>, not because they order more often: average order value is significantly higher, order count is not.</li>
+            <li><strong>Country is not a churn signal.</strong> UK and international customers churn at the same rate. Order frequency is.</li>
+          </ul>
+          <p class="note">
+            These groups were not randomly assigned, so the tests show associations, not effects of a
+            treatment. A real A/B test, such as randomly sending a second-order offer to half of the new
+            customers, is the next step before acting on them.
+          </p>
+        </article>
+
+        <article class="finding">
+          <p class="finding-label">Logistic regression</p>
+          <h3>Doubling order frequency is linked to 61% lower odds of churn</h3>
+          <p>
+            To see what is linked to churn when the factors are considered together, I fitted a logistic
+            regression with four predictors: log order frequency, log average order value, whether the
+            customer returned anything, and whether they are international. Recency is left out on
+            purpose, because churn is defined by it.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <caption class="table-note">Logistic regression on churn (n = 4,297, pseudo R² = 0.164)</caption>
+              <thead><tr><th>Predictor</th><th class="num">Coefficient</th><th class="num">Odds ratio</th><th class="num">p-value</th><th>What it means</th></tr></thead>
+              <tbody>
+                <tr><td>log(order frequency)</td><td class="num">−1.364</td><td class="num">0.256</td><td class="num">&lt; 0.001</td><td>Doubling orders → 61% lower odds of churn</td></tr>
+                <tr><td>log(average order value)</td><td class="num">−0.338</td><td class="num">0.713</td><td class="num">&lt; 0.001</td><td>Doubling order value → 21% lower odds</td></tr>
+                <tr><td>Has returned items</td><td class="num">+0.211</td><td class="num">1.235</td><td class="num">0.017</td><td>Returners → 23% higher odds</td></tr>
+                <tr><td>International</td><td class="num">+0.165</td><td class="num">1.180</td><td class="num">0.183</td><td>Not significant</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            One result changes the Tableau story. Returners spend 4–5 times more, but <strong>at the same
+            frequency and order size, a customer who returned something is 23% more likely to churn</strong>.
+            Returns are a sign of a valuable buyer and also a warning sign worth following up.
+          </p>
+          <p>
+            To check the model, I trained it on 70% of customers and tested it on the other 30% (1,290
+            customers), against a simple decision tree and a baseline that predicts everyone stays active.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <caption class="table-note">Model evaluation on the 30% test set</caption>
+              <thead><tr><th>Model</th><th class="num">Train accuracy</th><th class="num">Test accuracy</th><th class="num">Test ROC-AUC</th></tr></thead>
+              <tbody>
+                <tr><td>Logistic regression</td><td class="num">70.9%</td><td class="num">70.5%</td><td class="num">0.760</td></tr>
+                <tr><td>Decision tree (depth 4)</td><td class="num">71.8%</td><td class="num">69.5%</td><td class="num">0.751</td></tr>
+                <tr><td>Baseline: everyone active</td><td class="num">66.1%</td><td class="num">66.1%</td><td class="num">0.500</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption class="table-note">Logistic regression predictions on the test set</caption>
+              <thead><tr><th></th><th class="num">Predicted active</th><th class="num">Predicted churned</th></tr></thead>
+              <tbody>
+                <tr><td>Actually active (853)</td><td class="num">661</td><td class="num">192</td></tr>
+                <tr><td>Actually churned (437)</td><td class="num">189</td><td class="num">248</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Good at ranking risk.</strong> An AUC of 0.76 means the model usually scores a churned customer above an active one. It beats the baseline and generalizes better than the tree, which fits the training data more closely but does worse on the test set.</li>
+            <li><strong>Not ready to run on its own.</strong> It finds 57% of churned customers (248 of 437) with 56% precision, so about 4 in 10 are missed. It also explains churn status at one point in time; predicting future churn needs validation on later purchases.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
         <h2>What this means for the business</h2>
         <ul class="takeaways">
           <li><strong>Protect the top customers.</strong> Champions and Loyal customers bring in about three quarters of revenue, so they deserve the most attention.</li>
           <li><strong>Win back At Risk customers early.</strong> They still spend heavily but haven't ordered in about four months.</li>
-          <li><strong>Turn one-time buyers into repeat buyers.</strong> Churn falls sharply once a customer places a second and third order.</li>
+          <li><strong>Turn one-time buyers into repeat buyers.</strong> Churn falls sharply once a customer places a second and third order, and the regression links each doubling of orders to 61% lower churn odds. Start with the 875 New / Occasional customers from the k-means segments.</li>
           <li><strong>Time campaigns around the Q4 peak.</strong> Launch in late August and send on Tuesday to Thursday mornings.</li>
-          <li><strong>Don't treat returns as a red flag.</strong> Customers who return items are among the most valuable buyers.</li>
+          <li><strong>Look after customers who return items.</strong> They are among the most valuable buyers, but at the same order level they are 23% more likely to churn, so a quick follow-up after a return is worth it.</li>
         </ul>
       </div>
     </section>
@@ -288,7 +437,7 @@
         <p>
           Data: Chen, D. (2019). <em>Online Retail II</em> [Dataset]. UCI Machine Learning Repository.
           This was a team final project for BADM 557. I completed the data cleaning, analysis,
-          and all Tableau charts shown on this page.
+          all Tableau charts, and the Python analysis shown on this page.
         </p>
       </div>
     </section>
