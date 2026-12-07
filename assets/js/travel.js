@@ -357,7 +357,7 @@
         }
       }, { threshold: 0.25 }).observe(stage);
     } else {
-      document.addEventListener("tab:shown", function (e) { if (e.detail === "travel") maybeDeal(); });
+      document.addEventListener("tab:shown", function (e) { if (e.detail === "hobbies") maybeDeal(); });
     }
 
     let resizeTimer = null;
@@ -366,7 +366,7 @@
       resizeTimer = setTimeout(layout, 120);
     });
     document.addEventListener("tab:shown", function (e) {
-      if (e.detail === "travel" && seen) setTimeout(layout, 60);
+      if (e.detail === "hobbies" && seen) setTimeout(layout, 60);
     });
 
     updateText();
@@ -680,15 +680,15 @@
   }
 
   function onShown(name) {
-    if (name !== "travel") return;
+    if (name !== "hobbies") return;
     initMap();
     // The map container was hidden until now, so let Leaflet measure it again
     if (map) setTimeout(function () { map.invalidateSize(); }, 50);
   }
 
   document.addEventListener("tab:shown", function (e) { onShown(e.detail); });
-  const panel = document.getElementById("panel-travel");
-  if (panel && panel.classList.contains("is-active")) onShown("travel");
+  const panel = document.getElementById("panel-hobbies");
+  if (panel && panel.classList.contains("is-active")) onShown("hobbies");
   // Without the tab script, the panel is always visible
   if (!document.documentElement.classList.contains("js")) initMap();
 })();

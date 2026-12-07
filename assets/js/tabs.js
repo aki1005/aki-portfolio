@@ -29,8 +29,10 @@
     work: "analytics",
     analytics: "analytics",
     products: "products",
-    travel: "travel",
-    photos: "travel",
+    hobbies: "hobbies",
+    travel: "hobbies",
+    photos: "hobbies",
+    drinks: "hobbies",
     about: "about",
     contact: "contact"
   };

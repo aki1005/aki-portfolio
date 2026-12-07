@@ -119,8 +119,8 @@
           <button type="button" class="section-tab" role="tab" id="tab-products" aria-controls="panel-products" aria-selected="false" tabindex="-1" data-tab="products">
             <svg class="st-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg><span>Products</span>
           </button>
-          <button type="button" class="section-tab" role="tab" id="tab-travel" aria-controls="panel-travel" aria-selected="false" tabindex="-1" data-tab="travel">
-            <svg class="st-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Travel</span>
+          <button type="button" class="section-tab" role="tab" id="tab-hobbies" aria-controls="panel-hobbies" aria-selected="false" tabindex="-1" data-tab="hobbies">
+            <svg class="st-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><span>Hobbies</span>
           </button>
           <button type="button" class="section-tab" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1" data-tab="contact">
             <svg class="st-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span>Contact</span>
@@ -201,48 +201,6 @@
               </ol>
             </div>
           </div>
-
-          <div class="interests">
-            <p class="card-label">Outside of school <span class="card-hint">hover or tap a card</span></p>
-            <div class="flip-grid">
-              <div class="flip-card flip-travel" tabindex="0" role="button" aria-pressed="false" aria-label="Travel. Flip the card.">
-                <div class="flip-inner">
-                  <div class="flip-face flip-front">
-                    <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5l19-8-6.5 15-3-6.5z"/><path d="M12 14l9.5-8.5"/></svg>
-                    <span class="flip-title">Travel</span>
-                  </div>
-                  <div class="flip-face flip-back">
-                    <p>I love exploring new places. Here's where I've been so far.</p>
-                    <a href="#travel" class="path-link" tabindex="-1">See my travel map →</a>
-                  </div>
-                </div>
-              </div>
-              <div class="flip-card flip-anime" tabindex="0" role="button" aria-pressed="false" aria-label="Anime. Flip the card.">
-                <div class="flip-inner">
-                  <div class="flip-face flip-front">
-                    <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg>
-                    <span class="flip-title">Anime</span>
-                  </div>
-                  <div class="flip-face flip-back">
-                    <p>I collect anime merch, and I even built a tool to help me find it.</p>
-                    <a href="projects/anime-merch-radar.html" class="path-link" tabindex="-1">See Anime Merch Radar →</a>
-                  </div>
-                </div>
-              </div>
-              <div class="flip-card flip-drinks" tabindex="0" role="button" aria-pressed="false" aria-label="Drinks. Flip the card.">
-                <div class="flip-inner">
-                  <div class="flip-face flip-front">
-                    <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8z"/><path d="M12 12v7"/><path d="M8 20h8"/><path d="M16.5 2.5l-3 4.5"/></svg>
-                    <span class="flip-title">Drinks</span>
-                  </div>
-                  <div class="flip-face flip-back">
-                    <p>My five favorite drinks, with recipes and a glass that mixes itself.</p>
-                    <a href="projects/top-5-drinks.html" class="path-link" tabindex="-1">See my top 5 →</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="tab-panel" role="tabpanel" id="panel-analytics" aria-labelledby="tab-analytics" tabindex="0">
@@ -313,10 +271,55 @@
           </div>
         </div>
 
-        <div class="tab-panel" role="tabpanel" id="panel-travel" aria-labelledby="tab-travel" tabindex="0">
+        <div class="tab-panel" role="tabpanel" id="panel-hobbies" aria-labelledby="tab-hobbies" tabindex="0">
           <div class="panel-head">
-            <h2>Travel</h2>
-            <p>Places I've been. Hover over or click a pin to see my photos.</p>
+            <h2>Hobbies</h2>
+            <p>What I love outside of school and work: traveling, collecting anime merch, and a good drink.</p>
+          </div>
+          <div class="interests hobby-cards">
+            <p class="card-label">What I love <span class="card-hint">hover or tap a card</span></p>
+            <div class="flip-grid">
+              <div class="flip-card flip-travel" tabindex="0" role="button" aria-pressed="false" aria-label="Travel. Flip the card.">
+                <div class="flip-inner">
+                  <div class="flip-face flip-front">
+                    <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5l19-8-6.5 15-3-6.5z"/><path d="M12 14l9.5-8.5"/></svg>
+                    <span class="flip-title">Travel</span>
+                  </div>
+                  <div class="flip-face flip-back">
+                    <p>I love exploring new places. Here's where I've been so far.</p>
+                    <a href="#hobby-travel" class="path-link" tabindex="-1">See my travel map ↓</a>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-card flip-anime" tabindex="0" role="button" aria-pressed="false" aria-label="Anime. Flip the card.">
+                <div class="flip-inner">
+                  <div class="flip-face flip-front">
+                    <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg>
+                    <span class="flip-title">Anime</span>
+                  </div>
+                  <div class="flip-face flip-back">
+                    <p>I collect anime merch, and I even built a tool to help me find it.</p>
+                    <a href="projects/anime-merch-radar.html" class="path-link" tabindex="-1">See Anime Merch Radar →</a>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-card flip-drinks" tabindex="0" role="button" aria-pressed="false" aria-label="Drinks. Flip the card.">
+                <div class="flip-inner">
+                  <div class="flip-face flip-front">
+                    <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8z"/><path d="M12 12v7"/><path d="M8 20h8"/><path d="M16.5 2.5l-3 4.5"/></svg>
+                    <span class="flip-title">Drinks</span>
+                  </div>
+                  <div class="flip-face flip-back">
+                    <p>My five favorite drinks, with recipes and a glass that mixes itself.</p>
+                    <a href="projects/top-5-drinks.html" class="path-link" tabindex="-1">See my top 5 →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hobby-travel" id="hobby-travel">
+            <h3 class="hobby-title">Travel</h3>
+            <p class="hobby-sub">Places I've been. Hover over or click a pin to see my photos.</p>
           </div>
           <div class="region-tabs" id="region-tabs" aria-label="Map region"></div>
           <div class="travel-layout">

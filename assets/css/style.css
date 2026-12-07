@@ -3369,3 +3369,25 @@ th.num {
     grid-column: 1 / -1;
   }
 }
+
+/* Hobbies tab */
+.interests.hobby-cards {
+  margin-top: 8px;
+}
+
+.hobby-travel {
+  margin: 48px 0 18px;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.hobby-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.hobby-sub {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+}
