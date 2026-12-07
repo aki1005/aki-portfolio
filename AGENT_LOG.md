@@ -689,11 +689,13 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Drew an animated scene for each drink in SVG and CSS (`assets/js/drinks.js`): ice drops in, a bottle pours, mint gets muddled, the shaker shakes and strains, soda fizzes, and the garnish pops on. The matching method step lights up while it plays, each scene loops, pauses when scrolled away, has a Play/Pause button, and shows the finished drink without motion for people who turn animations off.
 - Added a third "Drinks" card to Outside of school on the About tab. The cards sit in three columns on desktop; on a phone the new card spans the full width under the other two.
 - Checked the page and the About tab on desktop and phone widths.
+- Asked to remove the Chinese from the page; the Chinese drink names under each title were taken out, leaving the English descriptions.
 
 **Commits**
 - Add a Top 5 Drinks page with animated recipes
 - Add a Drinks card to Outside of school
 - Log the Top 5 Drinks page
+- Remove the Chinese names from the drinks page
 
 <!--
 Template for new sessions:
