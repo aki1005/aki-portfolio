@@ -679,6 +679,22 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Mention the Python work on the BADM 557 card
 - Log the BADM 557 Python section
 
+## Session 33: 2026-12-07, Top 5 drinks
+
+**What I asked for**
+- A personal page about my five favorite drinks (oolong iced milk, mojito, Long Island iced tea, apple gin fizz, whisky sour), with recipes and, if possible, animated pictures of each drink being made.
+
+**What the agent did**
+- Built `projects/top-5-drinks.html`: one section per drink, ranked in my order, with ingredients, a numbered method and a short tip. Recipes use standard home-bar measurements; the oolong iced milk is alcohol-free, with an optional spiked version.
+- Drew an animated scene for each drink in SVG and CSS (`assets/js/drinks.js`): ice drops in, a bottle pours, mint gets muddled, the shaker shakes and strains, soda fizzes, and the garnish pops on. The matching method step lights up while it plays, each scene loops, pauses when scrolled away, has a Play/Pause button, and shows the finished drink without motion for people who turn animations off.
+- Added a third "Drinks" card to Outside of school on the About tab. The cards sit in three columns on desktop; on a phone the new card spans the full width under the other two.
+- Checked the page and the About tab on desktop and phone widths.
+
+**Commits**
+- Add a Top 5 Drinks page with animated recipes
+- Add a Drinks card to Outside of school
+- Log the Top 5 Drinks page
+
 <!--
 Template for new sessions:
 
