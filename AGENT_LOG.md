@@ -697,6 +697,22 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Log the Top 5 Drinks page
 - Remove the Chinese names from the drinks page
 
+## Session 34: 2026-12-07, A Hobbies tab
+
+**What I asked for**
+- Put everything that isn't data, analytics or product work, such as travel and drinks, under one Hobbies section. The tabs should be About me, Data & Analytics, Products, Hobbies and Contact.
+
+**What the agent did**
+- Renamed the Travel tab to Hobbies, with a heart icon. Old links to `#travel` and `#photos` still open it, and `#hobbies` and `#drinks` do too.
+- Moved the Travel, Anime and Drinks cards out of About and into the top of Hobbies, then put the travel map and the photo deck below them under a "Travel" heading. The Travel card now jumps down to the map.
+- Updated the map and photo-deck script to start when the Hobbies tab opens. The drinks page now links back to Hobbies.
+- Checked the tabs, map pins, photo deck and cards on desktop and phone widths.
+
+**Commits**
+- Turn the Travel tab into a Hobbies tab
+- Link the drinks page back to Hobbies
+- Log the Hobbies tab
+
 <!--
 Template for new sessions:
 
