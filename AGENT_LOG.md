@@ -651,13 +651,17 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 
 **What the agent did**
 - Ran my Pipeline Console from start to finish on the sample test leads, in the Zoho API version, pointed at my local stand-in for the Zoho API so the team's real Zoho account was not touched. Took a screenshot of each of the five steps.
-- Rebuilt the middle of the JumpFly page around the console: how I built it, the manual and API versions, then one section per step (Adapter A intake with my rule-based ID change, manager review and the Zoho write, Adapter B, the calls with Lead Status and follow-up dates, Adapter C with Jie's outcome rules, the Zoho write and the re-run check). Each step names who wrote that piece. The page says the record IDs in those screenshots come from the stand-in, not from Zoho.
-- Found a bug in the console while doing this: when several Lead Status or date choices are saved at the same moment, `calls/call_choices.json` can be written twice at once and break. Reported it to me; the team repo was not changed.
+- Rebuilt the middle of the JumpFly page around the console: how I built it, the manual and API versions, then one section per step (Adapter A intake with my rule-based ID change, manager review and the Zoho write, Adapter B, the calls with Lead Status and follow-up dates, Adapter C with the team's outcome rules, the Zoho write and the re-run check). Each step names who wrote that piece. The page says the record IDs in those screenshots come from the stand-in, not from Zoho.
+- Found a bug in the console while doing this: when several Lead Status or date choices are saved at the same moment, `calls/call_choices.json` can be written twice at once and break. Reported it to me.
+- Fixed that bug on a new branch in the team repo, `aiqi/fix-call-choices-race`: the server now saves one at a time and writes a temp file before replacing the real one, and the page sends one save at a time with the latest choices. 200 saves at once broke the file with the old code and not with the new one. The branch is committed but not pushed.
+- Removed the Team row from the JumpFly page and replaced teammates' names with "teammate" or "the team's outcome rules". The page still says which parts teammates built.
 
 **Commits**
 - Show the whole integrated JumpFly pipeline step by step
 - Describe the JumpFly card by the integrated console
 - Log the integrated JumpFly page
+- Remove teammates' names from the JumpFly page
+- Log the console fix and the name removal
 
 <!--
 Template for new sessions:
