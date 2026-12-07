@@ -663,6 +663,22 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Remove teammates' names from the JumpFly page
 - Log the console fix and the name removal
 
+## Session 32: 2026-12-07, Python models on the BADM 557 page
+
+**What I asked for**
+- Add the k-means, A/B test and regression work from BADM 557 to the site.
+
+**What the agent did**
+- Found my final project files (the k-means and A/B test notebooks and the final slides). The logistic regression is inside the k-means notebook; the separate regression notebook was empty. Re-ran the clustering and the models to check every number on the slides before using it.
+- Added a "Testing the patterns in Python" section to the existing BADM 557 page: k-means (how K = 4 was chosen, the four segments and a scatter plot), the group significance tests, and the logistic regression with odds ratios, model comparison and the confusion matrix. Redrew the two k-means charts in the site's blues.
+- The page says the group tests compare existing groups and show associations, not a randomized A/B test, and that the churn model needs checking on future purchases.
+- Updated the hero, the takeaways (returners are valuable but more likely to churn), the credits and the home page card to include the Python work.
+
+**Commits**
+- Add k-means, group tests and churn regression to the BADM 557 page
+- Mention the Python work on the BADM 557 card
+- Log the BADM 557 Python section
+
 <!--
 Template for new sessions:
 
