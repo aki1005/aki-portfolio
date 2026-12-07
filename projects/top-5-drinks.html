@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Top 5 Drinks | Aki Wang</title>
+  <meta name="description" content="My five favorite drinks, ranked, with a recipe and an animated how-to for each: oolong iced milk, mojito, Long Island iced tea, apple gin fizz and whisky sour.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">Aki Wang</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project">
+    <section class="project-hero">
+      <div class="container narrow">
+        <a href="../index.html#about" class="back-link">← Back to About</a>
+        <p class="eyebrow">Outside of school · Drinks</p>
+        <h1>My Top 5 Drinks</h1>
+        <p class="lead">
+          My five favorite drinks, from number one down, and how to make each one at home.
+          Each glass mixes itself step by step, and the matching step lights up in the recipe.
+        </p>
+        <nav class="drink-jump" aria-label="Jump to a drink">
+          <a href="#oolong">1 · Oolong Iced Milk</a>
+          <a href="#mojito">2 · Mojito</a>
+          <a href="#longisland">3 · Long Island Iced Tea</a>
+          <a href="#applefizz">4 · Apple Gin Fizz</a>
+          <a href="#whiskysour">5 · Whisky Sour</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+
+        <article class="drink" id="oolong">
+          <div class="mix" data-drink="oolong" data-method="m-oolong" style="--mix-bg:linear-gradient(170deg,#f6ede2,#ead7c0)">
+            <p class="mix-chip" aria-live="polite"></p>
+            <button class="mix-play" type="button" aria-pressed="true">Pause</button>
+          </div>
+          <div>
+            <p class="drink-rank">#1</p>
+            <h2>Oolong Iced Milk</h2>
+            <p class="drink-sub">乌龙冰奶 · roasted tea, cold milk, a little brown sugar</p>
+            <ul class="drink-tags"><li>Highball glass</li><li>Alcohol-free</li><li>Built in the glass</li></ul>
+            <h3>Ingredients</h3>
+            <ul class="drink-ingredients">
+              <li>Roasted oolong tea, brewed strong and chilled <b>150 ml</b></li>
+              <li>Cold whole milk <b>100 ml</b></li>
+              <li>Brown sugar syrup (to taste) <b>15 ml</b></li>
+              <li>Ice <b>1 glass</b></li>
+            </ul>
+            <h3>Method</h3>
+            <ol class="drink-method" id="m-oolong">
+              <li>Brew 8 g of roasted oolong in 250 ml of hot water for 4 minutes (or cold-brew it overnight), then chill it.</li>
+              <li>Fill a tall glass with ice.</li>
+              <li>Add the brown sugar syrup.</li>
+              <li>Pour in the cold tea.</li>
+              <li>Slowly pour in the milk so it clouds through the tea, then stir until it turns caramel.</li>
+            </ol>
+            <p class="drink-tip">For a grown-up version, add 30 ml of whisky or dark rum before the milk.</p>
+          </div>
+        </article>
+
+        <article class="drink" id="mojito">
+          <div class="mix" data-drink="mojito" data-method="m-mojito" style="--mix-bg:linear-gradient(170deg,#eaf5e4,#d3ebcb)">
+            <p class="mix-chip" aria-live="polite"></p>
+            <button class="mix-play" type="button" aria-pressed="true">Pause</button>
+          </div>
+          <div>
+            <p class="drink-rank">#2</p>
+            <h2>Mojito</h2>
+            <p class="drink-sub">莫吉托 · mint, lime and rum, topped with soda</p>
+            <ul class="drink-tags"><li>Highball glass</li><li>White rum</li><li>Muddled</li></ul>
+            <h3>Ingredients</h3>
+            <ul class="drink-ingredients">
+              <li>White rum <b>50 ml</b></li>
+              <li>Fresh lime juice <b>25 ml</b></li>
+              <li>White sugar (or 15 ml simple syrup) <b>2 tsp</b></li>
+              <li>Fresh mint leaves <b>8–10</b></li>
+              <li>Soda water <b>to top</b></li>
+              <li>Crushed ice <b>1 glass</b></li>
+            </ul>
+            <h3>Method</h3>
+            <ol class="drink-method" id="m-mojito">
+              <li>Put the mint, sugar and lime juice in the glass.</li>
+              <li>Press gently with a muddler to release the mint oils. Don't shred the leaves, or it turns bitter.</li>
+              <li>Fill the glass with crushed ice.</li>
+              <li>Pour in the rum.</li>
+              <li>Top with soda water and stir up from the bottom.</li>
+              <li>Garnish with a mint sprig and a lime wheel.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="drink" id="longisland">
+          <div class="mix" data-drink="longisland" data-method="m-longisland" style="--mix-bg:linear-gradient(170deg,#f5ece3,#e6d2bf)">
+            <p class="mix-chip" aria-live="polite"></p>
+            <button class="mix-play" type="button" aria-pressed="true">Pause</button>
+          </div>
+          <div>
+            <p class="drink-rank">#3</p>
+            <h2>Long Island Iced Tea</h2>
+            <p class="drink-sub">长岛冰茶 · no tea at all, just five spirits and a splash of cola</p>
+            <ul class="drink-tags"><li>Highball glass</li><li>Five spirits</li><li>Strong</li></ul>
+            <h3>Ingredients</h3>
+            <ul class="drink-ingredients">
+              <li>Vodka <b>15 ml</b></li>
+              <li>Gin <b>15 ml</b></li>
+              <li>White rum <b>15 ml</b></li>
+              <li>Silver tequila <b>15 ml</b></li>
+              <li>Triple sec <b>15 ml</b></li>
+              <li>Fresh lemon juice <b>25 ml</b></li>
+              <li>Simple syrup <b>15 ml</b></li>
+              <li>Cola <b>to top</b></li>
+            </ul>
+            <h3>Method</h3>
+            <ol class="drink-method" id="m-longisland">
+              <li>Fill a tall glass with ice.</li>
+              <li>Add the five spirits.</li>
+              <li>Add the lemon juice and syrup.</li>
+              <li>Top with a splash of cola, just enough for the iced-tea color, and stir gently.</li>
+              <li>Garnish with a lemon wheel and a straw.</li>
+            </ol>
+            <p class="drink-tip">It tastes light, but it holds about 75 ml of spirits, so one is usually enough.</p>
+          </div>
+        </article>
+
+        <article class="drink" id="applefizz">
+          <div class="mix" data-drink="applefizz" data-method="m-applefizz" style="--mix-bg:linear-gradient(170deg,#f7f1dc,#ecdfb6)">
+            <p class="mix-chip" aria-live="polite"></p>
+            <button class="mix-play" type="button" aria-pressed="true">Pause</button>
+          </div>
+          <div>
+            <p class="drink-rank">#4</p>
+            <h2>Apple Gin Fizz</h2>
+            <p class="drink-sub">苹果金飞士 · gin, fresh apple and lemon, lifted with soda</p>
+            <ul class="drink-tags"><li>Highball glass</li><li>Gin</li><li>Shaken</li></ul>
+            <h3>Ingredients</h3>
+            <ul class="drink-ingredients">
+              <li>Gin <b>45 ml</b></li>
+              <li>Fresh apple juice <b>30 ml</b></li>
+              <li>Fresh lemon juice <b>20 ml</b></li>
+              <li>Simple syrup <b>10 ml</b></li>
+              <li>Soda water <b>to top</b></li>
+              <li>Apple, thinly sliced <b>for garnish</b></li>
+            </ul>
+            <h3>Method</h3>
+            <ol class="drink-method" id="m-applefizz">
+              <li>Fill a tall glass with ice.</li>
+              <li>Shake the gin, apple juice, lemon juice and syrup hard with ice for about 10 seconds.</li>
+              <li>Strain into the glass.</li>
+              <li>Top with soda water.</li>
+              <li>Garnish with thin apple slices.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="drink" id="whiskysour">
+          <div class="mix" data-drink="whiskysour" data-method="m-whiskysour" style="--mix-bg:linear-gradient(170deg,#f6ebdc,#e9d0ae)">
+            <p class="mix-chip" aria-live="polite"></p>
+            <button class="mix-play" type="button" aria-pressed="true">Pause</button>
+          </div>
+          <div>
+            <p class="drink-rank">#5</p>
+            <h2>Whisky Sour</h2>
+            <p class="drink-sub">威士忌酸 · bourbon, lemon and a silky egg-white foam</p>
+            <ul class="drink-tags"><li>Rocks glass</li><li>Bourbon</li><li>Shaken twice</li></ul>
+            <h3>Ingredients</h3>
+            <ul class="drink-ingredients">
+              <li>Bourbon <b>50 ml</b></li>
+              <li>Fresh lemon juice <b>25 ml</b></li>
+              <li>Simple syrup <b>20 ml</b></li>
+              <li>Egg white (optional, for foam) <b>1</b></li>
+              <li>Angostura bitters <b>3 dashes</b></li>
+            </ul>
+            <h3>Method</h3>
+            <ol class="drink-method" id="m-whiskysour">
+              <li>Fill a rocks glass with ice.</li>
+              <li>Shake the bourbon, lemon, syrup and egg white without ice for 15 seconds. This "dry shake" builds the foam.</li>
+              <li>Add ice to the shaker and shake again until cold.</li>
+              <li>Strain over the ice and let the foam settle on top.</li>
+              <li>Dot the foam with bitters and garnish with lemon and a cherry.</li>
+            </ol>
+          </div>
+        </article>
+
+        <p class="note">
+          Measurements are standard home-bar recipes; adjust the sugar to taste. Enjoy responsibly, and only if
+          you're of legal drinking age. Number one needs no alcohol at all.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Aki Wang</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/drinks.js"></script>
+</body>
+</html>
