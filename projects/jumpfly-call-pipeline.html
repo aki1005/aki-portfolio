@@ -40,8 +40,7 @@
         </p>
         <dl class="project-meta">
           <div><dt>Client</dt><dd>JumpFly, a US digital advertising agency (paid search and social ads)</dd></div>
-          <div><dt>Team</dt><dd>Five students: Jisu (lead), Prashil (Zoho CRM), Yanxi (Adapter A), Jie (outcome rules and dashboards), and me</dd></div>
-          <div><dt>My part</dt><dd>Adapter B and Adapter C; the whole integration (the Pipeline Console that runs Adapter A, the manager review, Adapter B, the calls, Adapter C, Jie's outcome rules and the Zoho API writes); the live demo; and the cost calculator</dd></div>
+          <div><dt>My part</dt><dd>Adapter B and Adapter C; the whole integration (the Pipeline Console that runs Adapter A, the manager review, Adapter B, the calls, Adapter C, the team's outcome rules and the Zoho API writes); the live demo; and the cost calculator</dd></div>
           <div><dt>Tech</dt><dd>Python (standard library), CSV interfaces, Zoho CRM sandbox and API, CallHippo, a local web console</dd></div>
           <div><dt>Status</dt><dd>Sandbox prototype, tested with test leads and teammates' phones (with their consent). Not a production integration.</dd></div>
         </dl>
@@ -83,12 +82,12 @@
           working pipeline.
         </p>
         <ol class="flow">
-          <li><span class="flow-step">A</span><div><h3>Lead intake and call scripts <span class="jf-owner">Yanxi</span></h3><p>Checks the client's lead file, assigns IDs, and drafts a call script for each lead.</p></div></li>
-          <li><span class="flow-step">✓</span><div><h3>Manager review in Zoho <span class="jf-owner">Prashil</span></h3><p>A manager approves or rejects each script, and each lead gets a Zoho record and a caller.</p></div></li>
+          <li><span class="flow-step">A</span><div><h3>Lead intake and call scripts <span class="jf-owner">Teammate</span></h3><p>Checks the client's lead file, assigns IDs, and drafts a call script for each lead.</p></div></li>
+          <li><span class="flow-step">✓</span><div><h3>Manager review in Zoho <span class="jf-owner">Teammate</span></h3><p>A manager approves or rejects each script, and each lead gets a Zoho record and a caller.</p></div></li>
           <li><span class="flow-step">B</span><div><h3>CRM → CallHippo <span class="jf-owner">Me</span></h3><p>Turns approved, eligible leads into CallHippo's upload format, and saves a crosswalk from phone number back to the Zoho lead.</p></div></li>
           <li><span class="flow-step">☎</span><div><h3>Calls in CallHippo <span class="jf-owner">Callers</span></h3><p>Callers dial the list, pick a disposition after each call, and export the call log.</p></div></li>
           <li><span class="flow-step">C</span><div><h3>CallHippo → CRM <span class="jf-owner">Me</span></h3><p>Matches each call to its lead, turns the disposition into a shared outcome, and writes files that update the existing Zoho lead.</p></div></li>
-          <li><span class="flow-step">→</span><div><h3>Next action <span class="jf-owner">Jie</span></h3><p>Outcome rules decide the follow-up: a task on the requested date, a hold, or removal from the call list.</p></div></li>
+          <li><span class="flow-step">→</span><div><h3>Next action <span class="jf-owner">Teammate</span></h3><p>Outcome rules decide the follow-up: a task on the requested date, a hold, or removal from the call list.</p></div></li>
         </ol>
       </div>
     </section>
@@ -107,7 +106,7 @@
           <a href="../assets/images/jumpfly/console-top.webp" target="_blank" rel="noopener">
             <img src="../assets/images/jumpfly/console-top.webp" alt="JumpFly Pipeline Console: five steps from leads to Zoho, with step 1 showing five valid sample leads and their draft scripts" loading="lazy" width="1600" height="625">
           </a>
-          <figcaption>The console. The five steps along the top run Adapter A, the manager review, Adapter B, the CallHippo calls, and Adapter C with Jie's outcome rules.</figcaption>
+          <figcaption>The console. The five steps along the top run Adapter A, the manager review, Adapter B, the CallHippo calls, and Adapter C with the team's outcome rules.</figcaption>
         </figure>
 
         <h3>How I built it</h3>
@@ -139,7 +138,7 @@
 
     <section class="project-section">
       <div class="container narrow">
-        <h2>Step 1 · Lead intake <span class="jf-owner">Adapter A by Yanxi</span></h2>
+        <h2>Step 1 · Lead intake <span class="jf-owner">Adapter A by a teammate</span></h2>
         <p>
           Upload a client lead file (CSV or Excel), or start with the sample. Adapter A checks each row,
           gives each lead a <code>JumpFly_Lead_ID</code>, and writes a draft call script. The page shows
@@ -160,7 +159,7 @@
 
     <section class="project-section">
       <div class="container narrow">
-        <h2>Step 2 · Manager review and Zoho <span class="jf-owner">Review flow by Prashil</span></h2>
+        <h2>Step 2 · Manager review and Zoho <span class="jf-owner">Review flow by a teammate</span></h2>
         <p>
           The manager reads each script and approves or rejects it, with a reason required for a
           rejection. The same table collects each lead's caller. Applying the review re-runs Adapter A with
@@ -235,7 +234,7 @@
         </p>
         <ul>
           <li><strong>Lead Status.</strong> In the API version the options are read from Zoho's own Lead Status list, such as Contacted, Contact in Future or Lost Lead.</li>
-          <li><strong>Next follow-up date.</strong> The page flags a missing date when the disposition or status means the lead should be called again (from Jie's rules), and flags dates in the past.</li>
+          <li><strong>Next follow-up date.</strong> The page flags a missing date when the disposition or status means the lead should be called again (from the team's outcome rules), and flags dates in the past.</li>
           <li><strong>Listen.</strong> Each call has a link to its recording in CallHippo.</li>
         </ul>
         <figure class="figure">
@@ -249,7 +248,7 @@
 
     <section class="project-section">
       <div class="container narrow">
-        <h2>Step 5 · Adapter C: from dialer back to CRM <span class="jf-owner">My adapter + Jie's rules</span></h2>
+        <h2>Step 5 · Adapter C: from dialer back to CRM <span class="jf-owner">My adapter + team rules</span></h2>
         <p>
           Adapter C reads the call log and prepares the update for Zoho. The hard part is being safe: a
           result must never go to the wrong lead, create a new lead, or be counted twice.
@@ -262,20 +261,20 @@
           <li><strong>Safe to re-run.</strong> Processed calls are stored by <code>Call_SID</code> between runs. Running the same export again adds nothing, and every call gets a line in an audit log.</li>
         </ul>
         <p>
-          In the console, the result shows next to Jie's outcome rules, so each outcome comes with its
+          In the console, the result shows next to the team's outcome rules, so each outcome comes with its
           business action: a follow-up task, removal from future call lists, or a hold for manual review.
         </p>
         <figure class="figure">
           <a href="../assets/images/jumpfly/console-step5-adapter-c.webp" target="_blank" rel="noopener">
             <img src="../assets/images/jumpfly/console-step5-adapter-c.webp" alt="Console step 5: 4 calls parsed, 3 lead updates, 1 sync error; tables of Zoho lead updates, lead status and follow-up updates, and the next business action for each outcome" loading="lazy" width="1600" height="1182">
           </a>
-          <figcaption>First run: 3 calls matched and 1 sent to sync errors. Each lead gets its call fields, the Lead Status and follow-up date from step 4, and a next action from Jie's rules.</figcaption>
+          <figcaption>First run: 3 calls matched and 1 sent to sync errors. Each lead gets its call fields, the Lead Status and follow-up date from step 4, and a next action from the team's outcome rules.</figcaption>
         </figure>
 
         <div class="table-wrap">
           <table>
             <caption class="table-note">The same run as a table (TEST DATA)</caption>
-            <thead><tr><th>Lead</th><th>CallHippo result</th><th>Disposition</th><th>Written to Zoho</th><th>Next action (Jie's rules)</th></tr></thead>
+            <thead><tr><th>Lead</th><th>CallHippo result</th><th>Disposition</th><th>Written to Zoho</th><th>Next action (outcome rules)</th></tr></thead>
             <tbody>
               <tr><td>JF-000001</td><td>Completed, 2:41</td><td>Follow up</td><td>FOLLOW_UP_REQUESTED, Contact in Future, follow up 11 Dec</td><td>Follow-up task on the requested date</td></tr>
               <tr><td>JF-000002</td><td>Completed, 1:05</td><td>Closed lost</td><td>NOT_INTERESTED, Lost Lead</td><td>Remove from future call lists</td></tr>
@@ -417,15 +416,15 @@
       <div class="container narrow">
         <h2>What I learned</h2>
         <ul>
-          <li><strong>Agree on IDs before writing code.</strong> Five people's files only fit together because the team fixed the ID fields and outcome values first.</li>
+          <li><strong>Agree on IDs before writing code.</strong> Everyone's files only fit together because the team fixed the ID fields and outcome values first.</li>
           <li><strong>Integration is its own job.</strong> Every adapter passed its own tests, but they still didn't fit together: a caller left blank on one side and required on the other, placeholder IDs, a roster that rejected real leads. These gaps only show up when the pieces are joined.</li>
           <li><strong>Refuse instead of guessing.</strong> Each time I was tempted to match by name or fill in a missing value, an errors file with a clear reason turned out to be more useful.</li>
           <li><strong>Test with the real export.</strong> I built Adapter C against a call log actually downloaded from CallHippo, not only the columns listed in its help pages.</li>
           <li><strong>Be honest in the demo.</strong> The free CallHippo plan has no parallel dialing, and the call import into Zoho's Calls module is still untested. The demo says so instead of hiding it.</li>
         </ul>
         <p class="note">
-          Team project. Adapter A and the call scripts are by Yanxi, the Zoho setup is by Prashil, and the
-          outcome rules and dashboards are by Jie. Jisu led the team. All leads and calls shown on this page
+          Team project. Adapter A and the call scripts, the Zoho setup, and the outcome rules and dashboards
+          were built by teammates. All leads and calls shown on this page
           are test data. Teammates' real phone numbers and the Zoho account details are not published.
         </p>
       </div>
