@@ -3468,3 +3468,133 @@ th.num {
 .work-card:hover .work-thumb img {
   scale: 1.04;
 }
+
+/* ===== Recommendation cards with little animated scenes (MapleStory) ===== */
+.recs-hint {
+  margin: -4px 0 16px;
+  color: var(--muted);
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+}
+
+.recs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rec {
+  padding: 18px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.rec:hover, .rec:focus-visible {
+  border-color: #b9c7f3;
+  box-shadow: 0 2px 4px rgba(40, 55, 150, 0.05), 0 14px 32px rgba(40, 55, 150, 0.1);
+}
+
+.rec h3 {
+  margin: 10px 0 6px;
+  font-size: 1.02rem;
+}
+
+.rec p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+}
+
+.rec-art {
+  display: block;
+  width: 100%;
+  height: 150px;
+  padding: 10px 0 4px;
+  border-radius: 12px;
+  background: linear-gradient(170deg, #f2f5fe, #e7ecfb);
+  overflow: visible;
+}
+
+.rec-art * { transform-box: fill-box; }
+.rec-art text { font: 600 7px var(--font-sans); text-anchor: middle; }
+
+/* 1. Major versions: routine bars shrink, version spikes grow */
+.ra-base { stroke: #b6c1dd; stroke-width: 1.5; }
+.ra-small { fill: #a9cbf5; transform-origin: bottom; transform: scaleY(0.45); opacity: 0.6; }
+.ra-big { fill: #2a78d6; transform-origin: bottom; }
+.ra-tag rect { fill: #0d3b78; }
+.ra-tag text { fill: #fff; }
+.rec.play .ra-small { animation: ra-shrink 1s cubic-bezier(0.4, 0, 0.2, 1) both; animation-delay: calc(var(--i) * 0.06s); }
+.rec.play .ra-big { animation: ra-grow 1.1s cubic-bezier(0.3, 1.3, 0.5, 1) both; animation-delay: 0.45s; }
+.rec.play .ra-tag { animation: ra-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both; animation-delay: 1.3s; transform-origin: center; }
+@keyframes ra-shrink { from { transform: scaleY(1); opacity: 1; } }
+@keyframes ra-grow { from { transform: scaleY(0.3); } }
+@keyframes ra-pop { from { transform: scale(0); opacity: 0; } }
+
+/* 2. Spending tiers: tiers stack up, light spenders climb, the whale tier gets a crown */
+.ra-tier.t3 { fill: #d6e6fb; }
+.ra-tier.t2 { fill: #6aa5ec; }
+.ra-tier.t1 { fill: #0d3b78; }
+.ra-crown path { fill: #f3c33c; }
+.ra-up { fill: #2a78d6; stroke: #fff; stroke-width: 1.2; transform: translateY(-26px); }
+.ra-label { fill: #5b6475; font-weight: 500 !important; }
+.rec.play .ra-tier { animation: ra-rise 0.6s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+.rec.play .ra-tier.t2 { animation-delay: 0.15s; }
+.rec.play .ra-tier.t1 { animation-delay: 0.3s; }
+.rec.play .ra-up { animation: ra-climb 1.2s cubic-bezier(0.4, 0, 0.2, 1) both; animation-delay: calc(0.8s + var(--i) * 0.15s); }
+.rec.play .ra-crown { animation: ra-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both; animation-delay: 1.9s; transform-origin: bottom; }
+@keyframes ra-rise { from { transform: translateY(14px); opacity: 0; } }
+@keyframes ra-climb { 0% { transform: translateY(0); } 60% { transform: translateY(-30px); } 100% { transform: translateY(-26px); } }
+
+/* 3. Funnel: good players drop into the cup, low-quality ones bounce out */
+.ra-funnel { fill: #eaf1fd; stroke: #6aa5ec; stroke-width: 2; stroke-linejoin: round; }
+.ra-drop { opacity: 0; }
+.ra-drop.good { fill: #2a78d6; }
+.ra-drop.bad { fill: #b6bccb; }
+.ra-cup rect { fill: #0d3b78; }
+.ra-cup text { fill: #fff; }
+.rec.play .ra-drop.good { animation: ra-in 1.1s cubic-bezier(0.5, 0, 0.6, 1) both; animation-delay: calc(var(--i) * 0.28s); }
+.rec.play .ra-drop.bad { animation: ra-out 1.1s ease-in both; animation-delay: calc(var(--i) * 0.28s); }
+.rec.play .ra-cup { animation: ra-bump 0.35s ease-out 3; animation-delay: 1s; transform-origin: center; }
+@keyframes ra-in {
+  0% { transform: translate(0, 0); opacity: 1; }
+  45% { transform: translate(calc(var(--tx) * 0.6), 40px); opacity: 1; }
+  85% { transform: translate(var(--tx), 76px); opacity: 1; }
+  100% { transform: translate(var(--tx), 78px); opacity: 0; }
+}
+@keyframes ra-out {
+  0% { transform: translate(0, 0); opacity: 1; }
+  40% { transform: translate(0, 16px); opacity: 1; }
+  100% { transform: translate(var(--dx), 4px); opacity: 0; }
+}
+@keyframes ra-bump { 50% { transform: scale(1.08); } }
+
+/* 4. IP collaboration: two circles meet, spark, and new players join */
+.ra-ring { stroke-width: 2; }
+.ra-ring.game { fill: rgba(42, 120, 214, 0.22); stroke: #2a78d6; }
+.ra-ring.ip { fill: rgba(233, 115, 154, 0.22); stroke: #e9739a; }
+.ra-ring-t { fill: #0d3b78; font-size: 8px !important; }
+.ra-ring-t.ip-t { fill: #b23d66; }
+.ra-spark { transform-origin: center; }
+.ra-spark path { fill: #f3c33c; }
+.ra-new { fill: #f08a3c; stroke: #fff; stroke-width: 1; transform: translateX(-46px); opacity: 0.9; }
+.rec.play .ra-ring.game, .rec.play .ra-ring-t:not(.ip-t) { animation: ra-left 1s cubic-bezier(0.3, 1.2, 0.5, 1) both; }
+.rec.play .ra-ring.ip, .rec.play .ra-ring-t.ip-t { animation: ra-right 1s cubic-bezier(0.3, 1.2, 0.5, 1) both; }
+.rec.play .ra-spark { animation: ra-spark 0.9s ease-out both; animation-delay: 0.9s; }
+.rec.play .ra-new { animation: ra-join 1s cubic-bezier(0.4, 0, 0.2, 1) both; animation-delay: calc(1.4s + var(--i) * 0.15s); }
+@keyframes ra-left { from { transform: translateX(-22px); } }
+@keyframes ra-right { from { transform: translateX(22px); } }
+@keyframes ra-spark { 0% { transform: scale(0) rotate(0); opacity: 0; } 60% { transform: scale(1.3) rotate(90deg); opacity: 1; } 100% { transform: scale(1) rotate(90deg); } }
+@keyframes ra-join { from { transform: translateX(0); opacity: 0; } }
+
+@media (max-width: 640px) {
+  .recs { grid-template-columns: 1fr; }
+}
