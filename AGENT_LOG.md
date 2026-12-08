@@ -713,6 +713,25 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Link the drinks page back to Hobbies
 - Log the Hobbies tab
 
+## Session 35: 2026-12-08, Motion inspired by Video Studio
+
+**What I asked for**
+- Add some animation to the site, in the style of getdesign.md/video-studio.
+
+**What the agent did**
+- Looked at the Video Studio page. It sells paid video templates, so nothing was copied from it; the agent took the ideas only (kinetic type, counting numbers, floating cards with depth) and wrote its own animations.
+- Added `assets/js/motion.js`, loaded on every page:
+  - Headlines blur and rise in word by word, followed by the eyebrow, intro and details.
+  - Sections, cards, figures and steps float up out of a soft blur as they scroll into view, a few at a time.
+  - Stat numbers (for example ¥1.44B, 4,297, 77%) count up from zero when they appear.
+  - Work cards tilt toward the mouse with a soft light following it, and thumbnails zoom slightly on hover. This only turns on where there is a mouse.
+- All of it is off for visitors who turn off animation in their system settings, and no content is hidden if the script doesn't run.
+- Checked the home page, a project page and the work tabs on desktop and phone widths: nothing stays hidden, the numbers land on the right values, and nothing overflows.
+
+**Commits**
+- Add kinetic headlines, scroll reveals, counting numbers and tilting cards
+- Log the motion layer
+
 <!--
 Template for new sessions:
 
