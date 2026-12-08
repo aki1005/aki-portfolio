@@ -728,9 +728,12 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - All of it is off for visitors who turn off animation in their system settings, and no content is hidden if the script doesn't run.
 - Checked the home page, a project page and the work tabs on desktop and phone widths: nothing stays hidden, the numbers land on the right values, and nothing overflows.
 
+- Asked to drop the animation on the JumpFly page because it was too much on such a long, dense page. The motion script is no longer loaded there, so it shows as before; every other page keeps it.
+
 **Commits**
 - Add kinetic headlines, scroll reveals, counting numbers and tilting cards
 - Log the motion layer
+- Turn off the motion layer on the JumpFly page
 
 <!--
 Template for new sessions:
