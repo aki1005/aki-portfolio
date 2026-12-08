@@ -735,6 +735,20 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Log the motion layer
 - Turn off the motion layer on the JumpFly page
 
+## Session 36: 2026-12-08, Checking the MapleStory figures
+
+**What I asked for**
+- Check that every number on the MapleStory page matches my slides.
+
+**What the agent did**
+- Pulled every table and chart value out of my original deck and compared them with every number on the page: the player profile (gender, age and city tables, including totals and percentages), the 23 months of gross bookings, MAU and paying rate, the paying-user tiers, the full P&L, controllable costs, the marketing mix, the ad platforms, the iOS/Android ROI, and the 2025 anniversary campaign. Values the deck file doesn't store (MAU, platform retention and ROI, the direction of the creator-post change) were read from the slide images instead.
+- Everything matched except one sentence: the page said MAU fell to about 300,000 by March 2024, following the slide's wording, but the slide's own chart shows 390,000 in March and about 300,000 from April. Changed it to "about 390,000 by March 2024, then settled around 300,000".
+- Noted two places where the slide wording rounds differently from its own chart data (whales are "2%" with "nearly 60%" of bookings in the title, 1.5% and 57% in the data; the "1.8%" label on the tier chart, where the data shows +1.3 points). The page uses the chart data, so it was left as is.
+
+**Commits**
+- Match the March 2024 MAU to the slide chart
+- Log the MapleStory figure check
+
 <!--
 Template for new sessions:
 
