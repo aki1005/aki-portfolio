@@ -745,9 +745,12 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Everything matched except one sentence: the page said MAU fell to about 300,000 by March 2024, following the slide's wording, but the slide's own chart shows 390,000 in March and about 300,000 from April. Changed it to "about 390,000 by March 2024, then settled around 300,000".
 - Noted two places where the slide wording rounds differently from its own chart data (whales are "2%" with "nearly 60%" of bookings in the title, 1.5% and 57% in the data; the "1.8%" label on the tier chart, where the data shows +1.3 points). The page uses the chart data, so it was left as is.
 
+- Asked to remove the profit-and-loss table from finding 3. The table is gone; the bullet points with the key figures (13% and 27% margins, the 15% controllable cost ratio) and the controllable-cost chart stay.
+
 **Commits**
 - Match the March 2024 MAU to the slide chart
 - Log the MapleStory figure check
+- Remove the P&L table from the MapleStory page
 
 <!--
 Template for new sessions:
