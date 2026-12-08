@@ -754,6 +754,24 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Remove the P&L table from the MapleStory page
 - Remove the English data tables from the MapleStory page
 
+## Session 37: 2026-12-08, Animated recommendation cards
+
+**What I asked for**
+- Add interactive animated pictures that match the text in the MapleStory Recommendations.
+
+**What the agent did**
+- Turned the four recommendations into cards, each with a small animated scene drawn in SVG and CSS that acts out its text:
+  - Major versions: routine-update bars shrink while two version bars (v2.0, v3.0) grow and get a tag.
+  - Spending tiers: the tier pyramid stacks up, light-spender dots climb into the mid tier, and the whale tier gets a crown.
+  - Acquisition quality: players drop into a funnel; good ones reach the "quality" cup and low-quality ones bounce out.
+  - IP collaborations: a Game circle and an IP circle slide together, a spark appears where they overlap, and new players join.
+- Each scene plays once when it scrolls into view and replays on hover, tap or keyboard focus (`assets/js/recs.js`). For visitors who turn animation off, the finished picture shows with no motion.
+- Checked it on desktop and phone widths.
+
+**Commits**
+- Add animated scenes to the MapleStory recommendations
+- Log the animated recommendation cards
+
 <!--
 Template for new sessions:
 
