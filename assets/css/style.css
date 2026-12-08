@@ -3391,3 +3391,80 @@ th.num {
   margin: 4px 0 0;
   color: var(--ink-soft);
 }
+
+/* ===== Motion layer (assets/js/motion.js) ===== */
+/* Kinetic headlines: words blur and rise in one after another */
+.motion .kinetic .kw {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(12px);
+  translate: 0 0.45em;
+  animation: kw-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(var(--w) * 0.07s + 0.1s);
+}
+
+@keyframes kw-in {
+  to { opacity: 1; filter: blur(0); translate: 0 0; }
+}
+
+.motion .k-after {
+  opacity: 0;
+  translate: 0 12px;
+  animation: k-after 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes k-after {
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Scroll reveal */
+.motion .rv {
+  opacity: 0;
+  translate: 0 28px;
+  filter: blur(6px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.8s;
+  transition-delay: var(--rv, 0s);
+}
+
+.motion .rv.is-in {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+}
+
+/* Counting numbers keep their width while they count */
+.stat-num[data-final] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tilting work cards with a light that follows the pointer */
+.work-card.tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out, box-shadow 0.25s;
+  will-change: transform;
+}
+
+.work-card.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.35), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.work-card.tilt:hover::after {
+  opacity: 1;
+}
+
+.work-card .work-thumb img {
+  transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.work-card:hover .work-thumb img {
+  scale: 1.04;
+}
