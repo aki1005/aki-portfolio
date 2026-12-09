@@ -3880,30 +3880,57 @@ th.num {
   color: var(--ink);
 }
 .pol-cap span { display: block; margin-top: 2px; font-size: .8rem; color: var(--ink-soft); letter-spacing: .06em; }
-/* Hover / tap note under a merch photo */
+/* Hover / tap note on a merch photo: a little white tag with twinkling stars */
 .pol-note {
   position: absolute;
   z-index: 4;
   left: 50%;
-  bottom: 30px;
+  bottom: 28px;
   width: max-content;
   max-width: 150px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: var(--ink);
-  color: #fff;
-  font-size: .78rem;
-  line-height: 1.35;
+  padding: 7px 13px 8px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #f1e6d4;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: .98rem;
+  line-height: 1.15;
   text-align: center;
   pointer-events: none;
   opacity: 0;
-  translate: -50% 4px;
-  box-shadow: 0 4px 12px rgba(29, 36, 51, .25);
-  transition: opacity .2s ease, translate .2s ease;
+  translate: -50% 6px;
+  scale: .92;
+  box-shadow: 0 6px 18px rgba(29, 36, 51, .16), 0 0 0 4px rgba(255, 255, 255, .35);
+  transition: opacity .25s ease, translate .35s cubic-bezier(.3, 1.6, .5, 1), scale .35s cubic-bezier(.3, 1.6, .5, 1);
 }
+.pol-note::before,
+.pol-note::after {              /* two small sparkles */
+  content: "\2726";
+  position: absolute;
+  font-style: normal;
+  line-height: 1;
+  color: #f0b44c;
+  text-shadow: 0 0 6px rgba(240, 180, 76, .6);
+  opacity: 0;
+}
+.pol-note::before { top: -13px; left: -8px; font-size: 1.25rem; }
+.pol-note::after { content: "\2726  \2727"; white-space: pre; bottom: -11px; right: -10px; font-size: .9rem; color: #e98fa8; text-shadow: 0 0 6px rgba(233, 143, 168, .6); }
 .pol:hover .pol-note,
 .pol:focus-visible .pol-note,
-.pol:focus .pol-note { opacity: 1; translate: -50% 0; }
+.pol:focus .pol-note { opacity: 1; translate: -50% 0; scale: 1; }
+.pol:hover .pol-note::before,
+.pol:focus .pol-note::before { animation: pol-twinkle 1.6s ease-in-out .1s infinite; }
+.pol:hover .pol-note::after,
+.pol:focus .pol-note::after { animation: pol-twinkle 1.6s ease-in-out .6s infinite; }
+@keyframes pol-twinkle {
+  0%, 100% { opacity: .25; scale: .6; rotate: 0deg; }
+  50% { opacity: 1; scale: 1.15; rotate: 25deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pol .pol-note::before, .pol .pol-note::after { animation: none !important; opacity: 1; }
+}
 .pol[tabindex] { cursor: pointer; outline: none; }
 .pol:focus-visible figure { box-shadow: 0 0 0 3px var(--accent), 0 8px 18px rgba(29, 36, 51, .12); }
 .pol:focus figure { rotate: calc(var(--r) * -1); scale: 1.06; }
