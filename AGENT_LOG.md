@@ -803,6 +803,21 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Give the iRhythm card a designed cover
 - Log the iRhythm cover
 
+## Session 40: 2026-12-08, iRhythm timeline
+
+**What I asked for**
+- Delete the "What I learned" section from the iRhythm page and add an interactive timeline in orange and blue.
+
+**What the agent did**
+- Removed "What I learned"; kept the team credit and source list under a short "Sources" heading.
+- Added a "Timeline, 2016–2026" section after the key finding. It has two lanes: blue for how the AI wording in the 10-K risk factors changed (FY2016 to FY2025), orange for the five regulatory and market events (A, B, C, C2, D). Picking a point (click, hover, focus or arrow keys, or the ← → buttons) shows its details below, and the market events show their 3-day abnormal returns as bars plus the day-0 volume. It opens on event C, the clean case. Every fact comes from the existing tables on the page; the points are evenly spaced in time order, not to scale. Without JavaScript it falls back to a plain list.
+- Checked desktop and phone widths: no overlapping points (on phones the middle of three adjacent events steps down), no sideways scrolling, no console errors.
+
+**Commits**
+- Add an interactive two-lane timeline component
+- Add the timeline to the iRhythm page and drop What I learned
+- Log the iRhythm timeline
+
 <!--
 Template for new sessions:
 
