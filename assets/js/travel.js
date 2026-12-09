@@ -670,8 +670,9 @@
       });
     }
 
-    // Don't zoom out or pan past the edge of the world map
-    map.setMaxBounds([[-75, -200], [82, 200]]);
+    // Don't zoom out or pan far past the edge of the world map, but leave room east and west
+    // so a photo card on Hawaii or New Zealand can pan fully into view
+    map.setMaxBounds([[-75, -250], [82, 250]]);
     map.options.maxBoundsViscosity = 1;
     map.setMinZoom(Math.ceil(Math.log2(mapEl.clientHeight / 256) * 4) / 4);
     map.fitBounds(boundsFor("all"), { padding: [56, 56] });
