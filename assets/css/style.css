@@ -3991,5 +3991,12 @@ th.num {
 }
 .fav-banner + .fav-grid { margin-top: 16px; }
 @media (max-width: 560px) { .fav-banner + .fav-grid { margin-top: 10px; } }
-/* At most five merch photos per string, so rows stay balanced */
-.gin-merch .pol-row { max-width: 660px; margin-left: auto; margin-right: auto; }
+/* Four merch photos per string, so eight photos hang as two even rows */
+.gin-merch .pol-row { max-width: 530px; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) {
+  .gin-merch .pol-row { gap: 16px 10px; }
+  .gin-merch .pol { width: calc((100% - 30px) / 4); max-width: 80px; }
+  .gin-merch .pol figure { padding: 5px 5px 14px; }
+  .gin-merch .pol::after { left: -5px; right: -5px; }
+  .gin-merch .pol-note { font-size: .85rem; max-width: 130px; }
+}
