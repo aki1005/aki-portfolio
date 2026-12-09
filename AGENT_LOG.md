@@ -772,6 +772,23 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Add animated scenes to the MapleStory recommendations
 - Log the animated recommendation cards
 
+## Session 38: 2026-12-08, Sixth work item (iRhythm AI governance)
+
+**What I asked for**
+- Add a new work item from my BDI 513 Data Storytelling presentation about AI governance at a company, built mainly with Wolfram.
+
+**What the agent did**
+- Read the deck (13 slides, including the speaker notes with sources and method details) and pulled out every table and chart. The chart images had transparent backgrounds that hid their labels, so it put them on white and cropped them before using them.
+- Spot-checked the numbers between slides, notes and charts (for example 39 AI mentions in 29,575 words = 13.19 per 10,000; the −7.96 and −8.96 gaps shown as −8.0 and −9.0) and found them consistent.
+- Built `projects/irhythm-ai-governance.html`: the key finding and four headline numbers, the event-study method done in Wolfram, the table of five disclosure events, the 2022–2026 stock chart, a close look at the FDA warning letter (prices, abnormal returns, volume), the Dexcom comparison, how the AI risk wording changed from FY2016 to FY2025 with the TextWords count, the table of who oversees AI, the event D backup, and what I learned. The page says what the event study can and cannot show (timing, not cause) as the deck does.
+- Credited it as a team project (Team Garfield) and listed the sources. My own role is not stated yet; I need to say what I did.
+- Added it to the Data & Analytics tab and checked it on desktop and phone widths.
+
+**Commits**
+- Add the iRhythm AI governance project page
+- Add the iRhythm project to the Data & Analytics tab
+- Log the iRhythm project page
+
 <!--
 Template for new sessions:
 
