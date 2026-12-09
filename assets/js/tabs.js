@@ -108,6 +108,16 @@
 
   // Arriving with a hash, e.g. from a project page's "All work" link
   const initial = routes[location.hash.slice(1)];
+  // A hash that points inside a tab panel (e.g. #hobby-anime): open that tab, then jump to it
+  const inner = !initial && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  const innerPanel = inner && inner.closest(".tab-panel");
+  if (innerPanel) {
+    const tab = document.querySelector('[aria-controls="' + innerPanel.id + '"]');
+    if (tab) activate(tab.dataset.tab, { instant: true });
+    requestAnimationFrame(function () {
+      inner.scrollIntoView({ block: "start" });
+    });
+  }
   if (initial) {
     activate(initial, { instant: true });
     // Wait a frame so layout is ready before scrolling
