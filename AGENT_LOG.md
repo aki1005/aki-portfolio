@@ -911,6 +911,19 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Add the banner above the characters and the new merch polaroids
 - Log the new Gintama photos
 
+## Session 47: 2026-12-09, Two rows of merch
+
+**What I asked for**
+- Remove the "Some of my favorite merch" photo and keep the merch to two rows.
+
+**What the agent did**
+- Removed that photo and its image file. The eight remaining photos hang as two rows of four, on desktop and on phones (smaller polaroids on phones so four fit across).
+- Checked desktop and phone widths: two rows, notes stay on screen, no sideways scrolling.
+
+**Commits**
+- Drop the favorite-merch photo and hang the rest as two rows of four
+- Log the two rows of merch
+
 <!--
 Template for new sessions:
 
