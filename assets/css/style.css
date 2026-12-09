@@ -3598,3 +3598,30 @@ th.num {
 @media (max-width: 640px) {
   .recs { grid-template-columns: 1fr; }
 }
+
+/* iRhythm page */
+.pull-quote {
+  margin: 4px 0 20px;
+  padding: 18px 22px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1.35;
+}
+
+.figure-pair.even {
+  grid-template-columns: 1fr 1fr;
+  margin: 24px 0;
+}
+
+.figure-narrow img {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+@media (max-width: 700px) {
+  .figure-pair.even { grid-template-columns: 1fr; }
+}

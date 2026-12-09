@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iRhythm Under Regulatory Scrutiny | Aki Wang</title>
+  <meta name="description" content="A data-storytelling study of iRhythm, a heart-monitoring company that uses AI: how the stock reacted to FDA and DOJ disclosures, how its AI risk disclosures changed, and what public records show about who oversees its AI. Built with Wolfram.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">Aki Wang</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project">
+    <section class="project-hero">
+      <div class="container narrow">
+        <a href="../index.html#work" class="back-link">← All work</a>
+        <p class="eyebrow">Data Storytelling · AI Governance · Wolfram</p>
+        <h1>iRhythm Under Regulatory Scrutiny</h1>
+        <p class="lead">
+          iRhythm sells Zio, a wearable heart monitor whose recordings are read by software and then
+          reviewed by clinicians. In 2023 the FDA warned the company about how it marketed one of these
+          devices. Our team asked three questions: how did the stock react when the news became public,
+          how did the company's AI risk disclosures change, and what do public records show about who
+          oversees its AI?
+        </p>
+        <dl class="project-meta">
+          <div><dt>Course</dt><dd>BDI 513 Data Storytelling, UIUC (Track A: AI exposure and AI policy)</dd></div>
+          <div><dt>Team</dt><dd>Team project (Team Garfield)</dd></div>
+          <div><dt>Tools</dt><dd>Wolfram Language: FinancialData for prices, the course event-study helpers, and TextWords for word counts</dd></div>
+          <div><dt>Sources</dt><dd>SEC EDGAR filings, FDA warning letters and Form 483s, iRhythm proxy statement, daily and weekly stock prices</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Key finding</h2>
+        <p class="pull-quote">
+          iRhythm's AI risk disclosures became more detailed over time, but public evidence is still not
+          enough to show that effective AI controls are working in practice.
+        </p>
+        <p>
+          The FDA's warning letter (May 25, 2023) found a gap between what the Zio AT monitor was cleared
+          for and how it was marketed. It was cleared for patients who are <em>not</em> in critical care, yet
+          the company's website described it for "high-risk" patients with "near real-time" reporting.
+          The FDA based this on the company's own website, which it reviewed on February 28, 2023.
+        </p>
+        <div class="stat-grid">
+          <div class="stat"><span class="stat-num">−8.0 pp</span><span class="stat-label">IRTC vs. the market in the 3 days around the warning-letter 8-K</span></div>
+          <div class="stat"><span class="stat-num">0 of 7</span><span class="stat-label">annual reports (FY2019–2025) that link an AI failure to a specific patient harm</span></div>
+          <div class="stat"><span class="stat-num">10%</span><span class="stat-label">weight of FDA remediation in the company-performance part of the FY2025 executive bonus</span></div>
+          <div class="stat"><span class="stat-num">5.6×</span><span class="stat-label">normal trading volume on the day the FDA posted the full letter</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>How we measured the market reaction</h2>
+        <p>
+          We used an event study, done in Wolfram. For each piece of news, <strong>day 0</strong> is the first
+          trading day after the filing (every filing came out after 4 pm Eastern). The
+          <strong>abnormal return</strong> is how much iRhythm's stock (IRTC) moved beyond the market, added up
+          over the three days from day −1 to day +1. We measured it two ways and report both:
+        </p>
+        <ul>
+          <li><strong>Vs. the market:</strong> IRTC's daily return minus the S&amp;P 500 ETF (SPY) on the same day.</li>
+          <li><strong>Market model:</strong> IRTC minus what its usual sensitivity to the market predicts, fitted on days −210 to −11 before the event.</li>
+          <li><strong>Volume:</strong> day-0 trading volume divided by a normal (median) day.</li>
+        </ul>
+        <p>Prices came from Wolfram FinancialData and filing times from SEC EDGAR.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption class="table-note">What became public, and how the stock reacted</caption>
+            <thead><tr><th></th><th>Day 0</th><th>What became public</th><th>Filing</th><th class="num">3-day, vs. market</th><th class="num">3-day, market model</th><th class="num">Day-0 volume</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td>Nov 2, 2022</td><td>Guidance cut (Zio AT); earnings news, not regulatory</td><td>Earnings release</td><td class="num">−12.6%</td><td class="num">−10.7%</td><td class="num">4.8×</td></tr>
+              <tr><td>B</td><td>May 5, 2023</td><td>DOJ subpoena</td><td>10-Q, same evening as earnings</td><td class="num">−5.1%</td><td class="num">−5.8%</td><td class="num">2.3×</td></tr>
+              <tr><td>C</td><td>May 31, 2023</td><td>FDA warning letter</td><td>8-K, no other news</td><td class="num">−8.0%</td><td class="num">−7.9%</td><td class="num">2.1×</td></tr>
+              <tr><td>C2</td><td>Jun 6, 2023</td><td>FDA posts the full letter</td><td>FDA website; board 8-K the same day</td><td class="num">−3.2%</td><td class="num">−3.0%</td><td class="num">5.6×</td></tr>
+              <tr><td>D</td><td>Aug 2, 2024</td><td>New FDA Form 483s (inspection findings)</td><td>10-Q, same evening as earnings</td><td class="num">−12.7%</td><td class="num">−10.1%</td><td class="num">3.7×</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Each regulatory disclosure (B, C, D) put IRTC 5 to 13 points below the market</strong> over three days.</li>
+          <li><strong>But size alone doesn't prove regulatory news mattered more.</strong> Event A, an earnings guidance cut with no regulatory news, moved the stock just as much.</li>
+          <li><strong>Only C is a clean case.</strong> B and D came out the same evening as earnings, so they mix two pieces of news.</li>
+        </ul>
+
+        <figure class="figure">
+          <a href="../assets/images/irhythm/irtc-vs-sp500.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/irhythm/irtc-vs-sp500.webp" alt="Weekly closes of iRhythm and the S&amp;P 500 from 2022 to 2026, indexed to 100 in January 2022, with dashed lines at events A, B, C and D where IRTC falls more than the index" loading="lazy" width="1600" height="798">
+          </a>
+          <figcaption>IRTC (navy) against the S&amp;P 500 (orange), weekly closes indexed to January 2022. At each event line IRTC falls much more than the index. Over the whole period IRTC ends about 20% above January 2022, the S&amp;P 500 about 60%. Source: Yahoo Finance, S&amp;P 500 cross-checked with FRED.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Zooming in on the FDA warning letter</h2>
+        <p>
+          iRhythm filed the 8-K about the warning letter on May 30, 2023, after the close. No other iRhythm
+          news came out in the next few days, which makes this the cleanest of the events.
+        </p>
+        <figure class="figure">
+          <a href="../assets/images/irhythm/event-c-prices.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/irhythm/event-c-prices.webp" alt="Daily closes from May 16 to June 9, 2023, indexed to May 30: after the 8-K, IRTC falls to 86.8 by June 2 while the S&amp;P 500 rises to 101.8" loading="lazy" width="1545" height="982">
+          </a>
+          <figcaption>Over the next three trading days IRTC fell 13.2% while the S&amp;P 500 rose 1.8%. Source: Yahoo Finance daily closes; IRTC cross-checked with Stooq, S&amp;P 500 with FRED.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Raw, IRTC fell 13%; relative to the market that is −15.6%</strong> over days 0 to +2.</li>
+          <li><strong>Our standard window (−1, +1) shows about −8%</strong> with both methods (−7.96 vs. the market, −7.86 with the market model), because May 30, the day before the news, was up 2%. We report both instead of picking the bigger number.</li>
+          <li>The result is consistent with the market pricing in governance risk. It shows timing, not cause.</li>
+        </ul>
+
+        <figure class="figure figure-narrow">
+          <a href="../assets/images/irhythm/event-c-abnormal.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/irhythm/event-c-abnormal.webp" alt="Three-day abnormal returns around event C for seven windows; the largest are −7.2 for May 24–26, −8.0 for May 30–Jun 1 and −8.3 for Jun 2–6" loading="lazy" width="875" height="502">
+          </a>
+          <figcaption>Three-day abnormal returns around event C, both methods.</figcaption>
+        </figure>
+        <figure class="figure figure-narrow">
+          <a href="../assets/images/irhythm/event-c-volume.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/irhythm/event-c-volume.webp" alt="Daily volume relative to a normal day from day −10 to +10; volume is about 2 to 3 times normal on days 0 to +2 and peaks at 5.6 on day +4, June 6" loading="lazy" width="842" height="511">
+          </a>
+          <figcaption>Daily volume (1 = a normal day). The peak, 5.6×, is June 6.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>The market took three days to price the letter:</strong> −5.5%, −4.4% and −5.7% vs. the market on days 0 to +2, on 2 to 3 times normal volume.</li>
+          <li><strong>When the FDA posted the full letter on June 6</strong>, the three-day move was −3.2% (−3.0% market model), less than half of the 8-K, but on the busiest day of the period. The FDA gave no posting time, so we also tried June 7 as day 0: −4.1%, the same conclusion.</li>
+          <li><strong>May 24–26, before any public news,</strong> IRTC was already −7.2% vs. the market, on normal or below-normal volume. We could not verify a cause, so we don't read it as leakage.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>A peer comparison: Dexcom</h2>
+        <p>
+          Dexcom makes the G7 glucose monitor. Like Zio AT, it uses algorithms and has FDA 510(k) clearance,
+          and Dexcom also received an FDA warning letter (8-K filed March 7, 2025; full letter published
+          March 25). We measured both companies the same way, against SPY over days −1 to +1.
+        </p>
+        <figure class="figure figure-narrow">
+          <a href="../assets/images/irhythm/dexcom-compare.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/irhythm/dexcom-compare.webp" alt="Three-day excess return vs. SPY: initial 8-K, iRhythm −8.0 and Dexcom −9.0; full FDA letter, iRhythm −3.2 and Dexcom −3.1" loading="lazy" width="1023" height="459">
+          </a>
+          <figcaption>Three-day excess return vs. SPY, in percentage points.</figcaption>
+        </figure>
+        <p>
+          Both lagged the market by 8 to 9 points around the 8-K and by about 3 around the full letter. One
+          peer shows a similar pattern; it is not a statistical test.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>How the AI risk disclosures changed</h2>
+        <p>
+          We read the Risk Factors section (Item 1A) of every iRhythm annual report from FY2016 to FY2025.
+          A passage counted only if it used explicit AI wording, described a risk or obligation, and tied it
+          directly to the company's own use of AI.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption class="table-note">Selected wording from iRhythm's Form 10-K, Item 1A</caption>
+            <thead><tr><th>Fiscal year</th><th>Selected wording</th><th>What changed</th></tr></thead>
+            <tbody>
+              <tr><td>2016–2017</td><td>"machine-learned backend data analytics engine"</td><td>Machine-learning performance risk, before explicit AI wording</td></tr>
+              <tr><td>2018–2021</td><td>FY2018: "new capabilities incorporating artificial intelligence"</td><td>Explicit risk from the company's own AI by FY2018, inside a platform-performance risk factor</td></tr>
+              <tr><td>2022</td><td>No qualifying explicit-AI passage</td><td>A gap in explicit wording; algorithm-development risk remains</td></tr>
+              <tr><td>2023</td><td>"AI algorithms may be flawed"</td><td>A dedicated AI/ML risk factor naming flawed algorithms and insufficient or biased data</td></tr>
+              <tr><td>2024</td><td>"may affect our use of AI technologies"</td><td>The EU AI Act linked to possible compliance and operating changes</td></tr>
+              <tr><td>2025</td><td>"model drift, explainability limits"</td><td>More specific model and data risks, including possible re-identification of data</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="figure figure-narrow">
+          <a href="../assets/images/irhythm/ai-mentions.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/irhythm/ai-mentions.webp" alt="AI and machine-learning mentions per 10,000 risk-factor words in FY2025: iRhythm 13.19, Dexcom 6.41" loading="lazy" width="985" height="520">
+          </a>
+          <figcaption>AI/ML mentions per 10,000 risk-factor words, FY2025 10-K, counted with Wolfram TextWords: iRhythm 39 in 29,575 words, Dexcom 22 in 34,342.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Both companies disclose risks from their own AI.</strong> iRhythm names "model drift" and "explainability limits" in a healthcare setting; Dexcom says AI "errors or hallucinations" could impair business decisions or expose sensitive data.</li>
+          <li><strong>iRhythm mentions AI about twice as often</strong>, per word, as Dexcom.</li>
+          <li><strong>But none of seven annual reports (FY2019–2025) links an AI failure to a specific patient harm</strong>, such as a missed diagnosis or delayed treatment. More detailed wording does not show that AI governance is effective.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>Who oversees AI at iRhythm?</h2>
+        <p>
+          Finally, we checked which AI controls public records actually document, using the FDA warning letter
+          (2023), the Form 483 inspection findings (2024), the 2026 proxy statement, the governance committee
+          charter, and iRhythm job descriptions.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Control</th><th>What public records show</th><th>Still unverified</th></tr></thead>
+            <tbody>
+              <tr><td>Algorithm release</td><td>Regulatory submission and clearance requirements are documented. The internal release signatory is not identified.</td><td>Who gives final approval to release the ZEUS algorithm</td></tr>
+              <tr><td>Serious event reporting</td><td>Complaint specialists assess whether events must be reported; a supervisor handles first escalation.</td><td>Final filing sign-off and on-time rate</td></tr>
+              <tr><td>Performance monitoring</td><td>Post-market quality staff review sensitivity. The FDA found that some errors were left out.</td><td>Who verifies the data is complete</td></tr>
+              <tr><td>Corrective action</td><td>Atrial fibrillation (AF) sensitivity fell below its limit, to 88.710%. No corrective action had started at the time of inspection.</td><td>Current trigger, owner and response time</td></tr>
+              <tr><td>Board oversight</td><td>The full board receives AI updates. The governance committee reports on quality at least once a year.</td><td>Which clinical safety metrics reach the board</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Accountability is starting to show up in pay: FDA remediation carries a 10% weight in the
+          company-performance part of the FY2025 executive annual bonus plan. But the records still don't
+          show who signs off on an algorithm release or which safety numbers the board sees.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>A second look: event D</h2>
+        <p>
+          In August 2024 the new Form 483s came out with earnings and a CFO change on the same evening, so
+          it is not a clean case. Still, it had the same shape as C: a drop days before the filing, then a
+          larger one at it.
+        </p>
+        <figure class="figure figure-narrow">
+          <a href="../assets/images/irhythm/event-d-abnormal.webp" target="_blank" rel="noopener">
+            <img src="../assets/images/irhythm/event-d-abnormal.webp" alt="Three-day abnormal returns around event D; −10.6 for July 24–26 before the filing and −12.7 for August 1–5 vs. the market, −9.6 and −10.1 with the market model" loading="lazy" width="900" height="564">
+          </a>
+          <figcaption>Three-day abnormal returns around event D, both methods.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>July 24–26, before the filing:</strong> −10.6% vs. the market (−9.6% market model). We have not found the cause.</li>
+          <li><strong>Filing window (−1, +1):</strong> −12.7% vs. the market, −10.1% with the market model. Early August 2024 was a market-wide sell-off, so the method that adjusts for IRTC's market sensitivity matters more here.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="container narrow">
+        <h2>What I learned</h2>
+        <ul class="takeaways">
+          <li><strong>Pick the clean event.</strong> Only one of four events had no other news on the same day, and that is the one the story leans on.</li>
+          <li><strong>Report every method, not the best-looking one.</strong> −8% and −15.6% are both true for event C; the difference is the window, so we showed both.</li>
+          <li><strong>Timing is not cause.</strong> An event study shows that the stock moved when the news came out, not that the news moved it.</li>
+          <li><strong>Disclosure is not control.</strong> Longer AI risk sections are easy to count with TextWords; evidence that the controls work is much harder to find.</li>
+        </ul>
+        <p class="note">
+          Team project for BDI 513 (Team Garfield). Sources: SEC EDGAR (iRhythm Forms 10-K, 10-Q and 8-K,
+          FY2016–FY2025; Dexcom Form 10-K and 8-K), FDA warning letters to iRhythm (May 25, 2023) and Dexcom
+          (2025), FDA Forms 483 (2024), iRhythm 2026 proxy statement and governance committee charter, Wolfram
+          FinancialData, Yahoo Finance, Stooq and FRED. All charts are from our team's presentation.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Aki Wang</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/motion.js"></script>
+</body>
+</html>
