@@ -864,6 +864,24 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Turn the photo notes into white tags with twinkling stars
 - Log the prettier photo notes
 
+## Session 44: 2026-12-08, Characters panel and frosted notes
+
+**What I asked for**
+- Show the two characters in a normal panel, half each, instead of polaroids. Notes on the merch polaroids should appear only while the mouse is on a photo, and their white background should be more see-through, Instagram style.
+
+**What the agent did**
+- Replaced the two character polaroids with a two-column panel: each image 4:3 with rounded corners and the name below in English and Japanese. Re-exported both images at 640 × 480 (still small) and kept the copyright credit.
+- Notes now show only on hover (or keyboard focus). On touch screens, a tap still shows them. Before, a clicked photo kept its note open until you clicked somewhere else.
+- Made the note a frosted-glass tag: half-transparent white with a background blur, keeping the stars.
+- Found that opening the site with `#hobby-anime` in the address showed the About tab; it now opens Hobbies and scrolls to the section.
+- Checked desktop and phone widths: no sideways scrolling, no console errors.
+
+**Commits**
+- Recrop the two character images to 4:3
+- Show the two characters side by side and frost the hover notes
+- Open the right tab when a link points inside a panel
+- Log the characters panel and frosted notes
+
 <!--
 Template for new sessions:
 
