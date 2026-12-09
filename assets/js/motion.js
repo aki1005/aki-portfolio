@@ -103,6 +103,18 @@
     count.observe(el);
   });
 
+  // 3b. Hanging polaroids swing on their pegs the first time they come into view.
+  document.querySelectorAll(".hobby-anime").forEach((box) => {
+    box.querySelectorAll(".pol").forEach((p, i) => p.style.setProperty("--k", i));
+    const swing = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      swing.disconnect();
+      box.classList.add("is-swinging");
+      setTimeout(() => box.classList.remove("is-swinging"), 3200); // hand rotation back to hover
+    }, { threshold: 0.3 });
+    swing.observe(box);
+  });
+
   // 4. Work cards tilt toward the pointer, with a soft light following it.
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     document.querySelectorAll(".work-card").forEach((card) => {
