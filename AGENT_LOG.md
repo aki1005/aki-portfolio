@@ -924,6 +924,25 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Drop the favorite-merch photo and hang the rest as two rows of four
 - Log the two rows of merch
 
+## Session 48: 2026-12-09, Final check of the whole site
+
+**What I asked for**
+- A last check of every number, every interaction and every page before I submit, and what else the submission needs besides the site link.
+- Mid-check: the soft white glow that used to follow the mouse on the Data & Analytics cards had disappeared.
+
+**What the agent did**
+- Data: compared every number on the iRhythm page with the deck's slides, notes and charts. Recomputed the College-Town figures from the original dataset and matched them to the answers the original site shows (all match). Matched the JumpFly test counts (15, 18, 12) to the team repo and rechecked the cost calculator's math. Confirmed that the BADM 557 and MapleStory figures have not changed since they were checked in Sessions 32 and 36. Checked the recipes' totals (Long Island = 5 × 15 ml = 75 ml) and the home-page card figures.
+- Links and pages: every local link, in-page anchor and external link works. Every image has alt text and loads. All 8 pages load with no console errors and no sideways scrolling at desktop (1280 px) and phone (375 px) widths. The phone menu opens.
+- Interactions tested: tabs, the My path card, flip cards, travel map pins, region filters, photo deck, shuffle, lightbox, Gintama hover notes, Radar hotspots, the iRhythm timeline (click, next, previous), MapleStory recommendation scenes, the JumpFly calculator, the drink players and the counting numbers (all land on their final values).
+- Fixed the work-card glow: it sat under the thumbnails and was white on white, so it never showed. It now sits above the card with a faint blue halo.
+- Fixed the travel map: a photo card opened on Hawaii was cut off at the left edge because the map could not pan past the world edge. Gave the map a little room east and west.
+- Rechecked the repository: public, About URL set, site live, 170+ commits over 9 days, no private files.
+
+**Commits**
+- Bring back the glow that follows the pointer on work cards
+- Let the map pan far enough to show photo cards at its edges
+- Log the final check
+
 <!--
 Template for new sessions:
 
