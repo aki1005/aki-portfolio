@@ -789,6 +789,20 @@ Each entry lists what I asked for, what the agent did, and what I reviewed or ch
 - Add the iRhythm project to the Data & Analytics tab
 - Log the iRhythm project page
 
+## Session 39: 2026-12-08, iRhythm card cover
+
+**What I asked for**
+- Keep the iRhythm page credited as a team project, without a separate personal role.
+- Replace the iRhythm card cover with a better-looking one.
+
+**What the agent did**
+- The old cover was a crop of the stock chart with its axis labels cut off. The agent designed a new 1280×720 cover: a dark navy card with a heartbeat line (iRhythm makes heart monitors) that drops at the end, the headline −8.0 pp figure, and three real numbers from the page (5.6× volume, 0 of 7 reports, about 2× Dexcom's AI risk mentions: 13.19 vs 6.41). The heartbeat line is decoration, not data.
+- Updated the card's alt text and checked the card on the home page.
+
+**Commits**
+- Give the iRhythm card a designed cover
+- Log the iRhythm cover
+
 <!--
 Template for new sessions:
 
