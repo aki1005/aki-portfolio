@@ -3782,15 +3782,36 @@ th.num {
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
 .gin-names {
-  margin: 2px 0 0;
-  font-family: var(--font-hand);
-  font-size: 1.5rem;
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.35rem;
   color: var(--ink-soft);
 }
-.gin-names span { margin-left: .45em; }
+.gin-names span,
+.pol-cap span { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-style: normal; }
+.gin-names span { margin-left: .4em; }
+.gin-group {
+  margin-top: 26px;
+  padding: 18px 16px 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.gin-favs { background: var(--navy-soft); border-color: transparent; }
+.gin-label {
+  margin: 0;
+  text-align: center;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.gin-hint { margin-left: .6em; font-weight: 400; letter-spacing: .02em; text-transform: none; }
 .pol-row {
   list-style: none;
-  margin: 22px 0 0;
+  margin: 18px 0 0;
   padding: 0;
   display: flex;
   justify-content: center;
@@ -3853,12 +3874,40 @@ th.num {
   display: block;
   margin-top: 6px;
   text-align: center;
-  font-family: var(--font-hand);
-  font-size: 1.2rem;
-  line-height: 1;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.1;
   color: var(--ink);
 }
-.pol-cap span { display: block; margin-top: 3px; font-family: var(--font-sans); font-size: .72rem; color: var(--ink-soft); letter-spacing: .08em; }
+.pol-cap span { display: block; margin-top: 2px; font-size: .8rem; color: var(--ink-soft); letter-spacing: .06em; }
+/* Hover / tap note under a merch photo */
+.pol-note {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 30px;
+  width: max-content;
+  max-width: 150px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: .78rem;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 4px;
+  box-shadow: 0 4px 12px rgba(29, 36, 51, .25);
+  transition: opacity .2s ease, translate .2s ease;
+}
+.pol:hover .pol-note,
+.pol:focus-visible .pol-note,
+.pol:focus .pol-note { opacity: 1; translate: -50% 0; }
+.pol[tabindex] { cursor: pointer; outline: none; }
+.pol:focus-visible figure { box-shadow: 0 0 0 3px var(--accent), 0 8px 18px rgba(29, 36, 51, .12); }
+.pol:focus figure { rotate: calc(var(--r) * -1); scale: 1.06; }
+.pol:focus { z-index: 3; }
 .pol:hover figure { rotate: calc(var(--r) * -1); scale: 1.06; }
 .pol:hover { z-index: 3; }
 @media (prefers-reduced-motion: no-preference) {
@@ -3872,7 +3921,7 @@ th.num {
   100% { rotate: var(--r); }
 }
 .gin-credit {
-  margin: 16px 0 0;
+  margin: 12px 0 0;
   text-align: center;
   font-size: .75rem;
   color: var(--muted);
